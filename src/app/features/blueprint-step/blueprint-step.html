@@ -1,0 +1,77 @@
+<div class="blueprint-card">
+
+  <div class="diagram-container">
+
+    <div class="architecture-row">
+
+      <div class="node">
+        <img src="/assets/logos/angular.svg" alt="Angular">
+        <span>{{architecture().frontend}}</span>
+        <small>Frontend</small>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="node">
+        <img src="/assets/logos/dotnet.svg" alt=".NET">
+        <span>{{architecture().backend}}</span>
+        <small>REST API</small>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="node">
+        <img src="/assets/logos/sqlserver.svg" alt="SQL Server">
+        <span>{{architecture().database}}</span>
+        <small>Database</small>
+      </div>
+
+      <div class="line"></div>
+
+      <div class="node">
+        <img src="/assets/logos/azure.svg" alt="Azure">
+        <span>{{architecture().cloud}}</span>
+        <small>Hosting</small>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="security-strip">
+
+    <div class="security-item">
+      <span class="security-icon">🔐</span>
+      <span>{{architecture().authentication}}</span>
+    </div>
+
+    <div class="security-item">
+      <span class="security-icon">🌐</span>
+      <span>HTTPS</span>
+    </div>
+
+    <div class="security-item">
+      <span class="security-icon">🔄</span>
+      <span>REST API</span>
+    </div>
+
+    <div class="security-item">
+      <span class="security-icon">☁️</span>
+      <span>{{architecture().cloud}}</span>
+    </div>
+
+  </div>
+
+  <div class="step-actions">
+
+    <button class="btn-secondary" (click)="previous.emit()">
+      ← Back
+    </button>
+
+    <button class="btn-primary" (click)="next.emit()">
+      Continue →
+    </button>
+
+  </div>
+
+</div>

@@ -1,0 +1,39 @@
+<div class="mode-page">
+  <header class="page-heading">
+    <div>
+      <h1>Start a project</h1>
+      <p>Choose a role. ReqWise will tailor the workflow and deliverables.</p>
+    </div>
+    <div class="heading-actions">
+      <button type="button" class="text-action" (click)="fileInput.click()">
+        <app-fluent-icon name="upload" [size]="16"></app-fluent-icon> Open project
+      </button>
+      <button type="button" class="text-action" (click)="openSettings.emit()">AI settings</button>
+      <input #fileInput type="file" accept=".reqwise,.json" hidden (change)="openProject($event)">
+    </div>
+  </header>
+  @if (projectFileError()) { <p class="validation" role="alert">{{ projectFileError() }}</p> }
+
+  <app-recent-projects (open)="recentOpen.emit($event)">
+  </app-recent-projects>
+
+  <details class="flow-details">
+    <summary>How the blueprint flow works</summary>
+    <app-blueprint-preview [items]="blueprintPreview"></app-blueprint-preview>
+  </details>
+
+  <section class="workspace-section">
+    <h2>Choose your role</h2>
+    <app-workspace-selector [mode]="mode()" [items]="workspaceModes" (modeChange)="select($event)">
+    </app-workspace-selector>
+    @if(modeError()){ <p class="validation" role="alert">{{ modeError() }}</p> }
+  </section>
+
+  <div class="mode-footer">
+    <button type="button" class="primary-btn" (click)="continue()">
+      Continue
+      <app-fluent-icon name="arrowright" [size]="18"></app-fluent-icon>
+    </button>
+  </div>
+
+</div>

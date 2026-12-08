@@ -1,0 +1,63 @@
+<div class="walkthrough-backdrop" (click)="finish()">
+  <section class="walkthrough-dialog" role="dialog" aria-modal="true" aria-labelledby="walkthrough-title" (click)="$event.stopPropagation()">
+    <header class="walkthrough-header">
+      <div class="tour-label"><span class="tour-mark" aria-hidden="true">R</span><span>REQWISE IN 30 SECONDS</span></div>
+      <button #skipButton class="skip-button" type="button" (click)="finish()">Skip tour <span aria-hidden="true">×</span></button>
+    </header>
+
+    <div class="walkthrough-content" aria-live="polite" aria-atomic="true">
+      <div class="story-column">
+        <p class="step-count">STEP {{ activeStep() + 1 }} <span>OF {{ steps.length }}</span></p>
+        <h1 id="walkthrough-title">{{ steps[activeStep()].title }}</h1>
+        <p class="step-description">{{ steps[activeStep()].description }}</p>
+
+        <ol class="step-list" aria-label="ReqWise workflow">
+          @for (step of steps; track step.label; let i = $index) {
+            <li [class.active]="i === activeStep()" [class.complete]="i < activeStep()">
+              <span class="step-marker">@if (i < activeStep()) { ✓ } @else { {{ i + 1 }} }</span>
+              <span>{{ step.label }}</span>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div class="preview-scene" [attr.data-step]="activeStep()" aria-hidden="true">
+        <div class="scene-window">
+          <div class="scene-topbar"><span></span><span></span><span></span><b>ReqWise workspace</b></div>
+          <div class="scene-body">
+            <div class="scene-rail"><i class="rail-active"></i><i></i><i></i><i></i><i></i></div>
+            <div class="scene-main">
+              <div class="scene-kicker">{{ steps[activeStep()].label }}</div>
+              @switch (activeStep()) {
+                @case (0) {
+                  <div class="mode-cards"><div class="mini-card active"><b>BA</b><span>Business Analyst</span><i></i></div><div class="mini-card"><b>DEV</b><span>Developer</span></div><div class="mini-card"><b>QA</b><span>Testing</span></div></div>
+                }
+                @case (1) {
+                  <div class="requirement-card"><b>Project requirement</b><span>Customers can track an order from dispatch through delivery.</span><i><em></em></i></div>
+                  <div class="detail-lines"><i></i><i></i><i></i></div>
+                }
+                @case (2) {
+                  <div class="technology-grid"><div class="tech-chip selected">Frontend <b>Angular</b></div><div class="tech-chip selected">Backend <b>.NET</b></div><div class="tech-chip">Cloud <b>Optional</b></div><div class="tech-chip selected">Database <b>SQL Server</b></div></div>
+                }
+                @case (3) {
+                  <div class="deliverable-title">Blueprint sections</div><div class="deliverable-row selected"><i></i><span>Architecture &amp; components</span><b>✓</b></div><div class="deliverable-row selected"><i></i><span>API design</span><b>✓</b></div><div class="deliverable-row"><i></i><span>Data model</span><b></b></div><div class="generate-pill"><i></i> Generate blueprint <span>→</span></div>
+                }
+                @case (4) {
+                  <div class="report-preview"><div class="report-heading"><i></i><span><b>Delivery tracking</b><small>Generated blueprint · ready to review</small></span></div><div class="report-metrics"><div><b>01</b><small>Architecture</small></div><div><b>12</b><small>Requirements</small></div><div><b>08</b><small>API routes</small></div></div><div class="report-line"></div><div class="report-line short"></div><div class="export-pill">Report ready <span>↓</span></div></div>
+                }
+              }
+            </div>
+          </div>
+        </div>
+        <div class="scene-orbit orbit-one"></div><div class="scene-orbit orbit-two"></div>
+      </div>
+    </div>
+
+    <footer class="walkthrough-footer">
+      <div class="tour-progress" role="progressbar" aria-label="Tour progress" [attr.aria-valuenow]="elapsedSeconds()" aria-valuemin="0" aria-valuemax="30">
+        <span [style.width.%]="elapsedSeconds() / 30 * 100"></span>
+      </div>
+      <div class="footer-copy"><span>From idea to actionable blueprint</span><span>{{ 30 - elapsedSeconds() }} sec</span></div>
+    </footer>
+  </section>
+</div>

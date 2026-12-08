@@ -1,0 +1,363 @@
+:host{
+  display:block;
+}
+
+/* ==========================================
+   REQUIREMENT QUALITY
+   AI Readiness Dashboard
+========================================== */
+
+.quality-card{
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius: 24px;
+
+  padding:28px;
+
+  background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--app-accent) 10%, transparent), transparent 34%),
+    linear-gradient(135deg,var(--app-panel-bg) 0%,var(--app-panel-bg) 48%,var(--app-panel-bg) 100%);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  box-shadow: 0 20px 45px color-mix(in srgb, var(--app-shadow-color) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 3%, transparent);
+
+}
+
+.quality-card::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+  background-size:28px 28px;
+
+  pointer-events:none;
+
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+.quality-header{
+
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:22px;
+
+  margin-bottom:28px;
+
+}
+
+.title-group{
+
+  display:flex;
+
+  gap:16px;
+
+}
+
+.icon-box{
+
+  width:48px;
+  height:48px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 14px;
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+  color: var(--app-accent);
+
+  flex-shrink:0;
+
+}
+
+.title-group h3{
+
+  margin:0;
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-title);
+
+  font-weight:700;
+
+}
+
+.title-group p{
+
+  margin:8px 0 0;
+
+  color: var(--app-muted);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-heading);
+
+  line-height:1.6;
+
+}
+
+/* ==========================================
+   Score
+========================================== */
+
+.score-circle{
+
+  width:88px;
+  height:88px;
+
+  flex-shrink:0;
+
+  border-radius: 50%;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--app-accent) 35%, transparent), transparent 60%),
+    linear-gradient(135deg,color-mix(in srgb, var(--app-accent) 14%, transparent),color-mix(in srgb, var(--app-accent) 14%, transparent));
+
+  box-shadow: 0 0 32px color-mix(in srgb, var(--app-accent) 25%, transparent);
+
+}
+
+.score-value{
+
+  color: var(--app-text);
+
+  font-size:var(--font-stat);
+
+  font-weight:800;
+
+  line-height:1;
+
+}
+
+.score-label{
+
+  color: var(--app-text);
+
+  font-size:var(--font-body);
+
+  font-weight:700;
+
+}
+
+/* ==========================================
+   Progress
+========================================== */
+
+.progress-wrapper{
+
+  position:relative;
+  z-index:2;
+
+  margin-bottom:26px;
+
+}
+
+.progress-track{
+
+  height:8px;
+
+  border-radius: 999px;
+
+  overflow:hidden;
+
+  background: color-mix(in srgb, var(--app-panel-raised) 8%, transparent);
+
+}
+
+.progress-fill{
+
+  height:100%;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg,color-mix(in srgb, var(--app-accent) 14%, transparent),color-mix(in srgb, var(--app-accent) 14%, transparent));
+
+  box-shadow: 0 0 18px color-mix(in srgb, var(--app-accent) 35%, transparent);
+
+  animation:fillBar .9s ease;
+
+}
+
+@keyframes fillBar{
+
+  from{
+
+    width:0 !important;
+
+  }
+
+}
+
+/* ==========================================
+   Checklist
+========================================== */
+
+.check-grid{
+
+  position:relative;
+  z-index:2;
+
+  display:grid;
+
+  grid-template-columns:repeat(2,1fr);
+
+  gap:14px;
+
+}
+
+.check-item{
+
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+  padding:16px;
+
+  border-radius: 16px;
+
+  background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+  border: 1px solid var(--app-border);
+
+  transition:
+    transform .2s,
+    border-color .2s,
+    background .2s;
+
+}
+
+.check-item:hover{
+
+  transform:translateY(-2px);
+
+  border-color: color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+}
+
+.check-item.done{
+
+  background: color-mix(in srgb, var(--app-accent) 6%, transparent);
+
+  border-color: color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+}
+
+.check-icon{
+
+  color: var(--app-accent);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+}
+
+.check-item span{
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+
+  font-weight:500;
+
+  line-height:1.5;
+
+}
+
+/* ==========================================
+   Footer
+========================================== */
+
+.quality-footer{
+
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  margin-top:26px;
+
+  padding-top:20px;
+
+  border-top: 1px solid var(--app-border);
+
+  color: var(--app-muted);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+  .quality-card{
+
+    padding:22px;
+
+  }
+
+  .quality-header{
+
+    flex-direction:column;
+    align-items:flex-start;
+
+  }
+
+  .score-circle{
+
+    width:76px;
+    height:76px;
+
+  }
+
+  .score-value{
+
+    font-size:var(--font-title);
+
+  }
+
+  .check-grid{
+
+    grid-template-columns:1fr;
+
+  }
+
+}

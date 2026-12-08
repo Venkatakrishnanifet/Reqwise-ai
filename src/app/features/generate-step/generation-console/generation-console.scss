@@ -1,0 +1,280 @@
+:host{
+  display:block;
+}
+
+/* =========================================
+   AI GENERATION CONSOLE
+========================================= */
+
+.console-card{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:24px;
+
+  padding:26px;
+
+  border-radius: 18px;
+
+  border: 1px solid color-mix(in srgb, var(--app-primary) 18%, transparent);
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--app-primary) 4%, transparent),
+    var(--surface)
+  );
+
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--app-shadow-color) 5%, transparent);
+
+}
+
+/* ---------- Header ---------- */
+
+.header{
+
+  display:flex;
+
+  gap:16px;
+
+  align-items:flex-start;
+
+}
+
+.header-icon{
+
+  width:52px;
+  height:52px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    var(--app-primary),
+    var(--app-primary)
+  );
+
+  color: var(--app-text);
+
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--app-shadow-color) 28%, transparent);
+
+  flex-shrink:0;
+
+}
+
+.header h3{
+
+  margin:0;
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-title);
+  font-weight:600;
+  line-height:30px;
+
+  color: var(--text);
+
+}
+
+.header p{
+
+  margin:6px 0 0;
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+  line-height:22px;
+
+  color: var(--text-secondary);
+
+}
+
+/* ---------- Progress ---------- */
+
+.progress-section{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+}
+
+.progress-bar{
+
+  height:8px;
+
+  border-radius: 999px;
+
+  overflow:hidden;
+
+  background: var(--app-panel-bg);
+
+}
+
+.fill{
+  height:100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg,var(--app-primary),var(--app-primary));
+  transition:width .35s ease;
+
+}
+
+/* ---------- Log ---------- */
+
+.log-window{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+  max-height:280px;
+
+  overflow:auto;
+
+  padding-right:4px;
+
+}
+
+.log-window::-webkit-scrollbar{
+
+  width:6px;
+
+}
+
+.log-window::-webkit-scrollbar-thumb{
+
+  background: var(--app-panel-bg);
+
+  border-radius: 999px;
+
+}
+
+.log-item{
+
+  padding:14px 16px;
+
+  border-radius: 12px;
+
+  background: var(--surface-secondary);
+
+  border: 1px solid color-mix(in srgb, var(--app-primary) 6%, transparent);
+
+  animation:fadeIn .25s ease;
+
+}
+
+.log-dot{
+
+  width:26px;
+  height:26px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 50%;
+
+  background: var(--app-panel-bg);
+
+  color: var(--app-success);
+
+  flex-shrink:0;
+
+}
+
+.loading-dot{
+
+  background: var(--app-panel-bg);
+
+  color: var(--app-primary);
+
+  animation:spin 1s linear infinite;
+
+}
+
+/* ---------- Footer ---------- */
+
+.footer{
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+
+  padding-top:8px;
+
+  border-top: 1px solid color-mix(in srgb, var(--app-primary) 10%, transparent);
+
+}
+
+.cancel-generation { min-height:38px; padding:8px 12px; border: 1px solid var(--app-danger); border-radius: 9px; background: transparent; color: var(--app-danger); cursor:pointer; font:inherit; }
+.cancel-generation:hover { background: color-mix(in srgb, var(--app-danger) 8%, transparent); }
+
+@keyframes progress-indeterminate {
+  from { margin-left: 0; }
+  to { margin-left: 66%; }
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes fadeIn{
+
+  from{
+    opacity:0;
+    transform:translateY(6px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+  }
+
+}
+
+@keyframes spin{
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:768px){
+
+  .console-card{
+
+    padding:20px;
+
+    gap:20px;
+
+  }
+
+  .header{
+
+    gap:14px;
+
+  }
+
+  .header-icon{
+
+    width:46px;
+    height:46px;
+
+  }
+
+  .header h3{
+
+    font-size:var(--font-title);
+
+  }
+
+}

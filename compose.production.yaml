@@ -1,0 +1,100 @@
+services:
+  reqwise-web:
+    build:
+      context: .
+      dockerfile: src/Dockerfile
+      args:
+        BUILD_BUILDNUMBER: ${BUILD_BUILDNUMBER:-1.0.0}
+        BUILD_COMMIT_ID: ${BUILD_COMMIT_ID:-unknown}
+        BUILD_VERSION: ${BUILD_VERSION:-unknown}
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+      NG_ALLOWED_HOSTS: ${REQWISE_PUBLIC_HOST:?Set REQWISE_PUBLIC_HOST without scheme or port}
+    expose:
+      - "4000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - app-net
+
+  reqwise-ai-proxy:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.ai-proxy
+    environment:
+      NODE_ENV: production
+      AI_PROXY_HOST: 0.0.0.0
+      AI_PROXY_PORT: "3000"
+      AI_PROXY_ALLOWED_ORIGINS: ${REQWISE_PUBLIC_ORIGIN:?Set REQWISE_PUBLIC_ORIGIN including https://}
+      AI_PROXY_GATEWAY_TOKEN: ${AI_PROXY_GATEWAY_TOKEN:?Set a random secret of at least 32 characters}
+      AI_PROXY_TRUST_PROXY_HOPS: "1"
+      LOCAL_AI_BASE_URL: ${LOCAL_AI_BASE_URL:-http://host.docker.internal:11434/v1}
+      LOCAL_AI_MODEL: ${LOCAL_AI_MODEL:-}
+    expose:
+      - "3000"
+    volumes:
+      - proxy-auth-metadata:/home/node/.reqwise-ai
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - app-net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  https-gateway:
+    image: nginx:stable-alpine
+    depends_on:
+      reqwise-web:
+        condition: service_healthy
+      reqwise-ai-proxy:
+        condition: service_healthy
+    environment:
+      REQWISE_PUBLIC_HOST: ${REQWISE_PUBLIC_HOST:?Set REQWISE_PUBLIC_HOST without scheme or port}
+      REQWISE_AUTH_UPSTREAM: ${REQWISE_AUTH_UPSTREAM:-http://oauth2-proxy:4180}
+      AI_PROXY_GATEWAY_TOKEN: ${AI_PROXY_GATEWAY_TOKEN:?Set a random secret of at least 32 characters}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/reqwise.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${REQWISE_TLS_CERT_FILE:?Set REQWISE_TLS_CERT_FILE to the full-chain certificate}:/etc/nginx/certs/fullchain.pem:ro
+      - ${REQWISE_TLS_KEY_FILE:?Set REQWISE_TLS_KEY_FILE to the private key}:/etc/nginx/certs/privkey.pem:ro
+    restart: unless-stopped
+    networks:
+      - app-net
+      - auth-net
+
+networks:
+  app-net:
+    driver: bridge
+  auth-net:
+    external: true
+    name: ${REQWISE_AUTH_NETWORK:-reqwise-auth}
+
+volumes:
+  proxy-auth-metadata:

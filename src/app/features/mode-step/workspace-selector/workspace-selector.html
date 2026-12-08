@@ -1,0 +1,68 @@
+<div
+  class="workspace-grid"
+  role="radiogroup"
+  aria-label="Workspace selection">
+
+  @for(workspace of items(); track workspace.id){
+
+    <button
+      type="button"
+      role="radio"
+      class="workspace-card"
+      [class.selected]="mode()===workspace.id"
+      [class.business]="workspace.color==='business'"
+      [class.developer]="workspace.color==='developer'"
+      [class.tester]="workspace.color==='tester'"
+      [attr.aria-checked]="mode()===workspace.id"
+      (click)="select(workspace.id)">
+
+      <div class="card-header">
+
+        <div class="icon-wrap">
+
+          <app-fluent-icon
+            [name]="workspace.icon"
+            [size]="26">
+          </app-fluent-icon>
+
+        </div>
+
+        @if(mode()===workspace.id){
+
+          <div class="selected-indicator">
+
+            <app-fluent-icon
+              name="checkcircle"
+              [size]="20">
+            </app-fluent-icon>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="card-body">
+
+        <h3>{{ workspace.title }}</h3>
+
+        <p>{{ workspace.description }}</p>
+
+      </div>
+
+      <div class="card-footer">
+
+        <span>{{ workspace.footer }}</span>
+
+        <app-fluent-icon
+          name="arrowright"
+          [size]="16">
+        </app-fluent-icon>
+
+      </div>
+
+    </button>
+
+  }
+
+</div>

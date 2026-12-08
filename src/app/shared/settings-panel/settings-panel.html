@@ -1,0 +1,133 @@
+@if(open()){
+
+<div class="settings-overlay" (click)="close.emit()"></div>
+
+<aside class="settings-drawer">
+
+  <header class="settings-header">
+
+    <div>
+      <h2>Settings</h2>
+      <p>Configure your ReqWise workspaces.</p>
+    </div>
+
+    <button
+      type="button"
+      class="icon-button"
+      (click)="close.emit()">
+
+      <app-fluent-icon name="x" [size]="18"></app-fluent-icon>
+
+    </button>
+
+  </header>
+
+  <div class="settings-content">
+
+    <!-- Appearance -->
+
+    <section class="settings-section">
+
+      <h3>Appearance</h3>
+
+      <p class="section-description">
+        Choose how ReqWise looks.
+      </p>
+
+      <div class="segmented-control">
+
+        <button
+          type="button"
+          class="segment"
+          [class.active]="theme()==='light'"
+          (click)="themeChange.emit('light')">
+
+          <app-fluent-icon name="sun" [size]="16"></app-fluent-icon>
+          Light
+
+        </button>
+
+        <button
+          type="button"
+          class="segment"
+          [class.active]="theme()==='dark'"
+          (click)="themeChange.emit('dark')">
+
+          <app-fluent-icon name="moon" [size]="16"></app-fluent-icon>
+          Dark
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- AI Provider -->
+
+    <section class="settings-section">
+
+      <h3>AI Provider</h3>
+
+      <p class="section-description">
+        Configure your OpenAI connection.
+      </p>
+
+      <label class="field-label">
+        OpenAI API Key
+      </label>
+
+      <div class="input-container">
+
+        <input
+          [type]="showApiKey ? 'text' : 'password'"
+          placeholder="Paste your API key"
+          [ngModel]="apiKey()"
+          (ngModelChange)="apiKeyChange.emit($event)" />
+
+        <button
+          type="button"
+          class="icon-button"
+          (click)="showApiKey=!showApiKey">
+
+          <app-fluent-icon
+            [name]="showApiKey ? 'eyeoff' : 'eye'"
+            [size]="16">
+          </app-fluent-icon>
+
+        </button>
+
+      </div>
+
+      <span class="helper-text">
+        Your API key stays in your browser.
+      </span>
+
+    </section>
+
+  </div>
+
+  <footer class="settings-footer">
+
+    <button
+      type="button"
+      class="secondary-button"
+      (click)="close.emit()">
+
+      Cancel
+
+    </button>
+
+    <button
+      type="button"
+      class="primary-button"
+      (click)="close.emit()">
+
+      Save
+
+    </button>
+
+  </footer>
+
+</aside>
+
+}

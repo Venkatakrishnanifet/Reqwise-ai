@@ -1,0 +1,186 @@
+:host {
+  --report-bg: #0a111b;
+  --report-surface: #111c29;
+  --report-raised: #162434;
+  --report-border: #2a3a4c;
+  --report-text: #edf3f8;
+  --report-muted: #9eacba;
+  --report-accent: #6ee7d2;
+  display: block;
+  min-height: 100vh;
+  padding: 24px clamp(14px, 2.8vw, 40px);
+  color: var(--report-text);
+  background: var(--report-bg);
+}
+
+.report-container {
+  display: flex;
+  width: 100%;
+  max-width: 1240px;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  font-family: var(--font-family);
+}
+
+.report-extras {
+  border: 1px solid var(--report-border);
+  border-radius: 12px;
+  padding: 0 16px;
+  background: var(--report-surface);
+}
+
+.report-review-note { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border: 1px solid var(--report-border); border-radius: 10px; background: var(--report-raised); color: var(--report-muted); font-size:var(--font-caption); line-height:var(--line-body); }
+.report-review-note strong { flex:0 0 auto; color: var(--report-accent); font-weight:var(--weight-semibold); }
+.report-incomplete-note { flex-wrap:wrap; border-color: var(--app-warning); }
+.report-incomplete-note button { border: 1px solid var(--report-border); border-radius: 8px; padding:8px 12px; background: var(--report-surface); color: var(--report-text); cursor:pointer; }
+@media(max-width:600px) { .report-review-note { flex-direction:column; gap:4px; } }
+
+.report-extras > summary {
+  padding: 14px 0;
+  color: var(--report-muted);
+  cursor: pointer;
+  font-size: var(--font-body);
+  font-weight: 600;
+}
+
+.report-extras[open] > summary { border-bottom: 1px solid var(--report-border); }
+.report-extras app-report-dashboard { display: block; padding: 14px 0; }
+
+:host ::ng-deep .workspace-header,
+:host ::ng-deep .report-card,
+:host ::ng-deep .content-card,
+:host ::ng-deep .workspace-panel,
+:host ::ng-deep .dashboard-card,
+:host ::ng-deep .info-card {
+  min-width: 0;
+  border: 1px solid var(--report-border);
+  border-radius: 14px;
+  background: var(--report-surface);
+}
+
+:host ::ng-deep .workspace-header { padding: 28px 32px; }
+:host ::ng-deep .header-left { gap: 12px; }
+:host ::ng-deep .header-left h1 { font-size: var(--font-title); letter-spacing: -.035em; }
+:host ::ng-deep .subtitle,
+:host ::ng-deep .section-title p,
+:host ::ng-deep .section-header p,
+:host ::ng-deep .muted,
+:host ::ng-deep .detail-card p,
+:host ::ng-deep .case-card p { color: var(--report-muted); }
+:host ::ng-deep .muted { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+:host ::ng-deep .eyebrow,
+:host ::ng-deep .ai-pill,
+:host ::ng-deep .card-tag {
+  color: var(--report-accent);
+  border-color: color-mix(in srgb, var(--app-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+}
+
+:host ::ng-deep .project-status { color: var(--app-muted); }
+:host ::ng-deep .status-dot { background: var(--app-warning); box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-warning) 12%, transparent); }
+:host ::ng-deep .tech-stack span,
+:host ::ng-deep .quick-card,
+:host ::ng-deep .detail-card,
+:host ::ng-deep .list-row,
+:host ::ng-deep .estimate-grid div,
+:host ::ng-deep .task-card,
+:host ::ng-deep .test-section,
+:host ::ng-deep .case-card,
+:host ::ng-deep .data-list > div,
+:host ::ng-deep .editor,
+:host ::ng-deep .explorer {
+  border-color: var(--report-border);
+  background: var(--report-raised);
+}
+
+:host ::ng-deep .section-header { align-items: flex-start; margin-bottom: 18px; }
+:host ::ng-deep .section-title { gap: 12px; }
+:host ::ng-deep .section-title h2,
+:host ::ng-deep .section-header h2 { font-size: var(--font-title); letter-spacing: -.02em; }
+:host ::ng-deep .card-icon,
+:host ::ng-deep .icon-box { color: var(--report-accent); border-color: color-mix(in srgb, var(--app-accent) 18%, transparent); background: color-mix(in srgb, var(--app-accent) 8%, transparent); }
+:host ::ng-deep .workspace-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+:host ::ng-deep .dashboard-card { gap: 12px; padding: 16px; }
+:host ::ng-deep .card-icon { width: 40px; height: 40px; border-radius: 11px; }
+:host ::ng-deep .card-content span { color: var(--report-muted); font-size: var(--font-caption); }
+:host ::ng-deep .card-content h3 { font-size: var(--font-stat); }
+:host ::ng-deep .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+:host ::ng-deep .info-card { gap: 12px; padding: 18px; }
+:host ::ng-deep .primary-text { font-size: var(--font-title); }
+:host ::ng-deep .quick-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+:host ::ng-deep .quick-card { min-height: 76px; border-radius: 10px; }
+:host ::ng-deep .quick-card:hover { border-color: var(--report-accent); }
+
+:host ::ng-deep .ai-btn,
+:host ::ng-deep .primary-btn { color: var(--app-text); background: var(--report-accent); box-shadow: none; }
+:host ::ng-deep .secondary-btn { color: var(--report-text); border-color: var(--report-border); background: var(--report-raised); }
+:host ::ng-deep .tab-bar { top: 72px; border-color: var(--report-border); background: color-mix(in srgb, var(--app-panel-raised) 96%, transparent); }
+:host ::ng-deep .tab.active { color: var(--report-accent); border-color: color-mix(in srgb, var(--app-accent) 26%, transparent); background: color-mix(in srgb, var(--app-accent) 9%, transparent); box-shadow: none; }
+:host ::ng-deep .tab.active::after { background: var(--report-accent); box-shadow: none; }
+:host ::ng-deep .detail-section { margin-top: 22px; }
+:host ::ng-deep .detail-grid { gap: 10px; }
+:host ::ng-deep .detail-card,
+:host ::ng-deep .case-card { border-radius: 11px; }
+:host ::ng-deep .detail-list { gap: 8px; }
+:host ::ng-deep .case-card pre,
+:host ::ng-deep .editor-content pre { max-width: 100%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+:host ::ng-deep .empty-state { color: var(--report-muted); border-color: var(--report-border); background: var(--report-raised); }
+:host ::ng-deep button:focus-visible { outline: 2px solid var(--report-accent); outline-offset: 2px; }
+
+:host-context(body:not(.dark-theme)) {
+  --report-bg: #f3f6f8;
+  --report-surface: #ffffff;
+  --report-raised: #f6f9fb;
+  --report-border: #d7e1e8;
+  --report-text: #172633;
+  --report-muted: #536777;
+  --report-accent: #087e78;
+}
+
+:host-context(body:not(.dark-theme)) ::ng-deep .header-left h1,
+:host-context(body:not(.dark-theme)) ::ng-deep .section-title h2,
+:host-context(body:not(.dark-theme)) ::ng-deep .section-header h2,
+:host-context(body:not(.dark-theme)) ::ng-deep .card-header h3,
+:host-context(body:not(.dark-theme)) ::ng-deep .primary-text,
+:host-context(body:not(.dark-theme)) ::ng-deep .detail-section h3,
+:host-context(body:not(.dark-theme)) ::ng-deep .table-content h3,
+:host-context(body:not(.dark-theme)) ::ng-deep .case-card,
+:host-context(body:not(.dark-theme)) ::ng-deep .task-card,
+:host-context(body:not(.dark-theme)) ::ng-deep .tech-stack span,
+:host-context(body:not(.dark-theme)) ::ng-deep .quick-card,
+:host-context(body:not(.dark-theme)) ::ng-deep .secondary-btn {
+  color: var(--report-text);
+}
+
+:host-context(body:not(.dark-theme)) ::ng-deep .project-status { color: var(--app-muted); }
+:host-context(body:not(.dark-theme)) ::ng-deep .tab { color: var(--app-muted); }
+:host-context(body:not(.dark-theme)) ::ng-deep .tab.active { color: var(--app-muted); }
+:host-context(body:not(.dark-theme)) ::ng-deep .workspace-header,
+:host-context(body:not(.dark-theme)) ::ng-deep .report-card,
+:host-context(body:not(.dark-theme)) ::ng-deep .content-card,
+:host-context(body:not(.dark-theme)) ::ng-deep .workspace-panel,
+:host-context(body:not(.dark-theme)) ::ng-deep .dashboard-card,
+:host-context(body:not(.dark-theme)) ::ng-deep .info-card { box-shadow: 0 5px 16px color-mix(in srgb, var(--app-shadow-color) 6%, transparent); }
+
+@media (max-width: 900px) {
+  :host ::ng-deep .workspace-header { flex-direction: column; align-items: stretch; gap: 16px; }
+  :host ::ng-deep .header-left { max-width: none; }
+  :host ::ng-deep .workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :host ::ng-deep .workspace-header { padding: 22px; }
+  :host ::ng-deep .header-right { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  :host { padding: 12px; }
+  .report-container { gap: 12px; }
+  :host ::ng-deep .workspace-grid,
+  :host ::ng-deep .overview-grid { grid-template-columns: 1fr; }
+  :host ::ng-deep .workspace-header { padding: 18px; }
+  :host ::ng-deep .report-card,
+  :host ::ng-deep .content-card,
+  :host ::ng-deep .workspace-panel { padding: 16px; }
+  :host ::ng-deep .section-header { flex-direction: column; gap: 12px; }
+  :host ::ng-deep .header-right { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

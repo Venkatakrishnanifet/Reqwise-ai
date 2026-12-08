@@ -1,0 +1,302 @@
+:host{
+  display:block;
+}
+
+/* =========================================
+   Workspace Grid
+========================================= */
+
+.workspace-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(240px,1fr));
+
+  gap:22px;
+
+}
+
+/* =========================================
+   Premium Workspace Card
+========================================= */
+
+.workspace-card{
+
+  position:relative;
+
+  display:flex;
+  flex-direction:column;
+
+  min-height:210px;
+
+  padding:24px;
+
+  border: none;
+
+  border-radius: 22px;
+
+  overflow:hidden;
+
+  cursor:pointer;
+
+  text-align:left;
+
+  color: var(--app-text);
+
+  background: radial-gradient(circle at top right, color-mix(in srgb, var(--app-accent) 10%, transparent), transparent 42%),
+    linear-gradient(135deg,var(--app-panel-bg) 0%,var(--app-panel-bg) 55%,var(--app-panel-bg) 100%);
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 4%, transparent),
+    0 12px 28px color-mix(in srgb, var(--app-shadow-color) 28%, transparent);
+
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+
+}
+
+.workspace-card::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+  background-size:28px 28px;
+
+  pointer-events:none;
+
+}
+
+.workspace-card:hover{
+
+  transform:translateY(-6px);
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 5%, transparent),
+    0 22px 44px color-mix(in srgb, var(--app-shadow-color) 42%, transparent);
+
+}
+
+/* =========================================
+   Selected State
+========================================= */
+
+.workspace-card.selected{
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 5%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--app-accent) 55%, transparent),
+    0 0 30px color-mix(in srgb, var(--app-accent) 18%, transparent),
+    0 22px 44px color-mix(in srgb, var(--app-shadow-color) 42%, transparent);
+
+}
+
+.workspace-card.selected::after{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  border-radius: 22px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 45%, transparent);
+
+  pointer-events:none;
+
+}
+
+/* =========================================
+   Header
+========================================= */
+
+.card-header{
+
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+
+  margin-bottom:22px;
+
+}
+
+.icon-wrap{
+
+  width:52px;
+  height:52px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 16px;
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 22%, transparent);
+
+  color: var(--app-accent);
+
+}
+
+.selected-indicator{
+
+  color: var(--app-accent);
+
+}
+
+/* =========================================
+   Body
+========================================= */
+
+.card-body{
+
+  position:relative;
+  z-index:2;
+
+  flex:1;
+
+}
+
+.card-body h3{
+
+  margin:0 0 10px;
+
+  font-size:var(--font-title);
+
+  font-weight:700;
+
+  color: var(--app-text);
+
+}
+
+.card-body p{
+
+  margin:0;
+
+  color: var(--app-muted);
+
+  line-height:1.65;
+
+  font-size:var(--font-heading);
+
+}
+
+/* =========================================
+   Footer
+========================================= */
+
+.card-footer{
+
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-top:24px;
+
+  padding-top:16px;
+
+  border-top: 1px solid var(--app-border);
+
+  color: var(--app-accent);
+
+  font-size:var(--font-body);
+
+  font-weight:600;
+
+  letter-spacing:.08em;
+
+  text-transform:uppercase;
+
+}
+
+/* =========================================
+   Accent Variants
+========================================= */
+
+.workspace-card.business.selected{
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 5%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--app-accent) 55%, transparent),
+    0 0 34px color-mix(in srgb, var(--app-accent) 22%, transparent),
+    0 22px 44px color-mix(in srgb, var(--app-shadow-color) 42%, transparent);
+
+}
+
+.workspace-card.developer.selected{
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 5%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--app-accent) 55%, transparent),
+    0 0 34px color-mix(in srgb, var(--app-accent) 22%, transparent),
+    0 22px 44px color-mix(in srgb, var(--app-shadow-color) 42%, transparent);
+
+}
+
+.workspace-card.tester.selected{
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 5%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--app-accent) 55%, transparent),
+    0 0 34px color-mix(in srgb, var(--app-accent) 22%, transparent),
+    0 22px 44px color-mix(in srgb, var(--app-shadow-color) 42%, transparent);
+
+}
+
+/* =========================================
+   Accessibility
+========================================= */
+
+.workspace-card:focus-visible{
+
+  outline: none;
+
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 35%, transparent),
+    0 22px 44px color-mix(in srgb, var(--app-shadow-color) 42%, transparent);
+
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media(max-width:1100px){
+
+  .workspace-grid{
+
+    grid-template-columns:repeat(2,minmax(240px,1fr));
+
+  }
+
+}
+
+@media(max-width:768px){
+
+  .workspace-grid{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .workspace-card{
+
+    min-height:190px;
+
+    padding:20px;
+
+  }
+
+  .card-body h3{
+
+    font-size:var(--font-title);
+
+  }
+
+}

@@ -1,0 +1,260 @@
+:host{
+  display:block;
+}
+
+/* =========================================
+   PREMIUM DELIVERABLE CARD
+   Matches Technology Page / Architecture
+========================================= */
+
+.deliverable-row{
+
+  position:relative;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:18px;
+
+  padding:20px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+  border-radius: 18px;
+
+  background: color-mix(in srgb, var(--app-overlay) 55%, transparent);
+  backdrop-filter:blur(12px);
+
+  cursor:pointer;
+
+  transition:
+    transform .22s,
+    border-color .22s,
+    box-shadow .22s,
+    background .22s;
+
+}
+
+.deliverable-row:hover{
+
+  transform:translateY(-2px);
+
+  border-color: color-mix(in srgb, var(--app-accent) 32%, transparent);
+
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+}
+
+/* ---------- Selected ---------- */
+
+.deliverable-row.selected{
+
+  border: 2px solid color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--app-accent) 10%, transparent),
+    color-mix(in srgb, var(--app-accent) 4%, transparent)
+  );
+
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent) 16%, transparent),
+    0 0 24px color-mix(in srgb, var(--app-accent) 20%, transparent);
+
+}
+
+.deliverable-row.selected::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:6px;
+
+  border-radius: 12px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 30%, transparent);
+
+  pointer-events:none;
+
+}
+
+/* ---------- Left ---------- */
+
+.left{
+
+  display:flex;
+  align-items:center;
+
+  gap:16px;
+
+  flex:1;
+  min-width:0;
+
+}
+
+/* ---------- Icon ---------- */
+
+.icon{
+
+  width:44px;
+  height:44px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  flex-shrink:0;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--app-accent) 14%, transparent),
+    color-mix(in srgb, var(--app-accent) 6%, transparent)
+  );
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 22%, transparent);
+
+  color: var(--app-accent);
+
+}
+
+/* ---------- Text ---------- */
+
+.left > div{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:4px;
+
+  min-width:0;
+
+}
+
+.left h3{
+
+  margin:0;
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-heading);
+  line-height:20px;
+  font-weight:600;
+
+  color: var(--app-text);
+
+}
+
+.left p{
+
+  margin:0;
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+  line-height:18px;
+
+  color: var(--app-muted);
+
+}
+
+/* ---------- Status ---------- */
+
+.status{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  flex-shrink:0;
+
+}
+
+/* Selected */
+
+.selected-pill{
+
+  width:28px;
+  height:28px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 50%;
+
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  color: var(--app-text);
+
+  font-size:var(--font-body);
+  font-weight:700;
+
+  box-shadow: 0 0 12px color-mix(in srgb, var(--app-accent) 45%, transparent);
+
+}
+
+.selected-pill::before{
+
+  content:"✓";
+
+}
+
+/* Optional */
+
+.not-selected{
+
+  width:28px;
+  height:28px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 50%;
+
+  border: 2px solid var(--app-border);
+
+  color: var(--app-muted);
+
+  font-size:var(--font-body);
+
+}
+
+.not-selected::before{
+
+  content:"+";
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:768px){
+
+  .deliverable-row{
+
+    padding:18px;
+
+  }
+
+  .icon{
+
+    width:40px;
+    height:40px;
+
+  }
+
+  .left h3{
+
+    font-size:var(--font-heading);
+
+  }
+
+  .left p{
+
+    font-size:var(--font-caption);
+
+  }
+
+}

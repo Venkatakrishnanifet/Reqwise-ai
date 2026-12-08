@@ -1,0 +1,91 @@
+<div class="workspace">
+
+  <!-- Sidebar -->
+
+  <aside class="sidebar">
+
+    <div class="logo">
+
+      <div class="logo-icon">⚡</div>
+
+      <div>
+
+        <h2>ReqWise</h2>
+
+        <span>Enterprise Platform</span>
+
+      </div>
+
+    </div>
+
+    <nav>
+
+      <button
+        [class.active]="active()==='dashboard'"
+        (click)="navigate.emit('dashboard')">
+
+        🏠 Dashboard
+
+      </button>
+
+      <button
+        [class.active]="active()==='requirements'"
+        (click)="navigate.emit('requirements')">
+
+        📝 Requirements
+
+      </button>
+
+      <button
+        [class.active]="active()==='architecture'"
+        (click)="navigate.emit('architecture')">
+
+        🏗 Architecture
+
+      </button>
+
+      <button
+        [class.active]="active()==='api'"
+        (click)="navigate.emit('api')">
+
+        🌐 API Explorer
+
+      </button>
+
+      <button
+        [class.active]="active()==='boards'"
+        (click)="navigate.emit('boards')">
+
+        📋 Boards
+
+      </button>
+
+      <button
+        [class.active]="active()==='repository'"
+        (click)="navigate.emit('repository')">
+
+        📁 Repository
+
+      </button>
+
+      <button
+        [class.active]="active()==='reports'"
+        (click)="navigate.emit('reports')">
+
+        📊 Reports
+
+      </button>
+
+    </nav>
+
+  </aside>
+
+  <!-- Content -->
+
+  <main class="content">
+
+    <ng-content></ng-content>
+
+  </main>
+
+</div>

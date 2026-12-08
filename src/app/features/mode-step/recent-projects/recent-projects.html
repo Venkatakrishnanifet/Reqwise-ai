@@ -1,0 +1,81 @@
+@if(projects().length){
+
+<section class="recent-card">
+
+  <div class="header">
+
+    <app-fluent-icon
+      name="history"
+      [size]="20">
+    </app-fluent-icon>
+
+    <div>
+
+      <h3>Recent Projects</h3>
+
+      <p>Continue where you left off.</p>
+
+    </div>
+
+  </div>
+
+  <div class="project-list">
+
+    @for(project of projects(); track project.savedAt){
+
+    <div class="project-item">
+
+      <div class="left">
+
+        <strong>{{project.result.projectName}}</strong>
+
+        <small>
+
+          {{project.context.frontend}}
+
+          •
+
+          {{project.context.backend}}
+
+        </small>
+
+        <small>
+
+          {{project.savedAt | date:'medium'}}
+
+        </small>
+
+      </div>
+
+      <div class="actions">
+
+        <button
+          class="open-btn"
+          (click)="continueProject(project)">
+
+          Continue
+
+        </button>
+
+        <button
+          class="icon-btn"
+          (click)="removeProject(project)">
+
+          <app-fluent-icon
+            name="delete"
+            [size]="16">
+          </app-fluent-icon>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+</section>
+
+}

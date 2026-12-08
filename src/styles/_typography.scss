@@ -1,0 +1,23 @@
+:root{
+
+  /* Microsoft Typography */
+
+  --font-family:'Segoe UI',SegoeUI,'Helvetica Neue',Arial,sans-serif;
+
+  --font-display:clamp(32px, 4vw, 44px);
+  --font-title:22px;
+  --font-heading:16px;
+  --font-stat:clamp(24px, 3vw, 30px);
+  --font-body:14px;
+  --font-caption:12px;
+
+  --line-display:1.08;
+  --line-title:1.25;
+  --line-heading:1.4;
+  --line-body:1.45;
+  --line-caption:1.4;
+
+  --weight-regular:400;
+  --weight-semibold:600;
+
+}

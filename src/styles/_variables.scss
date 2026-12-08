@@ -1,0 +1,62 @@
+:root {
+
+  /* Microsoft Brand */
+
+  --primary: #0F6CBD;
+  --primary-hover: #0B5CAD;
+  --primary-soft: #E8F2FC;
+
+  --success: #107C10;
+  --warning: #FFB900;
+  --danger: #D13438;
+
+  /* Backgrounds */
+
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --surface-secondary: #FAFBFC;
+  --surface-hover: #F3F5F8;
+
+  /* Text */
+
+  --text: #1F2937;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+
+  /* Borders */
+
+  --border: #E5E7EB;
+
+  /* Radius */
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,.04);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,.06);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.08);
+  --shadow-lg: 0 18px 40px rgba(0,0,0,.12);
+
+  /* Spacing (8px Grid) */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+
+  /* Motion */
+
+  --fast: .15s;
+  --normal: .25s;
+  --slow: .35s;
+
+}

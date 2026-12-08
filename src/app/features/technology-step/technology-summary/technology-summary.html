@@ -1,0 +1,116 @@
+<section class="summary-card">
+
+  <div class="card-header">
+    <div class="title-group">
+
+      <div class="header-icon">
+        <app-fluent-icon name=clipboard [size]="22"></app-fluent-icon>
+      </div>
+
+      <div>
+        <h3>Technology Summary</h3>
+        <p>Review your selected stack before generating your blueprint.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="summary-grid">
+
+    @if(mode()==='tester'){
+
+      <div class="summary-item">
+        <span class="label">Testing Type</span>
+        <strong>{{ testingType() }}</strong>
+      </div>
+
+      <div class="summary-item">
+        <span class="label">Automation</span>
+        <strong>{{ automationFramework() }}</strong>
+      </div>
+
+      <div class="summary-item">
+        <span class="label">API Testing</span>
+        <strong>{{ apiTestingTool() }}</strong>
+      </div>
+
+      <div class="summary-item">
+        <span class="label">Performance</span>
+        <strong>{{ performanceTool() }}</strong>
+      </div>
+
+      <div class="summary-item">
+        <span class="label">Reporting</span>
+        <strong>{{ reportingTool() }}</strong>
+      </div>
+
+      @if(frontend()){<div class="summary-item"><span class="label">Frontend</span><strong>{{ frontend() }}</strong></div>}
+      @if(backend()){<div class="summary-item"><span class="label">Backend</span><strong>{{ backend() }}</strong></div>}
+      @if(database()){<div class="summary-item"><span class="label">Database</span><strong>{{ database() }}</strong></div>}
+      @if(authentication()){<div class="summary-item"><span class="label">Authentication</span><strong>{{ authentication() }}</strong></div>}
+
+    } @else {
+
+      @if(language()){
+        <div class="summary-item">
+          <span class="label">Programming Language</span>
+          <strong>{{ language() }}</strong>
+        </div>
+      }
+
+      @if(frontend()){
+      <div class="summary-item">
+        <span class="label">Frontend</span>
+        <strong>{{ frontend() }}</strong>
+      </div>
+      }
+
+      @if(backend()){
+      <div class="summary-item">
+        <span class="label">Backend</span>
+        <strong>{{ backend() }}</strong>
+      </div>
+      }
+
+      @if(database()){
+      <div class="summary-item">
+        <span class="label">Database</span>
+        <strong>{{ database() }}</strong>
+      </div>
+      }
+
+      @if(cloud()){
+      <div class="summary-item">
+        <span class="label">Cloud</span>
+        <strong>{{ cloud() }}</strong>
+      </div>
+      }
+
+      @if(authentication()){
+      <div class="summary-item">
+        <span class="label">Authentication</span>
+        <strong>{{ authentication() }}</strong>
+      </div>
+      }
+
+    }
+
+  </div>
+
+  @if(architecture().length){
+
+    <div class="architecture-section">
+
+      <h4>Architecture Capabilities</h4>
+
+      <div class="chip-group">
+        @for(item of architecture(); track item){
+          <span class="chip">{{ item }}</span>
+        }
+      </div>
+
+    </div>
+
+  }
+
+</section>

@@ -1,0 +1,80 @@
+<header class="command-bar">
+
+  <!-- Brand -->
+  <div class="command-left">
+
+    <button class="app-brand" type="button">
+
+      <div class="brand-icon">
+        <img src="/assets/reqwise-mark.svg" alt="" width="28" height="28">
+      </div>
+
+      <div class="brand-text">
+        <span class="title">ReqWise</span>
+        <span class="subtitle">Enterprise AI Workspace</span>
+      </div>
+
+    </button>
+
+  </div>
+
+  <!-- Search -->
+
+  <div class="command-center">
+
+    <button
+      type="button"
+      class="search-box"
+      (click)="onSearch()">
+
+      <app-fluent-icon name="search" [size]="18"></app-fluent-icon>
+
+      <span>Search or jump to...</span>
+
+      <kbd>Ctrl K</kbd>
+
+    </button>
+
+  </div>
+
+  <!-- Actions -->
+
+  <div class="command-right">
+
+    <button
+      type="button"
+      class="icon-button"
+      (click)="onHelp()"
+      aria-label="Help">
+
+      <app-fluent-icon name="help" [size]="18"></app-fluent-icon>
+
+    </button>
+
+    <button
+      type="button"
+      class="icon-button"
+      (click)="onSettings()"
+      aria-label="Settings">
+
+      <app-fluent-icon name="settings" [size]="18"></app-fluent-icon>
+
+    </button>
+
+    <button
+      type="button"
+      class="icon-button"
+      (click)="onTheme()"
+      [attr.aria-label]="theme()==='light' ? 'Dark mode' : 'Light mode'">
+
+      @if(theme()==='light'){
+        <app-fluent-icon name="moon" [size]="18"></app-fluent-icon>
+      }@else{
+        <app-fluent-icon name="sun" [size]="18"></app-fluent-icon>
+      }
+
+    </button>
+
+  </div>
+
+</header>

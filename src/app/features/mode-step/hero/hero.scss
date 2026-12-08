@@ -1,0 +1,296 @@
+:host{
+  display:block;
+}
+
+.hero{
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius: 22px;
+
+  min-height:500px;
+
+  padding:40px;
+
+  background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--app-accent) 18%, transparent), transparent 34%),
+    radial-gradient(circle at 12% 100%, color-mix(in srgb, var(--app-accent) 8%, transparent), transparent 42%),
+    linear-gradient(135deg,var(--app-panel-bg) 0%,var(--app-panel-bg) 55%,var(--app-panel-bg) 100%);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  box-shadow: 0 30px 70px color-mix(in srgb, var(--app-shadow-color) 45%, transparent);
+
+}
+
+.hero::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 3%, transparent) 1px, transparent 1px);
+
+  background-size:30px 30px;
+
+}
+
+.hero-grid{
+
+  position:relative;
+
+  z-index:2;
+
+  display:grid;
+
+  grid-template-columns:1.25fr .95fr;
+
+  gap:46px;
+
+  align-items:center;
+
+}
+
+/* LEFT */
+
+.hero-content{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.hero-badge{
+
+  width:max-content;
+
+  padding:7px 14px;
+
+  border-radius: 999px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 35%, transparent);
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  color: var(--app-accent);
+
+  font-size:var(--font-caption);
+
+  font-weight:700;
+
+  text-transform:uppercase;
+
+}
+
+.hero h1{
+
+  margin:0;
+
+  color: var(--app-text);
+
+  font-size:var(--font-title);
+
+  line-height:1.05;
+
+  font-weight:700;
+
+}
+
+.hero-description{
+
+  margin:0;
+
+  max-width:560px;
+
+  color: var(--app-muted);
+
+  font-size:var(--font-heading);
+
+  line-height:1.7;
+
+}
+
+/* Compact chips */
+
+.capability-row{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:10px;
+
+}
+
+.capability{
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+
+  padding:10px 14px;
+
+  border-radius: 999px;
+
+  border: 1px solid var(--app-border);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+  color: var(--app-text);
+
+  font-size:var(--font-body);
+
+}
+
+.hero-button{
+
+  margin-top:8px;
+
+  width:max-content;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  padding:13px 22px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  color: var(--app-text);
+
+  font-weight:700;
+
+  cursor:pointer;
+
+}
+
+/* RIGHT */
+
+.blueprint-panel{
+
+  border-radius: 18px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 2%, transparent);
+
+  padding:24px;
+
+  height:300px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+}
+
+.blueprint-label{
+
+  color: var(--app-accent);
+
+  font-weight:700;
+
+  margin-bottom:24px;
+
+}
+
+.blueprint-flow{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+}
+
+.flow-card{
+
+  width:88px;
+
+  height:106px;
+
+  border-radius: 16px;
+
+  border: 1px solid var(--app-border);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  gap:10px;
+
+  color: var(--app-text);
+
+  font-size:var(--font-caption);
+
+  text-align:center;
+
+}
+
+.flow-card.active{
+
+  border-color: color-mix(in srgb, var(--app-accent) 55%, transparent);
+
+  box-shadow: 0 0 24px color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+}
+
+.connector{
+
+  width:22px;
+
+  height:2px;
+
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  opacity:.65;
+
+}
+
+@media(max-width:900px){
+
+  .hero{
+
+    min-height:auto;
+
+    padding:28px;
+
+  }
+
+  .hero-grid{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .hero h1{
+
+    font-size:var(--font-title);
+
+  }
+
+  .blueprint-flow{
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+  }
+
+  .connector{
+
+    display:none;
+
+  }
+
+}

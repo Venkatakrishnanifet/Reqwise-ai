@@ -1,0 +1,67 @@
+@if(open()){
+
+<div class="backdrop" (click)="close.emit()">
+
+  <aside class="panel" (click)="$event.stopPropagation()">
+
+    <div class="header">
+
+      <h2>Help</h2>
+
+      <button (click)="close.emit()">✕</button>
+
+    </div>
+
+    <div class="section">
+
+      <h4>Quick Start</h4>
+
+      <p>
+        ReqWise turns requirements into structured business, developer, and test planning drafts for your team to review.
+      </p>
+
+    </div>
+
+    <div class="section">
+
+      <h4>Workspaces</h4>
+
+      <ul>
+
+        <li>Business – Requirements & Roadmaps</li>
+
+        <li>Developer – APIs & Architecture</li>
+
+        <li>Tester – Test Cases & UAT</li>
+
+      </ul>
+
+    </div>
+
+    <div class="section">
+
+      <h4>Keyboard Shortcuts</h4>
+
+      <div class="shortcut">
+
+        <span>Ctrl + K</span>
+
+        <small>Open the command palette</small>
+
+      </div>
+
+      <div class="shortcut">
+
+        <span>Esc</span>
+
+        <small>Close Panel</small>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+</div>
+
+}

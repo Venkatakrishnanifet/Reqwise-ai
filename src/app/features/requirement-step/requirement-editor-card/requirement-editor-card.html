@@ -1,0 +1,81 @@
+<section class="editor-card">
+
+  <div class="section-header">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <app-fluent-icon
+          [name]="mode()==='business' ? 'clipboard' : 'code'"
+          [size]="20">
+        </app-fluent-icon>
+      </div>
+
+      <div>
+
+        <h2>
+          {{ mode()==='business'
+              ? 'Business Requirement'
+              : 'Technical Requirement' }}
+        </h2>
+
+        <p>
+          {{ mode()==='business'
+              ? 'Describe what the solution should achieve. The more context you provide, the better your AI blueprint becomes.'
+              : 'Describe the implementation requirement, architecture constraints and technical expectations.' }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="field">
+
+    <label for="requirementInput">
+
+      {{ mode()==='business'
+          ? 'Requirement description'
+          : 'Technical specification' }}
+
+    </label>
+
+    <div class="editor-shell">
+
+      <textarea
+        id="requirementInput"
+        rows="10"
+        [ngModel]="requirement()"
+        (ngModelChange)="requirementChange.emit($event)"
+        [placeholder]="mode()==='business'
+          ? 'Example: Build a hospital appointment booking system with patient registration, appointment scheduling, doctor availability, notifications and an administrator dashboard.'
+          : 'Example: Build a React + Node.js inventory module with REST APIs, JWT authentication, PostgreSQL and role-based access control.'">
+      </textarea>
+
+    </div>
+
+    <div class="editor-footer">
+
+      <div class="hint">
+
+        <app-fluent-icon
+          name=sparkles
+          [size]="16">
+        </app-fluent-icon>
+
+        <span>Include users, business rules, workflows and expected outcomes.</span>
+
+      </div>
+
+      <div class="word-count">
+
+        {{ requirement().length }} characters
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

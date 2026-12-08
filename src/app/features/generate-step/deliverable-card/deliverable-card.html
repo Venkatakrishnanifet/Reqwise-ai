@@ -1,0 +1,48 @@
+<div
+  class="deliverable-row"
+  [class.selected]="option().selected"
+  (click)="onClick()">
+
+  <div class="left">
+
+    <div class="icon">
+
+      <app-fluent-icon
+        [name]="$any(option().icon)"
+        [size]="24">
+      </app-fluent-icon>
+
+    </div>
+
+    <div class="content">
+
+      <h3>{{ option().title }}</h3>
+
+      <p>{{ description() }}</p>
+
+    </div>
+
+  </div>
+
+  <div class="status">
+
+    @if(option().selected){
+
+      <div class="check-circle">
+
+        <app-fluent-icon
+          name="check"
+          [size]="14">
+        </app-fluent-icon>
+
+      </div>
+
+    }@else{
+
+      <div class="empty-circle"></div>
+
+    }
+
+  </div>
+
+</div>

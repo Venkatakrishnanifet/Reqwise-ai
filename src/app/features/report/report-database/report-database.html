@@ -1,0 +1,98 @@
+<section id="database" class="content-card">
+
+  <div class="section-header">
+
+    <div class="section-title">
+
+      <app-fluent-icon name="database" [size]="22"></app-fluent-icon>
+
+      <div>
+        <h2>Database Design</h2>
+        <p>Generated schema and entity overview.</p>
+      </div>
+
+    </div>
+
+    <button class="ai-btn" (click)="improve.emit()">
+      <app-fluent-icon name="sparkles" [size]="16"></app-fluent-icon>
+      Optimize Database
+    </button>
+
+  </div>
+
+  @if(tables().length){
+
+    <div class="database-grid">
+
+      @for(table of tables(); track table.name){
+
+        <div class="table-card">
+
+          <div class="table-top">
+
+            <div class="table-icon">
+              <app-fluent-icon name="database" [size]="22"></app-fluent-icon>
+            </div>
+
+            <span class="entity-pill">TABLE</span>
+
+          </div>
+
+          <div class="table-content">
+
+            <h3>{{ table.name }}</h3>
+
+            <p>{{ table.purpose }}</p>
+
+            @if (table.fields?.length) {
+              <div class="field-list">
+                @for (field of table.fields; track field.name) {
+                  <div><strong>{{ field.name }}</strong><span>{{ field.type }}</span><small>{{ field.key || (field.nullable ? 'Nullable' : 'Required') }}</small>@if (field.notes) { <p>{{ field.notes }}</p> }</div>
+                }
+              </div>
+            } @else {
+              <p class="missing-detail">Field-level schema details were not returned.</p>
+            }
+
+            @if (table.relationships?.length) {
+              <div class="relationship-list"><strong>Relationships</strong>
+                @for (relationship of table.relationships; track relationship.to + relationship.type) {
+                  <span>{{ relationship.type }} → {{ relationship.to }}@if (relationship.onDelete) { · delete {{ relationship.onDelete }} }</span>
+                }
+              </div>
+            }
+
+          </div>
+
+          <div class="table-footer">
+
+            <div class="footer-chip">
+              <app-fluent-icon name="checkcircle" [size]="14"></app-fluent-icon>
+              AI Generated
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="empty-state">
+
+      <div class="empty-icon">
+        <app-fluent-icon name="database" [size]="36"></app-fluent-icon>
+      </div>
+
+      <h3>No database schema available</h3>
+
+      <p>Generate a blueprint to view the database model.</p>
+
+    </div>
+
+  }
+
+</section>

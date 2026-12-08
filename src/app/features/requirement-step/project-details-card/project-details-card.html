@@ -1,0 +1,44 @@
+<section class="project-card">
+
+  <div class="section-header">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <app-fluent-icon name="folder" [size]="20"></app-fluent-icon>
+      </div>
+
+      <div>
+
+        <h2>Project Details</h2>
+
+        <p>Give your project a clear and recognizable name before generating artifacts.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="field">
+
+    <label for="projectName">Project name</label>
+
+    <div class="input-wrap">
+
+      <app-fluent-icon name="folder" [size]="18"></app-fluent-icon>
+
+      <input
+        id="projectName"
+        type="text"
+        [ngModel]="projectName()"
+        (ngModelChange)="projectNameChange.emit($event)"
+        placeholder="Inventory Management System">
+
+    </div>
+
+    <small>This name will appear across your generated blueprint and reports.</small>
+
+  </div>
+
+</section>

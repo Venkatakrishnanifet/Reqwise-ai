@@ -1,0 +1,70 @@
+<section class="console-card">
+
+  <div class="header">
+
+    <div class="header-icon">
+      <app-fluent-icon name="sparkles" [size]="24"></app-fluent-icon>
+    </div>
+
+    <div class="header-content">
+      <h3>Generating your blueprint</h3>
+      <p>Waiting for the selected AI provider to return the requested deliverables.</p>
+    </div>
+
+  </div>
+
+  <div class="progress-section">
+
+    <div class="progress-top">
+      <span>{{ progress()?.completed?.length || 0 }} of {{ progress()?.total || 'selected' }} deliverables complete</span>
+      <strong>Working…</strong>
+    </div>
+
+    <div class="progress-bar" role="progressbar" aria-label="Blueprint generation progress" aria-live="polite" [attr.aria-valuemin]="0" [attr.aria-valuemax]="100" [attr.aria-valuenow]="progressPercent()">
+      <div class="fill" [style.width.%]="progressPercent()"></div>
+    </div>
+
+  </div>
+
+  <div class="log-window">
+
+    @if(messages().length===0){
+
+      <div class="log-item">
+
+        <div class="log-dot loading-dot">
+          <app-fluent-icon name="loader" [size]="14"></app-fluent-icon>
+        </div>
+
+        <span>Preparing generation engine...</span>
+
+      </div>
+
+    }@else{
+
+      @for(item of messages(); track item){
+
+        <div class="log-item">
+
+          <div class="log-dot loading-dot">
+            <app-fluent-icon name="loader" [size]="14"></app-fluent-icon>
+          </div>
+
+          <span>{{ item }}</span>
+
+        </div>
+
+      }
+
+    }
+
+  </div>
+
+  <div class="footer">
+
+    <span>@if(progress()?.current?.length) { Working on: {{ progress()?.current?.join(', ') }}. } @else { Generation time varies by provider and selected deliverables. }</span>
+    <button type="button" class="cancel-generation" (click)="cancel.emit()">Cancel generation</button>
+
+  </div>
+
+</section>

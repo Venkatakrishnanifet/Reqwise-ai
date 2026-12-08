@@ -1,0 +1,31 @@
+<section id="sprint" class="content-card">
+  <div class="section-header">
+    <div class="section-title"><app-fluent-icon name="kanban" [size]="22"></app-fluent-icon><div><h2>Delivery Roadmap</h2><p>Proposed sequence only; tasks are not marked as started or completed.</p></div></div>
+    <div class="ai-pill"><app-fluent-icon name="sparkles" [size]="14"></app-fluent-icon> Planned work</div>
+  </div>
+
+  <div class="sprint-summary">
+    <div class="summary-card"><span>Planned tasks</span><strong>{{ tasks().length }}</strong></div>
+    <div class="summary-card"><span>Estimated effort</span><strong>{{ totalHours() }}h</strong></div>
+    <div class="summary-card"><span>Planning groups</span><strong>{{ sprints().length }}</strong></div>
+  </div>
+
+  @for (sprint of sprints(); track sprint.name) {
+    <section class="roadmap-group">
+      <div class="roadmap-heading"><h3>{{ sprint.name }}</h3><span>{{ sprint.tasks.length }} tasks</span></div>
+      <div class="roadmap-list">
+        @for (task of sprint.tasks; track task.title) {
+          <article class="task-card">
+            <div class="task-top"><div class="task-icon"><app-fluent-icon name="clipboard" [size]="16"></app-fluent-icon></div><span class="hours">{{ task.hours || '—' }}{{ task.hours ? 'h' : '' }}</span></div>
+            <h4>{{ task.title }}</h4>
+            @if (task.description) { <p>{{ task.description }}</p> }
+            @if (task.dependencies?.length) { <div class="task-detail"><strong>Dependencies</strong><span>{{ task.dependencies?.join(', ') }}</span></div> }
+            @if (task.acceptanceCriteria?.length) { <div class="task-detail"><strong>Acceptance criteria</strong><ul>@for (criterion of task.acceptanceCriteria; track criterion) { <li>{{ criterion }}</li> }</ul></div> }
+          </article>
+        }
+      </div>
+    </section>
+  } @empty {
+    <p class="empty-state">No delivery tasks were returned.</p>
+  }
+</section>

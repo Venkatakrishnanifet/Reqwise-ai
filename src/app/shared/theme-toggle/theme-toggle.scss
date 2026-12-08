@@ -1,0 +1,49 @@
+.theme-toggle{
+
+  display:flex;
+
+  gap:8px;
+
+  background: var(--surface-2);
+
+  padding:6px;
+
+  border-radius: 12px;
+
+  border: 1px solid var(--border);
+
+}
+
+.theme-option{
+
+  flex:1;
+
+  border: none;
+
+  background: transparent;
+
+  color: var(--text);
+
+  padding:10px 14px;
+
+  border-radius: 8px;
+
+  cursor:pointer;
+
+  transition:.2s;
+
+}
+
+.theme-option:hover{
+
+  background: var(--surface-hover);
+
+}
+
+.theme-option.active{
+
+  background: var(--primary);
+
+  color: var(--app-text);
+
+}

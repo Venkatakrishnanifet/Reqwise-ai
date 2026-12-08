@@ -1,0 +1,283 @@
+:host{
+  display:block;
+}
+
+/* =========================================
+   VS CODE STYLE REPOSITORY
+========================================= */
+
+.repo-layout{
+
+  display:grid;
+
+  grid-template-columns:300px 1fr;
+
+  gap:22px;
+
+}
+
+/* =========================================
+   EXPLORER
+========================================= */
+
+.explorer{
+
+  display:flex;
+  flex-direction:column;
+
+  overflow:hidden;
+
+  border-radius: 20px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+  background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--app-panel-raised) 98%, transparent),
+      color-mix(in srgb, var(--app-panel-raised) 96%, transparent)
+    );
+
+}
+
+.explorer-header{
+
+  display:flex;
+  align-items:center;
+
+  gap:8px;
+
+  padding:16px 18px;
+
+  border-bottom: 1px solid color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+  color: var(--app-accent);
+
+  font-size:var(--font-body);
+  font-weight:700;
+
+  text-transform:uppercase;
+
+  letter-spacing:.08em;
+
+}
+
+.folder-section{
+
+  border-bottom: 1px solid color-mix(in srgb, var(--app-accent) 6%, transparent);
+
+}
+
+.folder,
+.file{
+
+  width:100%;
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  padding:12px 16px;
+
+  border: none;
+
+  background: transparent;
+
+  text-align:left;
+
+  cursor:pointer;
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  transition:
+    background .18s,
+    color .18s;
+
+}
+
+.folder{
+
+  font-weight:600;
+
+}
+
+.folder:hover,
+.file:hover{
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  color: var(--app-text);
+
+}
+
+.file{
+
+  padding-left:42px;
+
+  font-size:var(--font-body);
+
+}
+
+.file.active{
+
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  color: var(--app-accent);
+
+  border-left: 3px solid color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+}
+
+/* =========================================
+   EDITOR
+========================================= */
+
+.editor{
+
+  display:flex;
+  flex-direction:column;
+
+  overflow:hidden;
+
+  border-radius: 20px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+  background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--app-panel-raised) 98%, transparent),
+      color-mix(in srgb, var(--app-panel-raised) 96%, transparent)
+    );
+
+}
+
+.editor-header{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:14px 18px;
+
+  border-bottom: 1px solid color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+  background: color-mix(in srgb, var(--app-accent) 6%, transparent);
+
+}
+
+.editor-file{
+
+  display:flex;
+  align-items:center;
+
+  gap:8px;
+
+  color: var(--app-text);
+
+  font-weight:600;
+
+}
+
+.editor-language{
+
+  padding:4px 10px;
+
+  border-radius: 999px;
+
+  background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+  color: var(--app-accent);
+
+  font-size:var(--font-caption);
+  font-weight:700;
+
+}
+
+.editor-content{
+
+  overflow:auto;
+
+}
+
+.editor pre{
+
+  margin:0;
+
+  min-height:520px;
+
+  padding:24px;
+
+  overflow:auto;
+
+  color: var(--app-text);
+
+  background: var(--app-panel-bg);
+
+  font-size:var(--font-body);
+  line-height:1.75;
+
+  font-family:
+    "JetBrains Mono",
+    "Fira Code",
+    Consolas,
+    monospace;
+
+  white-space:pre-wrap;
+
+}
+
+/* =========================================
+   BADGE
+========================================= */
+
+.repo-badge{
+
+  display:inline-flex;
+  align-items:center;
+
+  gap:6px;
+
+  padding:6px 12px;
+
+  border-radius: 999px;
+
+  background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+  color: var(--app-accent);
+
+  font-size:var(--font-caption);
+  font-weight:700;
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:900px){
+
+  .repo-layout{
+
+    grid-template-columns:1fr;
+
+  }
+
+  .explorer{
+
+    max-height:340px;
+
+  }
+
+  .editor pre{
+
+    min-height:420px;
+
+  }
+
+}

@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-secondary: #f7f9fc;
+  --surface-soft: #f7f9fc;
+  --surface-2: #f7f9fc;
+  --surface-hover: #edf3f9;
+  --text: #172533;
+  --text-primary: #172533;
+  --text-secondary: #536777;
+  --text-muted: #687b8a;
+  --border: #d5e0e9;
+  --primary: #0f6cbd;
+  --primary-hover: #0b5cad;
+  --primary-soft: #e8f2fc;
+  --success: #067647;
+  --warning: #946200;
+  --danger: #b42318;
+  --shadow-sm: 0 4px 12px rgb(15 23 42 / 6%);
+  --shadow-md: 0 12px 30px rgb(15 23 42 / 10%);
+  --hero-bg: linear-gradient(135deg, #f8fbff, #eef5fc);
+  --hero-glow: rgb(96 165 250 / 18%);
+  --hero-border: #d8e4ef;
+  --app-shell-bg: #eaf0f6;
+  --app-content-bg: #f3f6fa;
+  --app-panel-bg: #ffffff;
+  --app-panel-raised: #f7f9fc;
+  --app-panel-hover: #edf3f9;
+  --app-border: #d5e0e9;
+  --app-text: #172533;
+  --app-muted: #536777;
+  --app-accent: #087e9a;
+  --app-primary: #0f6cbd;
+  --app-success: #067647;
+  --app-warning: #946200;
+  --app-danger: #b42318;
+  --app-highlight: #ffffff;
+  --app-accent-border: color-mix(in srgb, var(--app-accent) 34%, transparent);
+  --app-shadow-color: #172533;
+  --app-overlay: rgb(23 37 51 / 48%);
+  --app-on-primary: #ffffff;
+  --app-input-bg: #ffffff;
+  --app-shadow: 0 10px 28px rgb(27 47 65 / 8%);
+}
+
+body.dark-theme {
+  color-scheme: dark;
+  --bg: #07111d;
+  --surface: #0d1a27;
+  --surface-secondary: #112231;
+  --surface-soft: #112231;
+  --surface-2: #112231;
+  --surface-hover: #183143;
+  --text: #eef5fa;
+  --text-primary: #eef5fa;
+  --text-secondary: #afbfcc;
+  --text-muted: #9aafbf;
+  --border: #263d4e;
+  --primary: #59c9df;
+  --primary-hover: #82d9e8;
+  --primary-soft: #123746;
+  --success: #6ee7b7;
+  --warning: #fbbf24;
+  --danger: #fca5a5;
+  --shadow-sm: 0 4px 12px rgb(0 0 0 / 22%);
+  --shadow-md: 0 16px 36px rgb(0 0 0 / 32%);
+  --hero-bg: linear-gradient(135deg, #102130, #091521);
+  --hero-glow: rgb(37 175 204 / 16%);
+  --hero-border: #244355;
+  --app-shell-bg: #06101a;
+  --app-content-bg: #081522;
+  --app-panel-bg: #0d1a27;
+  --app-panel-raised: #112231;
+  --app-panel-hover: #183143;
+  --app-border: #263d4e;
+  --app-text: #eef5fa;
+  --app-muted: #a9bac8;
+  --app-accent: #59d7e8;
+  --app-primary: #48bad0;
+  --app-success: #6ee7b7;
+  --app-warning: #fbbf24;
+  --app-danger: #fca5a5;
+  --app-highlight: #ffffff;
+  --app-accent-border: color-mix(in srgb, var(--app-accent) 38%, transparent);
+  --app-shadow-color: #000000;
+  --app-overlay: rgb(0 0 0 / 62%);
+  --app-on-primary: #ffffff;
+  --app-input-bg: #091724;
+  --app-shadow: 0 14px 36px rgb(0 0 0 / 24%);
+}
+
+body.dark-theme app-root :is(h1, h2, h3, h4, label, summary, .label, .card-title) {
+  color: var(--app-text);
+}
+
+body.dark-theme app-root :is(p, small, .description, .subtitle, .helper-text) {
+  color: var(--app-muted);
+}
+
+body.dark-theme app-root :is(
+  .workflow-status, .command-bar, .rail, .drawer, .recent-card, .flow-details,
+  .work-scope, .requirement-extras, .existing-advanced, .project-card, .editor-card,
+  .stack-area, .choice-group, .technology-summary, .generation-choice,
+  .deliverable-customizer, .workspace-card, .work-type-option, .tech-card,
+  .architecture-panel, .architecture-card, .preset-options button, .deliverable-row,
+  .surface, .console-card, .setting-group, .help-panel
+) {
+  background: var(--app-panel-bg);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+body.dark-theme app-root :is(.workspace-card.selected, .work-type-option.active, .tech-card.active,
+  .architecture-card.active, .preset-options button.active, .deliverable-row.selected) {
+  border-color: var(--app-accent);
+  background: var(--app-panel-hover);
+}
+
+body.dark-theme app-root :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+  background-color: var(--app-input-bg);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--app-content-bg);
+  color: var(--app-text);
+}
+
+body { transition: background-color .2s ease, color .2s ease; }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+app-root {
+  display: block;
+  min-height: 100vh;
+  background: var(--app-shell-bg);
+  color: var(--app-text);
+}
+
+/* The workflow screens were originally authored with fixed dark colors.
+   These shared overrides keep the light palette consistent across child components. */
+body:not(.dark-theme) app-root {
+  color: var(--app-text);
+}
+
+body:not(.dark-theme) app-root :is(
+  .workspace-content, .workspace-layout, .mode-page, .requirement-page,
+  .technology-page, .generate-page
+) {
+  background: var(--app-content-bg) !important;
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root :is(h1, h2, h3, h4, label, summary, .label, .card-title) {
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root :is(.project-item strong, .card-body strong, .selected-count, .choice-value, .choice-action) {
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root :is(p, small, .description, .subtitle, .helper-text) {
+  color: var(--app-muted) !important;
+}
+
+body:not(.dark-theme) app-root :is(
+  .workflow-status, .draft-menu-content, .rail, .recent-card, .flow-details,
+  .work-scope, .requirement-extras, .existing-advanced, .project-card,
+  .editor-card, .stack-area, .choice-group, .technology-summary,
+  .generation-choice, .deliverable-customizer, .workspace-card,
+  .work-type-option, .tech-card, .architecture-option, .preset-options button,
+  .surface, .architecture-panel, .deliverable-card, .deliverable-row,
+  .console-card, .setting-group, .drawer, .help-panel,
+  .provider-card, .recent-projects, .template-card, .quality-card, .insight-card,
+  .technology-card, .architecture-card, .summary-card
+) {
+  background: var(--app-panel-bg) !important;
+  border-color: var(--app-border) !important;
+  box-shadow: var(--app-shadow) !important;
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root :is(.work-type-option, .workspace-card, .tech-card, .architecture-option, .preset-options button, .deliverable-card, .text-action) {
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root :is(
+  .work-type-option.active, .workspace-card.selected, .tech-card.active,
+  .architecture-card.active, .preset-options button.active, .deliverable-row.selected,
+  .template-card.selected
+) {
+  border-color: var(--primary) !important;
+  background: var(--surface-hover) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent) !important;
+}
+
+body:not(.dark-theme) app-root :is(
+  .page-heading h1, .workspace-section h2, .work-scope h2, .section-header h2,
+  .section-header h3, .choice-heading h2, .page-title, .card-body h3,
+  .work-type-title, .field label, .existing-field label, summary,
+  .preset-options button strong, .deliverable-card h3
+) {
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root :is(.validation, [role='alert'], .error) {
+  color: var(--app-danger) !important;
+}
+
+body:not(.dark-theme) app-root :is(.primary-btn, .primary-button, .btn-primary, .ai-btn, .cta-button),
+body:not(.dark-theme) app-root :is(.primary-btn, .primary-button, .btn-primary, .ai-btn, .cta-button) * {
+  color: var(--app-on-primary) !important;
+}
+
+body:not(.dark-theme) app-root :is(
+  .page-heading p, .work-scope p, .section-header p, .card-body p,
+  .work-type-description, .page-hint, .choice-heading p,
+  .preset-options button span, .existing-context-privacy,
+  .group-description, .field-hint, .muted
+) {
+  color: var(--app-muted) !important;
+}
+
+body:not(.dark-theme) app-root :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+  background-color: var(--app-input-bg) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root :is(input, textarea, select)::placeholder {
+  color: var(--app-muted) !important;
+  opacity: 1;
+}
+
+body:not(.dark-theme) app-root :is(.text-action, .choice-value, .choice-action, .selected-count, .provider-status) {
+  color: var(--app-text) !important;
+}
+
+body:not(.dark-theme) app-root .workflow-progress-track { background: var(--app-border); }
+body:not(.dark-theme) app-root .workflow-progress-copy span { color: var(--app-muted); }
+body:not(.dark-theme) app-root .workflow-progress-copy strong { color: var(--app-text); }
+body:not(.dark-theme) app-root .command-bar,
+body:not(.dark-theme) app-root .drawer {
+  background: var(--app-panel-bg) !important;
+  border-color: var(--app-border) !important;
+  box-shadow: var(--app-shadow) !important;
+}
+body:not(.dark-theme) app-root .brand-text .title { color: var(--app-text) !important; }
+body:not(.dark-theme) app-root :is(.brand-text .subtitle, .search-box, .search-box kbd, .icon-button) { color: var(--app-muted) !important; }
+body:not(.dark-theme) app-root :is(.search-box, .search-box kbd, .icon-button, .segment-btn, .setting-group button:not(.danger-btn):not(.primary-btn):not(.secondary-btn)) {
+  background-color: var(--app-panel-raised);
+  border-color: var(--app-border);
+}
+body:not(.dark-theme) app-root .draft-menu > summary { color: var(--app-text); border-color: var(--app-border); }
+body:not(.dark-theme) app-root .draft-menu-content { background: var(--app-panel-bg); border-color: var(--app-border); box-shadow: var(--app-shadow); }
+body:not(.dark-theme) app-root .draft-menu-content button { color: var(--app-text); }
+body:not(.dark-theme) app-root .draft-menu-content small { color: var(--app-muted); }
+body:not(.dark-theme) app-root .setting-group :is(button:not(.danger-btn):not(.primary-btn):not(.secondary-btn), .segment-btn) { color: var(--app-text); }
+
+body:not(.dark-theme) app-root .rail {
+  background: var(--app-panel-bg) !important;
+  box-shadow: var(--app-shadow) !important;
+}
+
+body:not(.dark-theme) app-root .rail-item { color: var(--app-muted); }
+body:not(.dark-theme) app-root .rail-item.active { color: var(--app-accent); background: var(--app-panel-hover); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,64 @@
+<header class="workspace-header">
+
+  <div class="header-left">
+
+    <span class="eyebrow">
+      @switch(mode()){
+        @case('business'){ BUSINESS BLUEPRINT }
+        @case('developer'){ DEVELOPER BLUEPRINT }
+        @case('tester'){ QA BLUEPRINT }
+      }
+    </span>
+
+    <h1>{{ projectName() || 'Enterprise Project' }}</h1>
+
+    <p class="subtitle">A structured draft from your requirement. Review assumptions and generated deliverables before implementation.</p>
+
+    <div class="tech-stack">
+      <span>{{ frontend() }}</span>
+      <span>{{ backend() }}</span>
+      <span>{{ database() }}</span>
+      <span>{{ cloud() }}</span>
+    </div>
+
+    <div class="status-row">
+
+      <div class="project-status">
+        <span class="status-dot"></span>
+        Draft blueprint
+      </div>
+
+      <div class="ai-pill">
+        <app-fluent-icon name=sparkles [size]=14></app-fluent-icon>
+        AI-generated draft
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="header-right">
+
+    <button class="primary-btn" type="button" (click)="export.emit()">
+      <app-fluent-icon name=download [size]=18></app-fluent-icon>
+      Starter Kit
+    </button>
+
+    <button class="secondary-btn" type="button" (click)="pdf.emit()">
+      <app-fluent-icon name=filepdf [size]=18></app-fluent-icon>
+      PDF
+    </button>
+
+    <button class="secondary-btn" type="button" (click)="save.emit()">
+      <app-fluent-icon name=save [size]=18></app-fluent-icon>
+      Save
+    </button>
+
+    <button class="secondary-btn" type="button" (click)="dashboard.emit()">
+      <app-fluent-icon name=layoutdashboard [size]=18></app-fluent-icon>
+      Dashboard
+    </button>
+
+  </div>
+
+</header>

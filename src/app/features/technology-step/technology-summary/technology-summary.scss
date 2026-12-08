@@ -1,0 +1,259 @@
+:host{
+  display:block;
+  opacity:1;
+  filter:none;
+  isolation:isolate;
+}
+
+/* =========================================
+   TECHNOLOGY SUMMARY
+========================================= */
+
+.summary-card{
+
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+
+  padding:28px;
+
+  border-radius: 18px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 15%, transparent);
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--app-overlay) 95%, transparent),
+    color-mix(in srgb, var(--app-panel-raised) 92%, transparent)
+  );
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 3%, transparent),
+    0 8px 30px color-mix(in srgb, var(--app-shadow-color) 18%, transparent);
+
+}
+
+/* ---------- Header ---------- */
+
+.card-header{
+  display:flex;
+  align-items:flex-start;
+}
+
+.title-group{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+
+.header-icon{
+
+  width:42px;
+  height:42px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 12px;
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+  color: var(--app-accent);
+
+}
+
+.title-group h3{
+
+  margin:0;
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-title);
+  line-height:30px;
+  font-weight:600;
+
+  color: var(--app-text);
+
+}
+
+.title-group p{
+
+  margin:4px 0 0;
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+  line-height:20px;
+
+  color: var(--app-muted);
+
+}
+
+/* ---------- Grid ---------- */
+
+.summary-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:14px;
+
+}
+
+.summary-item{
+
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+
+  min-height:82px;
+
+  padding:18px;
+
+  border-radius: 14px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 15%, transparent);
+
+  background: color-mix(in srgb, var(--app-overlay) 35%, transparent);
+
+}
+
+.label{
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-caption);
+  line-height:16px;
+  font-weight:600;
+
+  letter-spacing:.08em;
+  text-transform:uppercase;
+
+  color: var(--app-accent);
+
+}
+
+.summary-item strong{
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-heading);
+  line-height:24px;
+  font-weight:600;
+
+  color: var(--app-text);
+
+}
+
+/* ---------- Architecture ---------- */
+
+.architecture-section{
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  padding-top:22px;
+
+  border-top: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+}
+
+.architecture-section h4{
+
+  margin:0;
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-heading);
+  line-height:24px;
+  font-weight:600;
+
+  color: var(--app-text);
+
+}
+
+.chip-group{
+
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+
+}
+
+.chip{
+
+  display:inline-flex;
+  align-items:center;
+
+  padding:8px 14px;
+
+  border-radius: 999px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 22%, transparent);
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  color: var(--app-accent);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+  line-height:18px;
+  font-weight:600;
+
+}
+
+/* Force text colors inside Technology Summary */
+
+.summary-card,
+.summary-card *{
+  font-family:var(--font-family);
+}
+
+.summary-card h3,
+.summary-card h4{
+  color: var(--app-text) !important;
+}
+
+.summary-card p{
+  color: var(--app-muted) !important;
+}
+
+.summary-card .label{
+  color: var(--app-accent) !important;
+}
+
+.summary-card strong{
+  color: var(--app-text) !important;
+}
+
+.summary-card .chip{
+  color: var(--app-accent) !important;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:900px){
+
+  .summary-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media(max-width:768px){
+
+  .summary-card{
+    padding:22px;
+    gap:20px;
+  }
+
+  .summary-grid{
+    grid-template-columns:1fr;
+  }
+
+}

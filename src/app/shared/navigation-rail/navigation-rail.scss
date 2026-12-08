@@ -1,0 +1,249 @@
+:host{
+  display:block;
+  height:100%;
+}
+
+/* ==========================================
+   REQWISE NAVIGATION RAIL
+========================================== */
+
+.rail{
+
+  position:sticky;
+  top:84px;
+
+  width:72px;
+
+  margin:16px;
+
+  padding:14px 8px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+  border-radius: 24px;
+
+  background: radial-gradient(circle at top, var(--hero-glow), transparent 36%),
+    linear-gradient(180deg,var(--app-panel-bg),var(--app-content-bg));
+
+  border: 1px solid var(--app-border);
+
+  box-shadow: 0 24px 50px color-mix(in srgb, var(--app-shadow-color) 35%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 3%, transparent);
+
+  overflow:hidden;
+
+}
+
+.rail::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+  background-size:30px 30px;
+
+  pointer-events:none;
+
+}
+
+/* ==========================================
+   Items
+========================================== */
+
+.rail-item{
+
+  position:relative;
+
+  width:100%;
+
+  height:72px;
+
+  border: none;
+  border-radius: 18px;
+
+  background: transparent;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  gap:6px;
+
+  cursor:pointer;
+
+  color: var(--app-muted);
+
+  font-family:var(--font-family);
+
+  transition:
+    transform .18s,
+    background .18s,
+    color .18s,
+    box-shadow .18s;
+
+}
+
+/* Hover */
+
+.rail-item:not(.disabled):hover{
+
+  transform:translateY(-2px);
+
+  background: color-mix(in srgb, var(--app-accent) 5%, transparent);
+
+  color: var(--app-text);
+
+}
+
+/* ==========================================
+   Active
+========================================== */
+
+.rail-item.active{
+
+  background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+  color: var(--app-accent);
+
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-accent) 24%, transparent),
+    0 0 22px color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+}
+
+.rail-item.active::before{
+
+  content:"";
+
+  position:absolute;
+
+  left:-8px;
+
+  top:18px;
+  bottom:18px;
+
+  width:4px;
+
+  border-radius: 999px;
+
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  box-shadow: 0 0 14px color-mix(in srgb, var(--app-accent) 70%, transparent);
+
+}
+
+/* ==========================================
+   Icon
+========================================== */
+
+.icon-wrap{
+
+  width:40px;
+  height:40px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 12px;
+
+  transition:.18s;
+
+}
+
+.rail-item.active .icon-wrap{
+
+  background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+}
+
+/* ==========================================
+   Label
+========================================== */
+
+.rail-item span{
+
+  font-size:var(--font-caption);
+  font-weight:600;
+
+  line-height:1.2;
+
+  text-align:center;
+
+  word-break:keep-all;
+
+  overflow-wrap:normal;
+
+  hyphens:none;
+
+}
+
+/* ==========================================
+   Locked
+========================================== */
+
+.rail-item.disabled{
+
+  cursor:default;
+
+  color: var(--app-accent);
+
+}
+
+.rail-item.disabled .icon-wrap{
+
+  opacity:.45;
+
+}
+
+.rail-item:disabled{
+
+  pointer-events:none;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:900px){
+
+  .rail{
+
+    width:64px;
+
+    margin:10px;
+
+    padding:10px 6px;
+
+  }
+
+  .rail-item{
+
+    height:64px;
+
+    border-radius: 16px;
+
+  }
+
+  .icon-wrap{
+
+    width:36px;
+    height:36px;
+
+  }
+
+  .rail-item span{
+
+    font-size:var(--font-caption);
+
+  }
+
+}

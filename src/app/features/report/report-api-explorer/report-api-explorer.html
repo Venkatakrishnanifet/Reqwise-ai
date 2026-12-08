@@ -1,0 +1,131 @@
+<section id="api" class="content-card">
+
+    <div class="section-header">
+
+        <div class="section-title">
+
+            <app-fluent-icon name="cloud" [size]="22">
+            </app-fluent-icon>
+
+            <div>
+
+                <h2>API Explorer</h2>
+
+                <p>Generated REST contracts with example payloads and response codes.</p>
+
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button class="secondary-btn" (click)="downloadOpenApi()">
+
+                <app-fluent-icon name="download" [size]="16">
+                </app-fluent-icon>
+
+                OpenAPI
+
+            </button>
+
+            <button class="ai-btn" (click)="improve.emit()">
+
+                <app-fluent-icon name="sparkles" [size]="16">
+                </app-fluent-icon>
+
+                Improve APIs
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="endpoint-list">
+
+        @for(api of apis(); track api.endpoint){
+
+        <div class="endpoint-card">
+
+            <button class="endpoint-header" (click)="toggle.emit(api.endpoint)">
+
+                <div class="endpoint-left">
+
+                    <span class="method" [class.post]="api.method==='POST'" [class.get]="api.method==='GET'"
+                        [class.put]="api.method==='PUT'" [class.delete]="api.method==='DELETE'">
+
+                        {{ api.method }}
+
+                    </span>
+
+                    <div>
+
+                        <strong>{{ api.endpoint }}</strong>
+
+                        <p>{{ api.purpose }}</p>
+
+                    </div>
+
+                </div>
+
+                <app-fluent-icon [name]="expanded()===api.endpoint ? 'chevronup':'chevrondown'" [size]="18"
+                    color="info">
+                </app-fluent-icon>
+
+            </button>
+
+            @if(expanded()===api.endpoint){
+
+            <div class="endpoint-body">
+
+                <div class="payload-card">
+
+                    <div class="payload-header">
+
+                        <span>Request</span>
+
+                        <button type="button" class="copy-btn" (click)="copyRequest(api.requestBody)">
+
+                            <app-fluent-icon name="clipboard" [size]="14">
+                            </app-fluent-icon>
+
+                            {{ copyState() === 'copied' ? 'Copied' : copyState() === 'error' ? 'Copy failed' : 'Copy request' }}
+
+                        </button>
+
+                    </div>
+
+                    <pre>{{ api.requestBody | json }}</pre>
+
+                </div>
+
+                <div class="payload-card">
+
+                    <div class="payload-header">
+
+                        <span>Response</span>
+
+                    </div>
+
+                    <pre>{{ api.responseBody | json }}</pre>
+
+                </div>
+
+                <div class="status-row">
+                    @for(code of api.statusCodes ?? []; track code) {
+                        <span class="status" [class.success]="code < 400" [class.warning]="code >= 400 && code < 500" [class.danger]="code >= 500">{{ code }}</span>
+                    }
+
+                </div>
+
+            </div>
+
+            }
+
+        </div>
+
+        }
+
+    </div>
+
+</section>

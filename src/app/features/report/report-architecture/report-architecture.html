@@ -1,0 +1,106 @@
+<section id="architecture" class="content-card">
+
+    <div class="section-header">
+
+        <div class="section-title">
+
+            <app-fluent-icon name="workflow" [size]="22"></app-fluent-icon>
+
+            <div>
+                <h2>Solution Architecture</h2>
+                <p>Components and boundaries based on the generated design.</p>
+            </div>
+
+        </div>
+
+        <button type="button" class="ai-btn" (click)="improve.emit()">
+            <app-fluent-icon name="sparkles" [size]="16"></app-fluent-icon>
+            Review design
+        </button>
+
+    </div>
+
+    <!-- Architecture Flow -->
+
+    <div class="architecture-flow">
+
+        <div class="flow-card">
+
+            <div class="icon-box">
+                <app-fluent-icon name="code" [size]="22"></app-fluent-icon>
+            </div>
+
+            <span>Frontend</span>
+
+            <strong>{{ frontend() }}</strong>
+
+        </div>
+
+        <div class="flow-arrow">
+            <app-fluent-icon name="arrowright" [size]="22"></app-fluent-icon>
+        </div>
+
+        <div class="flow-card">
+
+            <div class="icon-box">
+                <app-fluent-icon name="cloud" [size]="22"></app-fluent-icon>
+            </div>
+
+            <span>Backend</span>
+
+            <strong>{{ backend() }}</strong>
+
+        </div>
+
+        <div class="flow-arrow">
+            <app-fluent-icon name="arrowright" [size]="22"></app-fluent-icon>
+        </div>
+
+        <div class="flow-card">
+
+            <div class="icon-box">
+                <app-fluent-icon name="database" [size]="22"></app-fluent-icon>
+            </div>
+
+            <span>Database</span>
+
+            <strong>{{ database() }}</strong>
+
+        </div>
+
+        <div class="flow-arrow">
+            <app-fluent-icon name="arrowright" [size]="22"></app-fluent-icon>
+        </div>
+
+        <div class="flow-card">
+
+            <div class="icon-box">
+                <app-fluent-icon name="cloud" [size]="22"></app-fluent-icon>
+            </div>
+
+            <span>Cloud</span>
+
+            <strong>{{ cloud() }}</strong>
+
+        </div>
+
+    </div>
+
+    <!-- Architecture Documentation -->
+
+    <div class="architecture-description">
+
+        <div class="doc-header">
+
+            <app-fluent-icon name="bookopen" [size]="18"></app-fluent-icon>
+
+            <h3>Architecture Overview</h3>
+
+        </div>
+
+        <div class="architecture-doc">
+            <p>{{ architecture() }}</p>
+        </div>
+    </div>
+
+</section>

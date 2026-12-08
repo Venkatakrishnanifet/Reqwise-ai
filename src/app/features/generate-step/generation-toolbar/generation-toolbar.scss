@@ -1,0 +1,167 @@
+:host {
+    display: block;
+}
+
+/* =========================================
+   GENERATION TOOLBAR
+   Matches Premium Fluent Theme
+========================================= */
+
+.toolbar {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    flex-wrap: wrap;
+
+}
+
+/* ---------- Left Actions ---------- */
+
+.toolbar>button {
+
+    height: 44px;
+
+}
+
+/* ---------- Selection Summary ---------- */
+
+
+
+.selection-summary {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    height: 44px;
+
+    padding: 0 16px 0 12px;
+
+    border: 1px solid color-mix(in srgb, var(--app-primary) 18%, transparent);
+    border-radius: 999px;
+
+    background: linear-gradient(135deg,
+            color-mix(in srgb, var(--app-overlay) 65%, transparent),
+            color-mix(in srgb, var(--app-panel-raised) 55%, transparent));
+
+    color: var(--app-muted);
+
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+
+    margin-left: auto;
+
+}
+
+.selection-summary span:last-child {
+    white-space: nowrap;
+}
+
+/* ---------- Counter ---------- */
+
+.badge {
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg,
+            var(--app-primary),
+            var(--app-primary));
+
+    color: var(--app-text);
+
+    font-size: var(--font-body);
+    font-weight: 700;
+
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--app-shadow-color) 30%, transparent);
+
+}
+
+/* ---------- Ghost Buttons ---------- */
+
+.ghost {
+
+    height: 44px;
+
+    padding: 0 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid color-mix(in srgb, var(--app-primary) 18%, transparent);
+    border-radius: 12px;
+
+    background: color-mix(in srgb, var(--app-overlay) 55%, transparent);
+    backdrop-filter: blur(12px);
+
+    color: var(--app-text);
+
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        transform .18s,
+        border-color .18s,
+        box-shadow .18s;
+
+}
+
+.ghost:hover {
+
+    transform: translateY(-1px);
+
+    border-color: color-mix(in srgb, var(--app-primary) 35%, transparent);
+
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--app-shadow-color) 12%, transparent);
+
+}
+
+.ghost:active {
+
+    transform: translateY(0);
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:768px) {
+
+    .toolbar {
+
+        flex-direction: column;
+        align-items: stretch;
+
+    }
+
+    .ghost {
+
+        width: 100%;
+
+    }
+
+    .selection-summary {
+
+        width: 100%;
+
+        margin-left: 0;
+
+        justify-content: center;
+
+    }
+
+}

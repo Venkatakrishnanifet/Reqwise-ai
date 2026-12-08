@@ -1,0 +1,344 @@
+:host{
+  display:block;
+}
+
+/* ==========================================
+   TEMPLATE CARDS
+   Matches Workspace + Requirement Hero
+========================================== */
+
+.template-section{
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius: 22px;
+
+  padding:28px;
+
+  background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--app-accent) 10%, transparent), transparent 34%),
+    linear-gradient(135deg,var(--app-panel-bg) 0%,var(--app-panel-bg) 48%,var(--app-panel-bg) 100%);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  box-shadow: 0 20px 45px color-mix(in srgb, var(--app-shadow-color) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 3%, transparent);
+
+}
+
+.template-section::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+  background-size:28px 28px;
+
+  pointer-events:none;
+
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+.section-header{
+
+  position:relative;
+  z-index:2;
+
+  margin-bottom:26px;
+
+}
+
+.header-left{
+
+  display:flex;
+  align-items:flex-start;
+
+  gap:16px;
+
+}
+
+.header-icon{
+
+  width:46px;
+  height:46px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 14px;
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+  color: var(--app-accent);
+
+  flex-shrink:0;
+
+}
+
+.section-header h2{
+
+  margin:0;
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-title);
+
+  font-weight:700;
+
+  letter-spacing:-.02em;
+
+}
+
+.section-header p{
+
+  margin:8px 0 0;
+
+  color: var(--app-muted);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-heading);
+
+  line-height:1.6;
+
+}
+
+/* ==========================================
+   Grid
+========================================== */
+
+.template-grid{
+
+  position:relative;
+  z-index:2;
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:22px;
+
+}
+
+/* ==========================================
+   Card
+========================================== */
+
+.template-card{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:18px;
+
+  padding:24px;
+
+  min-height:250px;
+
+  border-radius: 22px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+  color: inherit;
+
+  text-align:left;
+
+  cursor:pointer;
+
+  transition:
+    transform .22s,
+    border-color .22s,
+    box-shadow .22s,
+    background .22s;
+
+}
+
+.template-card:hover{
+
+  transform:translateY(-5px);
+
+  border-color: color-mix(in srgb, var(--app-accent) 35%, transparent);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 5%, transparent);
+
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+}
+
+/* ==========================================
+   Top
+========================================== */
+
+.card-top{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:flex-start;
+
+}
+
+.icon-wrap{
+
+  width:60px;
+  height:60px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 18px;
+
+  border: 1px solid var(--app-border);
+
+}
+
+.icon-wrap.ecommerce{
+
+  background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  color: var(--app-accent);
+
+}
+
+.icon-wrap.hr{
+
+  background: color-mix(in srgb, var(--app-primary) 12%, transparent);
+
+  color: var(--app-accent);
+
+}
+
+.icon-wrap.banking{
+
+  background: color-mix(in srgb, var(--app-success) 12%, transparent);
+
+  color: var(--app-accent);
+
+}
+
+.badge{
+
+  padding:6px 10px;
+
+  border-radius: 999px;
+
+  background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 20%, transparent);
+
+  color: var(--app-accent);
+
+  font-size:var(--font-caption);
+
+  font-weight:700;
+
+  text-transform:uppercase;
+
+}
+
+/* ==========================================
+   Content
+========================================== */
+
+.template-card h3{
+
+  margin:0;
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-title);
+
+  font-weight:700;
+
+}
+
+.template-card p{
+
+  margin:0;
+
+  color: var(--app-muted);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+
+  line-height:1.7;
+
+  flex:1;
+
+}
+
+/* ==========================================
+   Footer
+========================================== */
+
+.card-footer{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding-top:16px;
+
+  border-top: 1px solid var(--app-border);
+
+  color: var(--app-accent);
+
+  font-size:var(--font-body);
+
+  font-weight:600;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:1100px){
+
+  .template-grid{
+
+    grid-template-columns:1fr;
+
+  }
+
+}
+
+@media(max-width:768px){
+
+  .template-section{
+
+    padding:22px;
+
+  }
+
+  .template-card{
+
+    min-height:210px;
+
+    padding:20px;
+
+  }
+
+}

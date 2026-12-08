@@ -1,0 +1,234 @@
+<app-fluent-command-bar
+  [theme]="theme()"
+  (toggleTheme)="toggleTheme()"
+  (helpClick)="helpOpen.set(true)"
+  (settingsClick)="openSettings()"
+  (searchFocus)="commandPaletteOpen.set(true)">
+</app-fluent-command-bar>
+
+<div class="workspace-layout">
+
+  <app-navigation-rail
+    [active]="
+      currentStep()===steps.Mode ? 'mode' :
+      currentStep()===steps.Requirement ? 'requirement' :
+      currentStep()===steps.Technology ? 'technology' :
+      currentStep()===steps.Roadmap ? 'generate' :
+      'report'
+    "
+    [unlocked]="getUnlockedSteps()"
+    (navigate)="onNavigate($event)">
+  </app-navigation-rail>
+
+  <main class="workspace-content">
+
+    <div class="workflow-status">
+      <div class="workflow-progress-copy">
+        <span>Step {{ workflowProgress().current }} of {{ workflowProgress().total }}</span>
+        <strong>{{ workflowProgress().label }}</strong>
+      </div>
+      <div class="workflow-progress-track" role="progressbar" aria-label="Workflow progress"
+        [attr.aria-valuemin]="1" [attr.aria-valuemax]="workflowProgress().total"
+        [attr.aria-valuenow]="workflowProgress().current">
+        <span [style.width.%]="workflowProgress().percent"></span>
+      </div>
+      <button type="button" class="walkthrough-launch" (click)="openWalkthrough()" aria-label="Replay the 30-second ReqWise walkthrough">
+        <span aria-hidden="true">▶</span> How it works
+      </button>
+      <button type="button" class="provider-status" [class.ready]="providerReadiness().state === 'verified'"
+        (click)="openSettings()" aria-label="Open AI provider settings">
+        <span class="provider-status-dot"></span>{{ providerReadiness().label }}
+      </button>
+      <details class="draft-menu">
+        <summary>Draft @if (draftSaveState() === 'saving') { <span>Saving</span> } @else if (draftSaveState() === 'saved') { <span>Saved {{ draftSavedAtLabel() }}</span> } @else if (draftSaveState() === 'error') { <span>Save failed</span> }</summary>
+        <div class="draft-menu-content">
+          <button type="button" (click)="saveDraft()">Save now</button>
+          @if (draftAvailable()) {
+            <button type="button" (click)="resumeDraft()">Resume saved work</button>
+            <button type="button" class="draft-delete" (click)="clearDraft()">Delete draft</button>
+          }
+          <small>Work autosaves in this browser. Provider credentials stay in memory and are never saved.</small>
+        </div>
+      </details>
+    </div>
+
+    @switch(currentStep()){
+
+    <!-- ========================= -->
+    <!-- MODE -->
+    <!-- ========================= -->
+
+    @case(steps.Mode){
+
+    <app-mode-step
+      [mode]="mode()"
+      (recentOpen)="restoreProject($event)"
+      (projectOpened)="restoreProject($event)"
+      (modeChange)="onModeChange($any($event))"
+      (openSettings)="openSettings()"
+      (next)="next()">
+    </app-mode-step>
+
+    }
+
+    <!-- ========================= -->
+    <!-- REQUIREMENT -->
+    <!-- ========================= -->
+
+    @case(steps.Requirement){
+
+    @defer (when currentStep() === steps.Requirement) {
+    <app-requirement-step
+      [projectName]="projectName"
+      [requirement]="requirement"
+      [context]="context"
+      (projectNameChange)="onProjectNameChange($event)"
+      (requirementChange)="onRequirementChange($event)"
+      (contextChange)="onContextChange($event)"
+      (previous)="previous()"
+      (next)="next()">
+    </app-requirement-step>
+    } @placeholder {
+      <div class="step-loading" role="status">Loading requirement workspace…</div>
+    }
+
+    }
+
+    <!-- ========================= -->
+    <!-- TECHNOLOGY -->
+    <!-- ========================= -->
+
+    @case(steps.Technology){
+
+    @defer (when currentStep() === steps.Technology) {
+    <app-technology-step
+      [mode]="mode()"
+      [context]="context"
+      (contextChange)="onContextChange($event)"
+      (previous)="previous()"
+      (next)="next()">
+    </app-technology-step>
+    } @placeholder {
+      <div class="step-loading" role="status">Loading technology choices…</div>
+    }
+
+    }
+
+    <!-- ========================= -->
+    <!-- GENERATE -->
+    <!-- ========================= -->
+
+    @case(steps.Roadmap){
+
+    @defer (when currentStep() === steps.Roadmap) {
+    <section class="provider-readiness" [attr.data-state]="providerReadiness().state" aria-live="polite">
+      <div class="provider-readiness-copy">
+        <strong>{{ providerReadiness().label }}</strong>
+        <span>{{ providerReadiness().description }} Requirement and technology details remain available without connecting a provider.</span>
+      </div>
+      <button type="button" (click)="openSettings()">{{ providerReadiness().state === 'verified' ? 'Provider settings' : 'Open settings' }}</button>
+    </section>
+    <app-generate-step
+      [mode]="mode()"
+      [loading]="loading()"
+      [loadingMessages]="loadingMessages()"
+      [progress]="generationProgress()"
+      [selectedModules]="selectedModules()"
+      [selectionInitialized]="generationSelectionInitialized"
+      [error]="generationError()"
+      (previous)="previous()"
+      (selectionChange)="onGenerationSelectionChange($event)"
+      (cancel)="cancelGeneration()"
+      (generate)="analyze($event)">
+    </app-generate-step>
+    } @placeholder {
+      <div class="step-loading" role="status">Loading deliverables…</div>
+    }
+
+    }
+
+    <!-- ========================= -->
+    <!-- REPORT -->
+    <!-- ========================= -->
+
+    @case(steps.Report){
+
+    @if(result()){
+
+    @defer {
+    <app-report
+      [mode]="mode()"
+      [result]="result()"
+      [projectName]="projectName"
+      [requirement]="requirement"
+      [blueprint]="blueprint()"
+      [context]="context"
+      [selectedModules]="reportModules()"
+      (retryIncomplete)="retryIncompleteSections()"
+      >
+    </app-report>
+    } @placeholder {
+      <div class="report-loading" role="status">Loading report...</div>
+    }
+
+    }
+
+    }
+
+    }
+
+  </main>
+
+</div>
+
+@if (walkthroughOpen()) {
+  <app-product-walkthrough (finished)="closeWalkthrough()"></app-product-walkthrough>
+}
+
+@defer (when settingsOpen()) {
+<app-settings-drawer
+  [open]="settingsOpen()"
+  [theme]="theme()"
+  [providers]="providers"
+  [selectedProvider]="selectedProvider"
+  [modelOverride]="modelOverride"
+  [apiKey]="apiKey"
+  [chatGptConnection]="ai.chatGptConnection()"
+  (selectedProviderChange)="onProviderChange($event)"
+  (modelOverrideChange)="onModelOverrideChange($event)"
+  (apiKeyChange)="onApiKeyChange($event)"
+  (providerTested)="onProviderTested($event)"
+  (clearLocalData)="clearAllLocalData()"
+  (themeChange)="changeTheme($event)"
+  (close)="closeSettings()">
+</app-settings-drawer>
+} @placeholder {}
+
+@defer (when helpOpen()) {
+<app-help-center
+  [open]="helpOpen()"
+  [unlocked]="getUnlockedSteps()"
+  (navigate)="onHelpNavigate($event)"
+  (openSettings)="openSettings()"
+  (search)="openCommandSearch()"
+  (close)="closeHelp()">
+</app-help-center>
+} @placeholder {}
+
+@if(toastMessage()){
+
+<app-toast
+  [message]="toastMessage()"
+  [type]="toastType()">
+</app-toast>
+
+}
+
+@defer (when commandPaletteOpen()) {
+<app-command-palette
+  [open]="commandPaletteOpen()"
+  [unlocked]="getUnlockedSteps()"
+  (execute)="runCommand($event)"
+  (close)="commandPaletteOpen.set(false)">
+</app-command-palette>
+} @placeholder {}

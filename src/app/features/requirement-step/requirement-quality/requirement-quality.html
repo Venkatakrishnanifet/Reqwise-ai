@@ -1,0 +1,77 @@
+<div class="quality-card">
+
+  <div class="quality-header">
+
+    <div class="title-group">
+
+      <div class="icon-box">
+        <app-fluent-icon name=shield [size]=22></app-fluent-icon>
+      </div>
+
+      <div>
+
+        <h3>Requirement completeness check</h3>
+
+        <p>Simple wording signals to help you review the requirement before generation.</p>
+
+      </div>
+
+    </div>
+
+    <div class="score-circle">
+
+      <span class="score-value">{{ analysis().score }}</span>
+
+      <span class="score-label">%</span>
+
+    </div>
+
+  </div>
+
+  <div class="progress-wrapper">
+
+    <div class="progress-track">
+
+      <div
+        class="progress-fill"
+        [style.width.%]="analysis().score">
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="check-grid">
+
+    @for(item of analysis().checks; track item.label){
+
+      <div
+        class="check-item"
+        [class.done]="item.done">
+
+        <div class="check-icon">
+
+          <app-fluent-icon
+            [name]="item.done ? 'checkcircle' : 'circle'"
+            [size]=18>
+          </app-fluent-icon>
+
+        </div>
+
+        <span>{{ item.label }}</span>
+
+      </div>
+
+    }
+
+  </div>
+
+  <div class="quality-footer">
+
+    <app-fluent-icon name=sparkles [size]=16></app-fluent-icon>
+
+    <span>{{ analysis().message }} This is not an AI quality score or a guarantee of completeness.</span>
+
+  </div>
+
+</div>

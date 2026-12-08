@@ -1,0 +1,116 @@
+<section class="template-section">
+
+  <div class="section-header">
+
+    <div class="header-left">
+
+      <div class="header-icon">
+        <app-fluent-icon name="sparkles" [size]="20"></app-fluent-icon>
+      </div>
+
+      <div>
+
+        <h2>Start from a Template</h2>
+
+        <p>Choose a common business scenario and instantly populate a professional requirement.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="template-grid">
+
+    <!-- E-Commerce -->
+
+    <button
+      type="button"
+      class="template-card"
+      (click)="templateSelected.emit('ecommerce')">
+
+      <div class="card-top">
+
+        <div class="icon-wrap ecommerce">
+          <app-fluent-icon name=cloud [size]=28></app-fluent-icon>
+        </div>
+
+        <span class="badge">Popular</span>
+
+      </div>
+
+      <h3>E-Commerce</h3>
+
+      <p>Shopping platform with catalog, cart, checkout, payments and order tracking.</p>
+
+      <div class="card-footer">
+
+        <span>Use Template</span>
+
+        <app-fluent-icon name=arrowright [size]=18></app-fluent-icon>
+
+      </div>
+
+    </button>
+
+    <!-- HR -->
+
+    <button
+      type="button"
+      class="template-card"
+      (click)="templateSelected.emit('hr')">
+
+      <div class="card-top">
+
+        <div class="icon-wrap hr">
+          <app-fluent-icon name=briefcase [size]=28></app-fluent-icon>
+        </div>
+
+      </div>
+
+      <h3>HR Portal</h3>
+
+      <p>Employee management with leave requests, approvals, attendance and HR records.</p>
+
+      <div class="card-footer">
+
+        <span>Use Template</span>
+
+        <app-fluent-icon name=arrowright [size]=18></app-fluent-icon>
+
+      </div>
+
+    </button>
+
+    <!-- Banking -->
+
+    <button
+      type="button"
+      class="template-card"
+      (click)="templateSelected.emit('banking')">
+
+      <div class="card-top">
+
+        <div class="icon-wrap banking">
+          <app-fluent-icon name=shield [size]=28></app-fluent-icon>
+        </div>
+
+      </div>
+
+      <h3>Banking</h3>
+
+      <p>Secure financial services with transfers, payments, alerts and fraud monitoring.</p>
+
+      <div class="card-footer">
+
+        <span>Use Template</span>
+
+        <app-fluent-icon name=arrowright [size]=18></app-fluent-icon>
+
+      </div>
+
+    </button>
+
+  </div>
+
+</section>

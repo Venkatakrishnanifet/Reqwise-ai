@@ -1,0 +1,75 @@
+<section class="report-card" id="business">
+  <div class="section-header">
+    <div class="section-title">
+      <app-fluent-icon name="briefcase" [size]="22"></app-fluent-icon>
+      <div><h2>Business Deliverables</h2><p>Generated stakeholder, risk, acceptance, and estimation details.</p></div>
+    </div>
+    <div class="ai-pill"><app-fluent-icon name="sparkles" [size]="14"></app-fluent-icon> Generated from this requirement</div>
+  </div>
+
+  @if (hasModule('analysis') && blueprint().businessAnalysis) {
+    <section class="detail-section business-summary">
+      <h3>Business analysis</h3>
+      <div class="analysis-copy">{{ blueprint().businessAnalysis }}</div>
+    </section>
+  }
+
+  @if (hasModule('stakeholders')) {
+    <section class="detail-section">
+      <h3>Stakeholder Map <span>{{ blueprint().stakeholders?.length ?? 0 }}</span></h3>
+      <div class="detail-grid">
+        @for (person of blueprint().stakeholders ?? []; track person.name + person.role) {
+          <article class="detail-card"><h4>{{ person.name }}</h4><p class="detail-meta">{{ person.role }}</p><p>{{ person.responsibility }}</p></article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (hasModule('risk')) {
+    <section class="detail-section">
+      <h3>Risk Register <span>{{ blueprint().riskAssessment?.length ?? 0 }}</span></h3>
+      <div class="detail-grid">
+        @for (risk of blueprint().riskAssessment ?? []; track risk.risk) {
+          <article class="detail-card risk-card"><h4>{{ risk.risk }}</h4><p><strong>Impact:</strong> {{ risk.impact }}</p><p><strong>Mitigation:</strong> {{ risk.mitigation }}</p></article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (hasModule('analysis') && blueprint().acceptanceCriteria?.length) {
+    <section class="detail-section">
+      <h3>Acceptance Criteria <span>{{ blueprint().acceptanceCriteria.length }}</span></h3>
+      <div class="detail-list">
+        @for (criterion of blueprint().acceptanceCriteria; track criterion.id) {
+          <article class="list-row"><strong>{{ criterion.id }}</strong><span>{{ criterion.criterion }}</span><small>{{ criterion.source }}</small></article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (hasModule('cost') && blueprint().costTimeline) {
+    <section class="detail-section">
+      <h3>Estimate and assumptions</h3>
+      <div class="estimate-grid">
+        <div><span>Estimated duration</span><strong>{{ blueprint().costTimeline.estimatedWeeks != null ? blueprint().costTimeline.estimatedWeeks + ' weeks' : 'Not estimated' }}</strong></div>
+        <div><span>Suggested team</span><strong>{{ blueprint().costTimeline.teamSize != null ? blueprint().costTimeline.teamSize + ' people' : 'Not estimated' }}</strong></div>
+        <div><span>Complexity</span><strong>{{ blueprint().costTimeline.complexity || 'Not assessed' }}</strong></div>
+        <div><span>Estimate confidence</span><strong>{{ blueprint().costTimeline.confidence || 'Not assessed' }}</strong></div>
+      </div>
+      @if (blueprint().costTimeline.estimateBasis) { <p><strong>Basis:</strong> {{ blueprint().costTimeline.estimateBasis }}</p> }
+      @if (blueprint().costTimeline.phaseBreakdown?.length) {
+        <h4>Phased plan</h4>
+        <div class="detail-grid">@for (phase of blueprint().costTimeline.phaseBreakdown; track phase.phase) {
+          <article class="detail-card"><h4>{{ phase.phase }}</h4><p>{{ phase.weeks != null ? phase.weeks + ' weeks (planning estimate)' : 'Duration not estimated' }}</p>
+            @if (phase.activities?.length) { <ul class="detail-list plain-list">@for (activity of phase.activities; track activity) { <li>{{ activity }}</li> }</ul> }
+            @if (phase.assumptions?.length) { <p><strong>Assumptions:</strong> {{ phase.assumptions.join('; ') }}</p> }
+          </article>
+        }</div>
+      }
+      @if (blueprint().costTimeline.assumptions?.length) {
+        <ul class="detail-list plain-list">@for (assumption of blueprint().costTimeline.assumptions; track assumption) { <li>{{ assumption }}</li> }</ul>
+      }
+      <p class="estimate-note">Planning estimate only; confirm scope, dependencies, and team availability before committing.</p>
+    </section>
+  }
+</section>

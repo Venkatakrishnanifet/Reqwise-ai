@@ -1,0 +1,91 @@
+<section class="hero">
+
+  <div class="hero-grid">
+
+    <!-- LEFT -->
+
+    <div class="hero-content">
+
+      <span class="hero-badge">{{ badge() }}</span>
+
+      <h1>{{ title() }}</h1>
+
+      <p class="hero-description">{{ description() }}</p>
+
+      <div class="capability-row">
+
+        @for(item of capabilities(); track item.label){
+
+          <div class="capability">
+
+            <app-fluent-icon
+              [name]="item.icon"
+              [size]="14">
+            </app-fluent-icon>
+
+            <span>{{ item.label }}</span>
+
+          </div>
+
+        }
+
+      </div>
+
+      <button class="hero-button" type="button">
+
+        <app-fluent-icon name="upload" [size]="16"></app-fluent-icon>
+
+        Open Project
+
+      </button>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="blueprint-panel">
+
+      <div class="blueprint-label">Blueprint Engine</div>
+
+      <div class="blueprint-flow">
+
+        <div class="flow-card active">
+          <app-fluent-icon name="file" [size]="22"></app-fluent-icon>
+          <span>Requirements</span>
+        </div>
+
+        <span class="connector"></span>
+
+        <div class="flow-card active">
+          <app-fluent-icon name="sparkles" [size]="22"></app-fluent-icon>
+          <span>AI Analysis</span>
+        </div>
+
+        <span class="connector"></span>
+
+        <div class="flow-card">
+          <app-fluent-icon name="workflow" [size]="22"></app-fluent-icon>
+          <span>Architecture</span>
+        </div>
+
+        <span class="connector"></span>
+
+        <div class="flow-card">
+          <app-fluent-icon name="cloud" [size]="22"></app-fluent-icon>
+          <span>REST API</span>
+        </div>
+
+        <span class="connector"></span>
+
+        <div class="flow-card">
+          <app-fluent-icon name="database" [size]="22"></app-fluent-icon>
+          <span>Database</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

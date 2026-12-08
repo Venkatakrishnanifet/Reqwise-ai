@@ -1,0 +1,128 @@
+@if(open()){
+
+<div
+  class="overlay"
+  (click)="close.emit()">
+
+  <aside
+    class="panel"
+    (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+
+    <header class="panel-header">
+
+      <div>
+
+        <h2>Help</h2>
+
+        <p>Learn how to use ReqWise.</p>
+
+      </div>
+
+      <button
+        type="button"
+        class="icon-button"
+        (click)="close.emit()" aria-label="Close Help">
+
+        <app-fluent-icon
+          name="x"
+          [size]="18">
+        </app-fluent-icon>
+
+      </button>
+
+    </header>
+
+    <!-- Quick Actions -->
+
+    <section class="quick-actions">
+
+      <button type="button" (click)="openCommandSearch()">
+
+        <app-fluent-icon name="search" [size]="18"></app-fluent-icon>
+
+        Command Search
+
+      </button>
+
+      <button type="button" (click)="showSettings()">
+
+        <app-fluent-icon name="settings" [size]="18"></app-fluent-icon>
+
+        Settings
+
+      </button>
+
+    </section>
+
+    <section class="help-navigation" aria-label="Navigate to a workflow step">
+      <h3>Go to a step</h3>
+      @for(step of navigationSteps; track step.id) {
+        <button type="button" [disabled]="!unlocked().includes(step.id)" (click)="goTo(step.id)">
+          <span>{{ step.label }}</span>
+          @if(!unlocked().includes(step.id)){ <small>Complete earlier steps first</small> }
+        </button>
+      }
+    </section>
+
+    <!-- Help Topics -->
+
+    <section class="help-list">
+
+      @for(item of helpItems; track item.title){
+
+        <article class="help-card">
+
+          <div class="icon">
+
+            <app-fluent-icon
+              [name]="item.icon"
+              [size]="20">
+            </app-fluent-icon>
+
+          </div>
+
+          <div>
+
+            <h3>{{ item.title }}</h3>
+
+            <p>{{ item.description }}</p>
+
+          </div>
+
+        </article>
+
+      }
+
+    </section>
+
+    <!-- Shortcuts -->
+
+    <section class="shortcuts">
+
+      <h3>Keyboard shortcuts</h3>
+
+      <div class="shortcut-row">
+
+        <span>Command Search</span>
+
+        <kbd>Ctrl K</kbd>
+
+      </div>
+
+      <div class="shortcut-row">
+
+        <span>Close panel</span>
+
+        <kbd>Esc</kbd>
+
+      </div>
+
+    </section>
+
+  </aside>
+
+</div>
+
+}

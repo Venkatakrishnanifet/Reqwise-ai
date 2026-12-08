@@ -1,0 +1,70 @@
+<section class="workspace-panel" id="overview">
+  <div class="overview-grid">
+    <article class="info-card featured">
+      <div class="card-header">
+        <div class="icon-box"><app-fluent-icon name="file" [size]="20"></app-fluent-icon></div>
+        <div><h3>Project Summary</h3><span class="card-tag">{{ mode() | titlecase }}</span></div>
+      </div>
+      <p class="primary-text">{{ projectName() }}</p>
+      @if (summary()) { <p class="muted">{{ summary() }}</p> }
+      @if (!summary()) { <p class="muted">No executive summary was returned for this project.</p> }
+    </article>
+
+    <article class="info-card">
+      <div class="card-header">
+        <div class="icon-box"><app-fluent-icon name="clipboard" [size]="20"></app-fluent-icon></div>
+        <div><h3>Original Requirement</h3><span class="card-tag">Source</span></div>
+      </div>
+      <p class="muted">{{ requirement() }}</p>
+    </article>
+
+    @if (context()?.workType === 'existing') {
+      <article class="info-card">
+        <div class="card-header">
+          <div class="icon-box"><app-fluent-icon name="workflow" [size]="20"></app-fluent-icon></div>
+          <div><h3>Existing system baseline</h3><span class="card-tag">Change scope</span></div>
+        </div>
+        <p class="muted">{{ context().existingSystemOverview }}</p>
+        @if (context().existingComponents) { <p class="muted"><strong>Potentially affected:</strong> {{ context().existingComponents }}</p> }
+        @if (context().changeConstraints) { <p class="muted"><strong>Constraints:</strong> {{ context().changeConstraints }}</p> }
+      </article>
+    }
+
+    @if (hasMeaningfulRefinement()) {
+      <article class="info-card">
+        <div class="card-header">
+          <div class="icon-box"><app-fluent-icon name="sparkles" [size]="20"></app-fluent-icon></div>
+          <div><h3>AI-proposed refinement</h3><span class="card-tag">Review before adoption</span></div>
+        </div>
+        <p class="muted">{{ improvedRequirement() }}</p>
+      </article>
+    }
+
+    @if (openQuestions().length) {
+      <article class="info-card">
+        <div class="card-header">
+          <div class="icon-box"><app-fluent-icon name="help" [size]="20"></app-fluent-icon></div>
+          <div><h3>Open Questions</h3><span class="card-tag">Needs confirmation</span></div>
+        </div>
+        <ul class="detail-list">
+          @for (question of openQuestions(); track question) { <li>{{ question }}</li> }
+        </ul>
+      </article>
+    }
+
+    <details class="info-card quick-disclosure">
+      <summary>Jump to a deliverable</summary>
+      <div class="quick-grid">
+        @if (mode() === 'developer') {
+          @if (hasModule('architecture')) { <button type="button" class="quick-card" (click)="goToArchitecture.emit()"><app-fluent-icon name="workflow" [size]="18"></app-fluent-icon><span>Architecture</span></button> }
+          @if (hasModule('api')) { <button type="button" class="quick-card" (click)="goToApi.emit()"><app-fluent-icon name="cloud" [size]="18"></app-fluent-icon><span>API contracts</span></button> }
+          @if (hasModule('database')) { <button type="button" class="quick-card" (click)="goToDatabase.emit()"><app-fluent-icon name="database" [size]="18"></app-fluent-icon><span>Data model</span></button> }
+          @if (hasModule('security')) { <button type="button" class="quick-card" (click)="goToSecurity.emit()"><app-fluent-icon name="shield" [size]="18"></app-fluent-icon><span>Security controls</span></button> }
+        }
+        @if (hasModule('sprint')) { <button type="button" class="quick-card" (click)="goToSprint.emit()"><app-fluent-icon name="kanban" [size]="18"></app-fluent-icon><span>Delivery plan</span></button> }
+        @if (mode() === 'tester') { <button type="button" class="quick-card" (click)="goToTesting.emit()"><app-fluent-icon name="beaker" [size]="18"></app-fluent-icon><span>Test plan</span></button> }
+        @if (mode() === 'developer' && (hasModule('frontend') || hasModule('backend') || hasModule('sql') || hasModule('examples'))) { <button type="button" class="quick-card" (click)="goToDeliverables.emit()"><app-fluent-icon name="archive" [size]="18"></app-fluent-icon><span>Implementation artifacts</span></button> }
+      </div>
+    </details>
+  </div>
+</section>

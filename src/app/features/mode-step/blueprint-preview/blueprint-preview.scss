@@ -1,0 +1,269 @@
+:host {
+    display: block;
+}
+
+/* =========================================
+   Scroll wrapper
+========================================= */
+
+.pipeline-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--app-accent) 45%, transparent) transparent;
+}
+
+.pipeline-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.pipeline-wrapper::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--app-accent) 45%, transparent);
+    border-radius: 999px;
+}
+
+.pipeline-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =========================================
+   Pipeline canvas
+========================================= */
+
+.pipeline {
+
+    position: relative;
+
+    display: grid;
+
+    /* 6 cards + 5 connectors */
+    grid-template-columns:
+        96px 32px 96px 32px 96px 32px 96px 32px 96px 32px 96px;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-width: 736px;
+    /* starts scrolling only below this */
+
+    padding: 28px 34px;
+
+    border-radius: 24px;
+
+    background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--app-accent) 12%, transparent), transparent 34%),
+        linear-gradient(135deg, var(--app-panel-bg) 0%, var(--app-panel-bg) 55%, var(--app-panel-bg) 100%);
+
+    overflow: hidden;
+}
+
+.pipeline::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 24px;
+
+    background: linear-gradient(color-mix(in srgb, var(--app-accent) 3%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 3%, transparent) 1px, transparent 1px);
+
+    background-size: 28px 28px;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   Stage
+========================================= */
+
+.pipeline-stage {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 96px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 14px;
+}
+
+/* =========================================
+   Connector
+========================================= */
+
+.connector {
+
+    width: 32px;
+    height: 3px;
+
+    justify-self: center;
+
+    border-radius: 999px;
+
+    background: color-mix(in srgb, var(--app-panel-raised) 18%, transparent);
+
+    transition: .25s;
+}
+
+.connector.completed {
+
+    background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+    box-shadow: 0 0 12px color-mix(in srgb, var(--app-accent) 45%, transparent);
+
+    animation: pulseConnector 2s ease-in-out infinite;
+}
+
+/* =========================================
+   Card
+========================================= */
+
+.stage-card {
+
+    position: relative;
+
+    width: 96px;
+    height: 116px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background: color-mix(in srgb, var(--app-overlay) 55%, transparent);
+
+    border: 2px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+    color: var(--app-muted);
+}
+
+.stage-card::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 10px;
+
+    border-radius: 16px;
+
+    border: 1px solid color-mix(in srgb, var(--app-accent) 8%, transparent);
+}
+
+.stage-card.completed {
+
+    color: var(--app-accent);
+
+    border-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--app-accent) 12%, transparent),
+            color-mix(in srgb, var(--app-accent) 5%, transparent));
+
+    box-shadow: 0 0 26px color-mix(in srgb, var(--app-accent) 22%, transparent);
+}
+
+.stage-card.processing {
+
+    color: var(--app-accent);
+
+    border-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+    box-shadow: 0 0 18px color-mix(in srgb, var(--app-accent) 18%, transparent);
+}
+
+.stage-card.pending {
+
+    color: var(--app-accent);
+}
+
+/* =========================================
+   Text
+========================================= */
+
+.stage-title {
+
+    text-align: center;
+
+    color: var(--app-text);
+
+    font-size: var(--font-body);
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* =========================================
+   Spinner
+========================================= */
+
+.spinner {
+
+    width: 22px;
+    height: 22px;
+
+    border: 3px solid var(--app-border);
+    border-top-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+    border-radius: 50%;
+
+    animation: spin .9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulseConnector {
+
+    0%,
+    100% {
+        opacity: .55;
+        box-shadow: 0 0 8px color-mix(in srgb, var(--app-accent) 25%, transparent);
+    }
+
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 18px color-mix(in srgb, var(--app-accent) 60%, transparent);
+    }
+
+}
+
+/* =========================================
+   Mobile
+========================================= */
+
+@media(max-width:768px) {
+
+    .pipeline {
+        padding: 22px;
+    }
+
+    .pipeline-stage {
+        width: 88px;
+    }
+
+    .stage-card {
+        width: 88px;
+        height: 106px;
+    }
+
+    .connector {
+        flex-basis: 24px;
+    }
+
+}

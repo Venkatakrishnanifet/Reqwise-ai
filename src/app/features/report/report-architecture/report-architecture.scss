@@ -1,0 +1,303 @@
+:host {
+    display: block;
+}
+
+/* =========================================
+   ARCHITECTURE WORKSPACE
+========================================= */
+
+/* ---------- Confidence ---------- */
+
+.confidence-card {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin: 26px 0;
+
+    padding: 20px;
+
+    border-radius: 18px;
+
+    border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+    background: linear-gradient(135deg,
+            color-mix(in srgb, var(--app-accent) 8%, transparent),
+            color-mix(in srgb, var(--app-overlay) 45%, transparent));
+
+}
+
+.confidence-top {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.confidence-label {
+
+    display: block;
+
+    font-size: var(--font-caption);
+    font-weight: 700;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+
+    color: var(--app-accent);
+
+}
+
+.confidence-top strong {
+
+    font-size: var(--font-title);
+
+    color: var(--app-text);
+
+}
+
+.confidence-status {
+
+    padding: 6px 12px;
+
+    border-radius: 999px;
+
+    background: color-mix(in srgb, var(--app-success) 12%, transparent);
+
+    border: 1px solid color-mix(in srgb, var(--app-success) 22%, transparent);
+
+    color: var(--app-accent);
+
+    font-size: var(--font-caption);
+    font-weight: 700;
+
+}
+
+.confidence-bar {
+
+    height: 8px;
+
+    border-radius: 999px;
+
+    background: color-mix(in srgb, var(--app-panel-raised) 8%, transparent);
+
+    overflow: hidden;
+
+}
+
+.confidence-fill {
+
+    width: 94%;
+    height: 100%;
+
+    border-radius: 999px;
+
+    background: linear-gradient(90deg,
+            color-mix(in srgb, var(--app-accent) 14%, transparent),
+            color-mix(in srgb, var(--app-accent) 14%, transparent));
+
+}
+
+/* ---------- Flow ---------- */
+
+.architecture-flow {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 14px;
+
+    align-items: center;
+
+    margin: 30px 0;
+
+}
+
+.flow-card {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 22px;
+
+    border-radius: 20px;
+
+    border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+    background: radial-gradient(circle at top right,
+            color-mix(in srgb, var(--app-accent) 8%, transparent),
+            transparent 60%),
+        color-mix(in srgb, var(--app-overlay) 45%, transparent);
+
+    text-align: center;
+
+    transition:
+        transform .2s,
+        border-color .2s;
+
+}
+
+.flow-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+}
+
+.icon-box {
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    border: 1px solid color-mix(in srgb, var(--app-accent) 22%, transparent);
+
+    background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+    color: var(--app-accent);
+
+}
+
+.flow-card span {
+
+    font-size: var(--font-caption);
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .08em;
+
+    color: var(--app-accent);
+
+}
+
+.flow-card strong {
+
+    color: var(--app-text);
+
+    font-size: var(--font-heading);
+    font-weight: 700;
+
+}
+
+.flow-arrow {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--app-accent);
+
+}
+
+/* ---------- Documentation ---------- */
+
+.architecture-description {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin-top: 30px;
+
+}
+
+.doc-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.doc-header app-fluent-icon {
+
+    color: var(--app-accent);
+
+}
+
+.doc-header h3 {
+
+    margin: 0;
+
+    color: var(--app-text);
+
+}
+
+.architecture-doc {
+
+    padding: 22px;
+
+    border-radius: 18px;
+
+    border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+    background: linear-gradient(135deg,
+            color-mix(in srgb, var(--app-panel-raised) 98%, transparent),
+            color-mix(in srgb, var(--app-panel-raised) 96%, transparent));
+
+    color: var(--app-text);
+
+    font-family: var(--font-family);
+
+}
+
+.architecture-doc p {
+
+    margin: 0;
+
+    color: var(--app-text);
+
+    font-size: var(--font-body);
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:1000px) {
+
+    .architecture-flow {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .flow-arrow {
+
+        transform: rotate(90deg);
+
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .confidence-top {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+    }
+
+}

@@ -1,0 +1,108 @@
+@if(open()){
+
+<div class="overlay" (click)="close.emit()"></div>
+
+<aside class="drawer">
+
+  <header class="drawer-header">
+
+    <div class="drawer-title">
+      <h2>Settings</h2>
+      <p>Configure your workspace.</p>
+    </div>
+
+    <button type="button" class="icon-button" (click)="close.emit()">
+      <app-fluent-icon name="x" [size]="18"></app-fluent-icon>
+    </button>
+
+  </header>
+
+  <div class="drawer-body">
+
+    <!-- Appearance -->
+
+    <section class="setting-group">
+
+      <div class="group-title">
+        <h3>Appearance</h3>
+      </div>
+
+      <p class="group-description">
+        Choose how ReqWise looks.
+      </p>
+
+      <div class="segmented">
+
+        <button
+          type="button"
+          class="segment-btn"
+          [class.active]="theme()==='light'"
+          (click)="onThemeChange('light')">
+
+          <app-fluent-icon name="sun" [size]="16"></app-fluent-icon>
+
+          Light
+
+        </button>
+
+        <button
+          type="button"
+          class="segment-btn"
+          [class.active]="theme()==='dark'"
+          (click)="onThemeChange('dark')">
+
+          <app-fluent-icon name="moon" [size]="16"></app-fluent-icon>
+
+          Dark
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="setting-group privacy-group">
+      <div class="group-title"><h3>Privacy and local data</h3></div>
+      <p class="group-description">Drafts and recent projects are stored in this browser profile. API keys stay in memory. Clear local ReqWise data also disconnects the local ChatGPT session; downloaded project files are not affected.</p>
+      <button type="button" class="danger-btn" [disabled]="chatGptBusy()" (click)="eraseLocalData()">Delete all local ReqWise data</button>
+    </section>
+
+    <!-- AI Provider -->
+
+    <section class="setting-group">
+
+      <div class="group-title">
+        <h3>AI Provider</h3>
+      </div>
+
+      <p class="group-description">Choose a provider and test the connection before generating. API keys stay in memory for this browser session and are sent to the selected provider through the ReqWise proxy; they are not saved.</p>
+
+      <app-provider-card [providers]="providers()" [selectedProvider]="selectedProvider()" [modelOverride]="modelOverride()"
+        [apiKey]="apiKey()" [testing]="testing()" [connectionMessage]="connectionMessage()"
+        [chatGptConnection]="chatGptConnection()" [chatGptBusy]="chatGptBusy()" [chatGptError]="chatGptError()"
+        (selectedProviderChange)="changeProvider($event)" (modelOverrideChange)="modelOverrideChange.emit($event)"
+        (apiKeyChange)="changeApiKey($event)" (testConnection)="testConnection()"
+        (connectChatGpt)="beginChatGptConnection()" (disconnectChatGpt)="endChatGptConnection()">
+      </app-provider-card>
+      @if(connectionError()) { <p class="validation" role="alert">{{ connectionError() }}</p> }
+
+    </section>
+
+  </div>
+
+  <footer class="drawer-footer">
+
+    <button
+      type="button"
+      class="primary-btn"
+      (click)="close.emit()">
+
+      Done
+
+    </button>
+
+  </footer>
+
+</aside>
+
+}

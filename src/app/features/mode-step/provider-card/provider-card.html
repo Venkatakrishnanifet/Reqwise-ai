@@ -1,0 +1,61 @@
+<section class="agent-card">
+  <header class="agent-card__header">
+    <div>
+      <h3 class="agent-card__title">ReqWise Agent</h3>
+      <p class="agent-card__subtitle">Unified SDLC engine for Business Analysis, Development &amp; QA</p>
+    </div>
+
+    @if (loading()) {
+      <span class="agent-badge agent-badge--neutral">Checking…</span>
+    } @else if (status()?.ready) {
+      <span class="agent-badge agent-badge--ready">Ready</span>
+    } @else {
+      <span class="agent-badge agent-badge--error">Not Configured</span>
+    }
+  </header>
+
+  @if (status(); as agent) {
+    <dl class="agent-meta">
+      <div>
+        <dt>Runtime</dt>
+        <dd>{{ agent.runtime === 'local' ? 'Self-Hosted Local' : 'Single Cloud Endpoint' }} ({{ agent.endpointHost }})</dd>
+      </div>
+      <div>
+        <dt>Model</dt>
+        <dd><code>{{ agent.model }}</code></dd>
+      </div>
+      <div>
+        <dt>Workspace</dt>
+        <dd><code>{{ agent.workspaceDir }}</code></dd>
+      </div>
+      <div>
+        <dt>Tools</dt>
+        <dd>{{ agent.tools.join(', ') }}</dd>
+      </div>
+    </dl>
+  }
+
+  <label class="agent-toggle">
+    <input
+      type="checkbox"
+      [checked]="config.inspectWorkspaceEnabled()"
+      (change)="toggleWorkspaceInspection($event)"
+    />
+    <span>Auto-inspect local workspace files for existing-system changes &amp; Copilot</span>
+  </label>
+
+  <div class="agent-actions">
+    <button type="button" (click)="runConnectionTest()" [disabled]="isTesting() || loading()">
+      {{ isTesting() ? 'Testing…' : 'Test Agent' }}
+    </button>
+    <button type="button" (click)="loadStatus()" [disabled]="loading()">
+      Refresh Status
+    </button>
+  </div>
+
+  @if (feedback(); as msg) {
+    <p class="agent-feedback" [class.agent-feedback--error]="msg.type === 'error'">
+      {{ msg.text }}
+    </p>
+  }
+</section>

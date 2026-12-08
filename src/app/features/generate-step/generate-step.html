@@ -1,0 +1,108 @@
+<div class="generate-page">
+
+  <!-- Hero -->
+
+  <app-generate-hero [mode]="mode()">
+  </app-generate-hero>
+
+  <section class="surface generation-choice">
+    <div class="choice-heading">
+      <div>
+        <h2>What should ReqWise generate?</h2>
+        <p>Start with a focused set or choose the full plan.</p>
+      </div>
+      <span class="selected-count">{{ options().filter(x => x.selected).length }} selected</span>
+    </div>
+
+    <div class="preset-options" role="group" aria-label="Generation preset">
+      <button type="button" [class.active]="preset()==='essentials'" [attr.aria-pressed]="preset()==='essentials'"
+        (click)="applyPreset('essentials')">
+        <strong>Essentials</strong>
+        <span>{{ essentialSummary }}</span>
+      </button>
+      <button type="button" [class.active]="preset()==='full'" [attr.aria-pressed]="preset()==='full'"
+        (click)="applyPreset('full')">
+        <strong>Full plan</strong>
+        <span>All {{ options().length }} deliverables; larger requests may take longer.</span>
+      </button>
+      <button type="button" [class.active]="preset()==='custom'" [attr.aria-pressed]="preset()==='custom'"
+        (click)="customize()">
+        <strong>Customize</strong>
+        <span>Choose individual deliverables.</span>
+      </button>
+    </div>
+
+    @if(preset()==='custom') {
+      <details class="deliverable-customizer" open>
+        <summary>Choose deliverables <span>{{ options().filter(x => x.selected).length }} of {{ options().length }}</span></summary>
+        <app-generation-toolbar [selected]="options().filter(x => x.selected).length" [total]="options().length"
+          (selectAll)="selectAll()" (clear)="clearAll()">
+        </app-generation-toolbar>
+        <div class="deliverables">
+          @for(option of options(); track option.id){
+            <app-deliverable-card [option]="option" [description]="getDescription(option.id)" (toggle)="toggle($event)">
+            </app-deliverable-card>
+          }
+        </div>
+      </details>
+    }
+  </section>
+
+  @if(error() && !loading()) {
+    <section class="generation-error" role="alert" aria-live="assertive">
+      <div>
+        <strong>Generation needs another try</strong>
+        <p>{{ error() }}</p>
+        <small>Your project details and deliverable selections are saved for this retry.</small>
+      </div>
+      <button type="button" (click)="onGenerate()">Retry generation</button>
+    </section>
+  }
+
+  <!-- Live Generation Console -->
+
+  @if(loading()){
+
+  <section class="surface">
+
+    <app-generation-console [messages]="loadingMessages()" [progress]="progress()" (cancel)="cancel.emit()">
+    </app-generation-console>
+
+  </section>
+
+  }
+
+  <!-- Footer -->
+
+  <div class="footer-action">
+
+    <button type="button" class="secondary-btn" (click)="previous.emit()">
+
+      <app-fluent-icon name="arrowleft" [size]="18">
+      </app-fluent-icon>
+
+      <span>Back</span>
+
+    </button>
+
+    <button type="button" class="primary-btn" [disabled]="loading() || options().every(x => !x.selected)"
+      (click)="onGenerate()">
+
+      @if(loading()){
+
+      <span>Building Blueprint...</span>
+
+      }@else{
+
+      <span>Build Blueprint</span>
+
+      <app-fluent-icon name="arrowright" [size]="18">
+      </app-fluent-icon>
+
+      }
+
+    </button>
+
+  </div>
+
+</div>

@@ -1,0 +1,69 @@
+@if(open()){
+
+<div
+  class="overlay"
+  (click)="close.emit()">
+
+  <div
+    class="palette"
+    (click)="$event.stopPropagation()">
+
+    <!-- Search -->
+
+    <div class="search">
+
+      <app-fluent-icon
+        name="search"
+        [size]="18">
+      </app-fluent-icon>
+
+      <input
+        #searchBox
+        type="text"
+        placeholder="Search commands"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)">
+
+      <kbd>Esc</kbd>
+
+    </div>
+
+    <!-- Commands -->
+
+    <div class="command-list">
+
+      @for(item of filteredCommands(); track item.id; let i=$index){
+
+        <button
+          type="button"
+          class="command"
+          [class.active]="selectedIndex()===i"
+          (click)="run(item.id)">
+
+          <div>
+
+            <div class="command-title">
+
+              {{ item.label }}
+
+            </div>
+
+            <div class="command-group">
+
+              {{ item.group }}
+
+            </div>
+
+          </div>
+
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+</div>
+
+}

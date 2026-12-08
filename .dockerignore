@@ -1,0 +1,35 @@
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Build outputs
+dist
+dist-ssr
+.angular
+
+# Git
+.git
+.gitignore
+
+# Environment & Secrets (NEVER bake secrets into docker images)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+ai-proxy.stdout.log
+ai-proxy.stderr.log
+
+# IDE & OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Documentation & Deployment artifacts not needed in image build
+deploy
+docs
+compose*.yaml

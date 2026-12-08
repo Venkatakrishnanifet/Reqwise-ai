@@ -1,0 +1,17 @@
+FROM node:26-bookworm-slim AS runtime
+
+ENV NODE_ENV=production \
+    AI_PROXY_HOST=0.0.0.0 \
+    AI_PROXY_PORT=3000
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY server.js ./server.js
+COPY server ./server
+RUN mkdir -p /home/node/.reqwise-ai && chown -R node:node /home/node/.reqwise-ai
+
+USER node
+EXPOSE 3000
+CMD ["node", "--use-system-ca", "server.js"]

@@ -1,0 +1,26 @@
+<section id="deliverables" class="report-card">
+  <div class="section-header">
+    <div class="header-title"><app-fluent-icon name="archive" [size]="22"></app-fluent-icon><div><h2>Implementation Deliverables</h2><p>Generated outlines and scripts. These are proposed artifacts, not files created in a repository.</p></div></div>
+    <div class="repo-badge"><app-fluent-icon name="sparkles" [size]="14"></app-fluent-icon> Generated content</div>
+  </div>
+
+  <div class="repo-layout">
+    <nav class="explorer" aria-label="Implementation deliverables">
+      <div class="explorer-header"><app-fluent-icon name="folder" [size]="16"></app-fluent-icon><span>Deliverables</span></div>
+      @for (document of documents(); track document.id) {
+        <button type="button" class="file" [class.active]="activeDocument().id === document.id" (click)="select(document.id)">
+          <app-fluent-icon name="filecode" [size]="15"></app-fluent-icon><span>{{ document.title }}</span>
+        </button>
+      }
+    </nav>
+
+    @if (activeDocument(); as document) {
+      <section class="editor">
+        <div class="editor-header"><div class="editor-file"><app-fluent-icon name="filecode" [size]="16"></app-fluent-icon><span>{{ document.title }}</span></div><span class="editor-language">{{ document.kind }}</span></div>
+        <div class="editor-content"><pre>{{ document.content }}</pre></div>
+      </section>
+    } @else {
+      <div class="editor empty-state"><h3>No implementation content was returned</h3><p>Regenerate with an implementation deliverable selected.</p></div>
+    }
+  </div>
+</section>

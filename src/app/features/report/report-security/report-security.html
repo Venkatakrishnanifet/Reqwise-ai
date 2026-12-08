@@ -1,0 +1,21 @@
+<section id="security" class="content-card">
+  <div class="section-header">
+    <div class="section-title"><app-fluent-icon name="shield" [size]="22"></app-fluent-icon><div><h2>Security Recommendations</h2><p>Controls derived for this requirement and selected stack. Review with your security owner.</p></div></div>
+    <button type="button" class="ai-btn" (click)="improve.emit()"><app-fluent-icon name="sparkles" [size]="16"></app-fluent-icon> Review controls</button>
+  </div>
+
+  @if (recommendations().length) {
+    <div class="security-grid">
+      @for (item of recommendations(); track item.control) {
+        <article class="security-card" [class.warning]="item.priority?.toLowerCase() === 'high'">
+          <div class="card-header"><div class="icon-box"><app-fluent-icon name="shield" [size]="20"></app-fluent-icon></div><span>{{ item.priority || 'Priority not set' }}</span></div>
+          <h3>{{ item.control }}</h3>
+          <p><strong>Risk addressed:</strong> {{ item.riskAddressed }}</p>
+          <p><strong>Recommended implementation:</strong> {{ item.implementation }}</p>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty-state"><h3>No security recommendations were returned</h3><p>Regenerate with Security Recommendations selected to include this section.</p></div>
+  }
+</section>

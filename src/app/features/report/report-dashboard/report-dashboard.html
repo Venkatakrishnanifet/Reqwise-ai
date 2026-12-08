@@ -1,0 +1,71 @@
+<section class="workspace-grid">
+
+  @if (mode() === 'business') {
+  <div class="dashboard-card">
+
+    <div class="card-icon">
+      <app-fluent-icon name="rocket" [size]="24"></app-fluent-icon>
+    </div>
+
+    <div class="card-content">
+      <span>Acceptance criteria</span>
+      <h3>{{ criteriaCount() }}</h3>
+    </div>
+
+  </div>
+
+  <div class="dashboard-card">
+
+    <div class="card-icon">
+      <app-fluent-icon name="cloud" [size]="24"></app-fluent-icon>
+    </div>
+
+    <div class="card-content">
+      <span>Stakeholders</span>
+      <h3>{{ stakeholderCount() }}</h3>
+    </div>
+
+  </div>
+
+  <div class="dashboard-card">
+
+    <div class="card-icon">
+      <app-fluent-icon name="database" [size]="24"></app-fluent-icon>
+    </div>
+
+    <div class="card-content">
+      <span>Risks</span>
+      <h3>{{ riskCount() }}</h3>
+    </div>
+
+  </div>
+
+  <div class="dashboard-card">
+
+    <div class="card-icon">
+      <app-fluent-icon name="clipboard" [size]="24"></app-fluent-icon>
+    </div>
+
+    <div class="card-content">
+      <span>Planned tasks</span>
+      <h3>{{ taskCount() }}</h3>
+    </div>
+
+  </div>
+  }
+
+  @if (mode() === 'developer') {
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="cloud" [size]="24"></app-fluent-icon></div><div class="card-content"><span>API operations</span><h3>{{ apiCount() }}</h3></div></div>
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="database" [size]="24"></app-fluent-icon></div><div class="card-content"><span>Data entities</span><h3>{{ entityCount() }}</h3></div></div>
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="shield" [size]="24"></app-fluent-icon></div><div class="card-content"><span>Security controls</span><h3>{{ securityCount() }}</h3></div></div>
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="clipboard" [size]="24"></app-fluent-icon></div><div class="card-content"><span>Planned tasks</span><h3>{{ taskCount() }}</h3></div></div>
+  }
+
+  @if (mode() === 'tester') {
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="beaker" [size]="24"></app-fluent-icon></div><div class="card-content"><span>Functional cases</span><h3>{{ functionalCount() }}</h3></div></div>
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="cloud" [size]="24"></app-fluent-icon></div><div class="card-content"><span>API cases</span><h3>{{ apiTestCount() }}</h3></div></div>
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="archive" [size]="24"></app-fluent-icon></div><div class="card-content"><span>Test data sets</span><h3>{{ testDataCount() }}</h3></div></div>
+    <div class="dashboard-card"><div class="card-icon"><app-fluent-icon name="briefcase" [size]="24"></app-fluent-icon></div><div class="card-content"><span>UAT scenarios</span><h3>{{ uatCount() }}</h3></div></div>
+  }
+
+</section>

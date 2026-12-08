@@ -1,0 +1,45 @@
+<div class="toolbar">
+
+  <div class="actions">
+
+    <button
+      type="button"
+      class="ghost"
+      (click)="selectAll.emit()">
+
+      <app-fluent-icon name="checkcircle" [size]="16"></app-fluent-icon>
+
+      <span>Select all</span>
+
+    </button>
+
+    <button
+      type="button"
+      class="ghost"
+      (click)="clear.emit()">
+
+      <app-fluent-icon name="circleslash" [size]="16"></app-fluent-icon>
+
+      <span>Clear</span>
+
+    </button>
+
+  </div>
+
+  <div class="selection-summary">
+
+    <div class="badge">
+      {{ selected() }}
+    </div>
+
+    <div class="summary-text">
+
+      <strong>{{ selected() }}</strong>
+
+      <span>of {{ total() }} selected</span>
+
+    </div>
+
+  </div>
+
+</div>

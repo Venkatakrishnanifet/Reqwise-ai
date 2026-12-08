@@ -1,0 +1,28 @@
+<nav class="rail">
+
+  @for(item of items; track item.id){
+
+    <button
+      type="button"
+      class="rail-item"
+      [class.active]="active()===item.id"
+      [class.disabled]="!isUnlocked(item.id)"
+      [disabled]="!isUnlocked(item.id)"
+      (click)="go(item.id)">
+
+      <div class="icon-wrap">
+
+        <app-fluent-icon
+          [name]="item.icon"
+          [size]="22">
+        </app-fluent-icon>
+
+      </div>
+
+      <span>{{ item.label }}</span>
+
+    </button>
+
+  }
+
+</nav>

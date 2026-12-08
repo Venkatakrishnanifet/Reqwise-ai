@@ -1,0 +1,232 @@
+:host{
+  position:fixed;
+
+  top:24px;
+  right:24px;
+
+  z-index:9999;
+
+  font-family:var(--font-family);
+}
+
+/* ==========================================
+   REQWISE TOAST
+========================================== */
+
+.toast{
+
+  position:relative;
+
+  display:flex;
+  align-items:center;
+
+  gap:16px;
+
+  width:min(380px,calc(100vw - 32px));
+
+  padding:18px 18px 18px 20px;
+
+  overflow:hidden;
+
+  border-radius: 18px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--app-accent) 10%, transparent), transparent 34%),
+    linear-gradient(135deg,var(--app-panel-bg) 0%,var(--app-panel-bg) 48%,var(--app-panel-bg) 100%);
+
+  box-shadow: 0 22px 45px color-mix(in srgb, var(--app-shadow-color) 42%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 3%, transparent);
+
+  color: var(--app-text);
+
+  animation:toastIn .28s ease;
+
+}
+
+.toast::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+  background-size:28px 28px;
+
+  pointer-events:none;
+
+}
+
+/* ==========================================
+   Left Accent
+========================================== */
+
+.toast-accent{
+
+  position:absolute;
+
+  left:0;
+  top:0;
+  bottom:0;
+
+  width:4px;
+
+  border-radius: 999px;
+
+}
+
+/* Status colors */
+
+.success .toast-accent{
+
+  background: var(--app-success);
+
+  box-shadow: 0 0 12px color-mix(in srgb, var(--app-success) 55%, transparent);
+
+}
+
+.error .toast-accent{
+
+  background: var(--app-danger);
+
+  box-shadow: 0 0 12px color-mix(in srgb, var(--app-danger) 55%, transparent);
+
+}
+
+.warning .toast-accent{
+
+  background: var(--app-warning);
+
+  box-shadow: 0 0 12px color-mix(in srgb, var(--app-warning) 55%, transparent);
+
+}
+
+.info .toast-accent{
+
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  box-shadow: 0 0 12px color-mix(in srgb, var(--app-accent) 55%, transparent);
+
+}
+
+/* ==========================================
+   Icon
+========================================== */
+
+.icon{
+
+  width:42px;
+  height:42px;
+
+  flex-shrink:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius: 12px;
+
+  background: color-mix(in srgb, var(--app-panel-raised) 4%, transparent);
+
+}
+
+.success .icon{
+
+  color: var(--app-success);
+
+}
+
+.error .icon{
+
+  color: var(--app-danger);
+
+}
+
+.warning .icon{
+
+  color: var(--app-warning);
+
+}
+
+.info .icon{
+
+  color: var(--app-accent);
+
+}
+
+/* ==========================================
+   Text
+========================================== */
+
+.content{
+
+  flex:1;
+
+}
+
+.title{
+
+  font-size:var(--font-heading);
+
+  font-weight:700;
+
+  margin-bottom:3px;
+
+}
+
+.message{
+
+  color: var(--app-muted);
+
+  font-size:var(--font-body);
+
+  line-height:1.5;
+
+}
+
+/* ==========================================
+   Animation
+========================================== */
+
+@keyframes toastIn{
+
+  from{
+
+    opacity:0;
+
+    transform:translateX(36px) translateY(-8px) scale(.96);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateX(0) translateY(0) scale(1);
+
+  }
+
+}
+
+/* Mobile */
+
+@media(max-width:640px){
+
+  :host{
+
+    left:16px;
+    right:16px;
+    top:16px;
+
+  }
+
+  .toast{
+
+    width:100%;
+
+  }
+
+}

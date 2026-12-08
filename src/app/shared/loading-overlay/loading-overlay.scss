@@ -1,0 +1,280 @@
+:host{
+  display:contents;
+}
+
+/* ==========================================
+   REQWISE LOADING OVERLAY
+========================================== */
+
+.loading-overlay{
+
+  position:fixed;
+  inset:0;
+  z-index:9999;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background: color-mix(in srgb, var(--app-overlay) 68%, transparent);
+
+  backdrop-filter:blur(14px);
+
+  animation:fadeIn .18s ease;
+
+}
+
+/* ==========================================
+   Loading Card
+========================================== */
+
+.loading-card{
+
+  position:relative;
+
+  width:min(420px,calc(100vw - 36px));
+
+  overflow:hidden;
+
+  border-radius: 24px;
+
+  padding:34px 30px;
+
+  text-align:center;
+
+  font-family:var(--font-family);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+  background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--app-accent) 12%, transparent), transparent 34%),
+    linear-gradient(135deg,var(--app-panel-bg) 0%,var(--app-panel-bg) 48%,var(--app-panel-bg) 100%);
+
+  box-shadow: 0 40px 90px color-mix(in srgb, var(--app-shadow-color) 55%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 3%, transparent);
+
+}
+
+.loading-card::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+  background-size:30px 30px;
+
+  pointer-events:none;
+
+}
+
+/* ==========================================
+   AI Spinner
+========================================== */
+
+.spinner{
+
+  position:relative;
+
+  width:72px;
+  height:72px;
+
+  margin:0 auto 24px;
+
+}
+
+.spinner::before,
+.spinner::after{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  border-radius: 50%;
+
+}
+
+.spinner::before{
+
+  border: 3px solid color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+}
+
+.spinner::after{
+
+  border: 3px solid transparent;
+
+  border-top-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+  border-right-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+  animation:spin .9s linear infinite;
+
+}
+
+/* center glow */
+
+.spinner span{
+
+  position:absolute;
+
+  left:50%;
+  top:50%;
+
+  width:12px;
+  height:12px;
+
+  transform:translate(-50%,-50%);
+
+  border-radius: 50%;
+
+  background: color-mix(in srgb, var(--app-accent) 14%, transparent);
+
+  box-shadow: 0 0 16px color-mix(in srgb, var(--app-accent) 80%, transparent),
+    0 0 32px color-mix(in srgb, var(--app-accent) 45%, transparent);
+
+  animation:pulse 1.2s ease-in-out infinite;
+
+}
+
+/* ==========================================
+   Optional Text
+========================================== */
+
+.loading-card h2{
+
+  position:relative;
+  z-index:2;
+
+  margin:0;
+
+  color: var(--app-text);
+
+  font-size:var(--font-title);
+  font-weight:700;
+
+}
+
+.loading-card p{
+
+  position:relative;
+  z-index:2;
+
+  margin:10px 0 0;
+
+  color: var(--app-muted);
+
+  font-size:var(--font-heading);
+
+  line-height:1.6;
+
+}
+
+/* ==========================================
+   Progress shimmer
+========================================== */
+
+.loading-card::after{
+
+  content:"";
+
+  position:absolute;
+
+  left:-40%;
+  top:0;
+
+  width:40%;
+  height:100%;
+
+  background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--app-accent) 8%, transparent),
+      transparent);
+
+  animation:shimmer 2.4s linear infinite;
+
+}
+
+/* ==========================================
+   Animations
+========================================== */
+
+@keyframes spin{
+
+  to{
+
+    transform:rotate(360deg);
+
+  }
+
+}
+
+@keyframes pulse{
+
+  0%,100%{
+
+    transform:translate(-50%,-50%) scale(.8);
+
+    opacity:.7;
+
+  }
+
+  50%{
+
+    transform:translate(-50%,-50%) scale(1.2);
+
+    opacity:1;
+
+  }
+
+}
+
+@keyframes shimmer{
+
+  to{
+
+    transform:translateX(300%);
+
+  }
+
+}
+
+@keyframes fadeIn{
+
+  from{
+
+    opacity:0;
+
+  }
+
+  to{
+
+    opacity:1;
+
+  }
+
+}
+
+/* ==========================================
+   Mobile
+========================================== */
+
+@media(max-width:768px){
+
+  .loading-card{
+
+    padding:28px 22px;
+
+  }
+
+  .spinner{
+
+    width:64px;
+    height:64px;
+
+  }
+
+}

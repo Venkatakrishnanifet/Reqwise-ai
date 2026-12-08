@@ -1,0 +1,280 @@
+:host {
+    display: block;
+}
+
+/* ==========================================
+   REQWISE COMMAND BAR
+   Matches Hero + Blueprint styling
+========================================== */
+
+.command-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+
+    height: 64px;
+    padding: 0 24px;
+
+    font-family: var(--font-family);
+
+    background: radial-gradient(circle at 82% 18%, var(--hero-glow), transparent 30%),
+        linear-gradient(135deg, var(--app-panel-bg) 0%, var(--app-content-bg) 100%);
+
+    border-bottom: 1px solid var(--app-border);
+    backdrop-filter: blur(22px);
+}
+
+.command-bar::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+    background-size: 34px 34px;
+
+    pointer-events: none;
+
+}
+
+/* ==========================================
+   Brand
+========================================== */
+
+.command-left {
+    position: relative;
+    z-index: 2;
+}
+
+.app-brand {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    border-radius: 14px;
+
+    transition: .22s;
+
+}
+
+.app-brand:hover {
+
+    background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+}
+
+.brand-icon {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--app-accent);
+
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--app-accent) 16%, transparent),
+            color-mix(in srgb, var(--app-accent) 6%, transparent));
+
+    border: 1px solid color-mix(in srgb, var(--app-accent) 20%, transparent);
+
+    box-shadow: 0 0 18px color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+}
+
+.brand-icon img {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-text .title {
+    color: var(--app-text);
+    font-family: var(--font-family);
+    font-size: var(--font-title);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.brand-text .subtitle {
+    margin-top: 2px;
+    color: var(--app-muted);
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* ==========================================
+   Search
+========================================== */
+
+.command-center {
+
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+
+}
+
+.search-box {
+
+    width: min(620px, 100%);
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 0 16px;
+
+    border-radius: 14px;
+
+    border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+    background: color-mix(in srgb, var(--app-panel-raised) 4%, transparent);
+
+    color: var(--app-muted);
+
+    cursor: pointer;
+
+    transition: .22s;
+
+}
+
+.search-box:hover {
+
+    border-color: color-mix(in srgb, var(--app-accent) 28%, transparent);
+
+    background: color-mix(in srgb, var(--app-panel-raised) 5%, transparent);
+
+    box-shadow: 0 0 20px color-mix(in srgb, var(--app-accent) 10%, transparent);
+
+}
+
+.search-box span {
+    flex: 1;
+    text-align: left;
+    font-family: var(--font-family);
+    font-size: var(--font-heading);
+    font-weight: 500;
+}
+
+.search-box kbd {
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+    background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+    color: var(--app-muted);
+    font-family: var(--font-family);
+    font-size: var(--font-caption);
+    font-weight: 600;
+}
+
+/* ==========================================
+   Right actions
+========================================== */
+
+.command-right {
+
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.icon-button {
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 12px;
+
+    background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+    color: var(--app-muted);
+
+    cursor: pointer;
+
+    transition: .22s;
+
+}
+
+.icon-button:hover {
+
+    color: var(--app-accent);
+
+    background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+    box-shadow: 0 0 16px color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:900px) {
+
+    .command-bar {
+
+        grid-template-columns: auto auto;
+
+        gap: 14px;
+
+        padding: 0 14px;
+
+    }
+
+    .command-center {
+
+        display: none;
+
+    }
+
+    .brand-text .subtitle {
+
+        display: none;
+
+    }
+
+}

@@ -1,0 +1,44 @@
+@if(message()){
+
+<div class="toast" [class]="type()">
+
+  <div class="toast-accent"></div>
+
+  <div class="icon">
+
+    @if(type()==='success'){
+      <app-fluent-icon name="checkcircle" [size]="20"></app-fluent-icon>
+    }
+
+    @if(type()==='error'){
+      <app-fluent-icon name="circlex" [size]="20"></app-fluent-icon>
+    }
+
+    @if(type()==='warning'){
+      <app-fluent-icon name="trianglealert" [size]="20"></app-fluent-icon>
+    }
+
+    @if(type()==='info'){
+      <app-fluent-icon name="info" [size]="20"></app-fluent-icon>
+    }
+
+  </div>
+
+  <div class="content">
+
+    <div class="title">
+
+      @if(type()==='success'){Success}
+      @if(type()==='error'){Error}
+      @if(type()==='warning'){Warning}
+      @if(type()==='info'){Information}
+
+    </div>
+
+    <div class="message">{{ message() }}</div>
+
+  </div>
+
+</div>
+
+}

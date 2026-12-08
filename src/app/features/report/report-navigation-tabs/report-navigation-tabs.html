@@ -1,0 +1,11 @@
+<nav class="tab-bar">
+
+  @for (option of visibleTabs(); track option.id) {
+    <button type="button" class="tab" [class.active]="tab() === option.id"
+      [attr.aria-current]="tab() === option.id ? 'page' : null" (click)="select(option.id)">
+      <app-fluent-icon [name]="$any(option.icon)" [size]="18"></app-fluent-icon>
+      <span>{{ option.title }}</span>
+    </button>
+  }
+
+</nav>

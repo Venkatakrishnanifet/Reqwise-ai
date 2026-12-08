@@ -1,0 +1,113 @@
+<div class="insights-card">
+
+  <div class="card-header">
+
+    <div class="title-group">
+
+      <div class="icon-box">
+        <app-fluent-icon name="sparkles" [size]="22"></app-fluent-icon>
+      </div>
+
+      <div>
+
+        <h3>AI Requirement Insights</h3>
+
+        <p>Optional AI suggestions based on the requirement you entered.</p>
+
+      </div>
+
+    </div>
+
+    <span class="ai-badge">AI Powered</span>
+
+  </div>
+
+  @if(error()) {
+  <div class="loading-state error-state" role="status">
+    <div class="orb"><app-fluent-icon name="help" [size]="22"></app-fluent-icon></div>
+    <div><strong>Insights are unavailable</strong><p>{{ error() }}</p><button type="button" class="secondary-btn" (click)="retry.emit()">Try again</button></div>
+  </div>
+  } @else if(loading()){
+
+  <div class="loading-state">
+
+    <div class="orb">
+      <div class="pulse"></div>
+      <app-fluent-icon name="sparkles" [size]="22"></app-fluent-icon>
+    </div>
+
+    <div>
+
+      <strong>Analyzing your requirement...</strong>
+
+      <p>Extracting capabilities, identifying business outcomes and preparing AI recommendations.</p>
+
+    </div>
+
+  </div>
+
+  }@else{
+
+  <div class="insight-group">
+
+    <div class="group-header">
+
+      <app-fluent-icon name="sparkles" [size]="18"></app-fluent-icon>
+
+      <label>Detected Capabilities</label>
+
+    </div>
+
+    <div class="chip-wrap">
+
+      @if(capabilities().length){
+
+        @for(item of capabilities(); track item){
+
+          <span class="chip capability">{{ item }}</span>
+
+        }
+
+      }@else{
+
+        <span class="empty-chip">Start writing to discover capabilities.</span>
+
+      }
+
+    </div>
+
+  </div>
+
+  <div class="insight-group">
+
+    <div class="group-header">
+
+      <app-fluent-icon name="clipboard" [size]="18"></app-fluent-icon>
+
+      <label>Recommended Deliverables</label>
+
+    </div>
+
+    <div class="chip-wrap">
+
+      @if(recommended().length){
+
+        @for(item of recommended(); track item){
+
+          <span class="chip deliverable">{{ item }}</span>
+
+        }
+
+      }@else{
+
+        <span class="empty-chip">Deliverables will appear after analysis.</span>
+
+      }
+
+    </div>
+
+  </div>
+
+  }
+
+</div>

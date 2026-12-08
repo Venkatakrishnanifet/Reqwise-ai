@@ -1,0 +1,101 @@
+<div class="report-container" id="ai-report">
+  <app-report-hero [mode]="mode()" [projectName]="result().projectName" [frontend]="context().frontend"
+    [backend]="context().backend" [database]="context().database" [cloud]="context().cloud"
+    (save)="saveProject()" (export)="downloadStarterKit()" (pdf)="downloadPdf()"
+    (dashboard)="scrollToSection('overview')"
+    (copilot)="openCopilot('Review this project and make recommendations grounded in its requirement and generated deliverables.')">
+  </app-report-hero>
+
+  <aside class="report-review-note" role="note">
+    <strong>AI-generated planning draft</strong>
+    <span>ReqWise has not verified this against a repository or production environment. Review assumptions, security, migrations, estimates, and acceptance criteria before implementation.</span>
+  </aside>
+
+  @if (result().incompleteSections?.length) {
+    <aside class="report-review-note report-incomplete-note" role="status">
+      <strong>Some deliverables are incomplete</strong>
+      <span>Completed sections are available below. Retry only the missing sections: {{ incompleteLabels().join(', ') }}.</span>
+      @if (result().generationWarnings?.length) {
+        <span>{{ result().generationWarnings.join(' ') }}</span>
+      }
+      <button type="button" (click)="retryIncomplete.emit()">Retry missing deliverables</button>
+    </aside>
+  }
+
+  <details class="report-extras">
+  <summary>View deliverable counts</summary>
+  <app-report-dashboard [mode]="mode()" [apiCount]="blueprint()?.apiEndpoints?.length ?? 0"
+    [entityCount]="blueprint()?.databaseTables?.length ?? 0" [taskCount]="blueprint()?.sprintTasks?.length ?? 0"
+    [securityCount]="blueprint()?.securityRecommendations?.length ?? 0"
+    [stakeholderCount]="blueprint()?.stakeholders?.length ?? 0" [riskCount]="blueprint()?.riskAssessment?.length ?? 0"
+    [criteriaCount]="blueprint()?.acceptanceCriteria?.length ?? 0"
+    [functionalCount]="result().testerDeliverables?.functionalTests?.length ?? 0"
+    [apiTestCount]="result().testerDeliverables?.apiTests?.length ?? 0"
+    [testDataCount]="result().testerDeliverables?.testData?.length ?? 0"
+    [uatCount]="result().testerDeliverables?.uatScenarios?.length ?? 0">
+  </app-report-dashboard>
+  </details>
+
+  <app-report-overview [projectName]="result().projectName" [summary]="result().summary"
+    [requirement]="requirement()" [improvedRequirement]="result().improvedRequirement"
+    [openQuestions]="result().openQuestions ?? []" [mode]="mode()"
+    [context]="context()"
+    [modules]="selectedModules()"
+    (goToArchitecture)="scrollToSection('architecture')" (goToApi)="scrollToSection('api')"
+    (goToDatabase)="scrollToSection('database')" (goToSecurity)="scrollToSection('security')" (goToSprint)="scrollToSection('sprint')"
+    (goToTesting)="scrollToSection('testing')" (goToDeliverables)="scrollToSection('deliverables')">
+  </app-report-overview>
+
+  @if (mode() === 'business') {
+    <app-report-business [blueprint]="blueprint()" [modules]="selectedModules()"></app-report-business>
+  }
+
+  @if (availableTabs().length > 1) {
+    <app-report-navigation-tabs [tab]="tab()" [available]="availableTabs()" (tabChange)="changeReportTab($event)"></app-report-navigation-tabs>
+  }
+
+  @if (mode() === 'developer' && hasModule('architecture')) {
+    <app-report-architecture [architecture]="blueprint()?.architecture" [frontend]="context().frontend"
+      [backend]="context().backend" [database]="context().database" [cloud]="context().cloud"
+      (improve)="openCopilot('Improve this architecture while preserving the requirement and selected technology stack. Explain concrete trade-offs and affected components.')">
+    </app-report-architecture>
+  }
+
+  @if (mode() === 'developer' && hasModule('api')) {
+    <app-report-api-explorer [apis]="blueprint()?.apiEndpoints ?? []" [expanded]="expandedApi()"
+      (toggle)="toggleApi($event)"
+      (improve)="openCopilot('Review these API contracts against the requirement. Identify missing operations, validation, authorization, error responses, pagination, and idempotency only where relevant.')">
+    </app-report-api-explorer>
+  }
+
+  @if (mode() === 'developer' && hasModule('database')) {
+    <app-report-database [tables]="blueprint()?.databaseTables ?? []"
+      (improve)="openCopilot('Review the generated entities, fields, keys, and relationships against the requirement. Suggest specific normalization, constraints, and indexes with rationale.')">
+    </app-report-database>
+  }
+
+  @if (mode() === 'developer' && hasModule('security')) {
+    <app-report-security [recommendations]="blueprint()?.securityRecommendations ?? []"
+      (improve)="openCopilot('Review the generated security controls against the requirement and technology stack. Return prioritized, actionable controls with the risk each addresses.')">
+    </app-report-security>
+  }
+
+  @if (mode() === 'tester') {
+    <app-report-testing [deliverables]="result().testerDeliverables" [modules]="selectedModules()"
+      [performanceTool]="context().performanceTool"></app-report-testing>
+  }
+
+  @if ((mode() === 'business' || mode() === 'developer') && hasModule('sprint')) {
+    <app-report-sprint-board [tasks]="blueprint()?.sprintTasks ?? []"></app-report-sprint-board>
+  }
+
+  @if (mode() === 'developer' && (hasModule('frontend') || hasModule('backend') || hasModule('sql') || hasModule('examples'))) {
+    <app-report-repository [deliverables]="result().developerDeliverables" [frontend]="context().frontend"
+      [backend]="context().backend" [database]="context().database" [modules]="selectedModules()">
+    </app-report-repository>
+  }
+</div>
+
+<app-report-ai-copilot [open]="copilotOpen()" [loading]="copilotLoading()" [initialPrompt]="copilotPrompt()"
+  [response]="copilotResponse()" (close)="copilotOpen.set(false)" (ask)="askCopilot($event)">
+</app-report-ai-copilot>

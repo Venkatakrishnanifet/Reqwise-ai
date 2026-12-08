@@ -1,0 +1,122 @@
+<section class="report-card" id="testing">
+  <div class="section-header">
+    <div class="section-title"><app-fluent-icon name="beaker" [size]="22"></app-fluent-icon><div><h2>Test Plan</h2><p>Requirement-traceable scenarios with execution detail. Test execution has not been performed by ReqWise.</p></div></div>
+    <div class="ai-pill"><app-fluent-icon name="sparkles" [size]="14"></app-fluent-icon> Generated test assets</div>
+  </div>
+
+  <div class="qa-summary">
+    <div class="summary-item"><span>Generated cases and assets</span><strong>{{ (deliverables().functionalTests?.length ?? 0) + (deliverables().negativeTests?.length ?? 0) + (deliverables().boundaryTests?.length ?? 0) + (deliverables().apiTests?.length ?? 0) + (deliverables().performanceTests?.length ?? 0) + (deliverables().testData?.length ?? 0) + (deliverables().regressionChecklist?.length ?? 0) + (deliverables().uatScenarios?.length ?? 0) }}</strong></div>
+    <div class="summary-item"><span>Test execution</span><strong>Not run</strong></div>
+    <div class="summary-item"><span>Selected test deliverables</span><strong>{{ modules().length }}</strong></div>
+  </div>
+
+  @if (hasModule('testCases')) {
+    <section class="test-section"><h3>Functional test cases <span>{{ deliverables().functionalTests?.length ?? 0 }}</span></h3>
+      @for (test of deliverables().functionalTests ?? []; track test.id || test.title) {
+        <article class="case-card"><div class="case-heading"><strong>{{ test.id || 'Test' }} - {{ test.title }}</strong><span>{{ test.priority || 'Priority not set' }}</span></div>
+          @if (test.requirementRef) { <p class="case-meta">Requirement: {{ test.requirementRef }}</p> }
+          @if (test.preconditions?.length) { <h4>Preconditions</h4><ul>@for (item of test.preconditions; track item) { <li>{{ item }}</li> }</ul> }
+          @if (test.testData) { <h4>Test data</h4><pre>{{ test.testData | json }}</pre> }
+          <h4>Steps</h4><ol>@for (step of test.steps ?? []; track $index) { <li>{{ step }}</li> }</ol>
+          <h4>Expected result</h4><p>{{ test.expected }}</p>
+        </article>
+      }
+    </section>
+  }
+
+  @if (hasModule('negative')) {
+    <section class="test-section"><h3>Negative cases <span>{{ deliverables().negativeTests?.length ?? 0 }}</span></h3>
+      @for (test of deliverables().negativeTests ?? []; track test.id || test.title) {
+        <article class="case-card"><div class="case-heading"><strong>{{ test.id }} - {{ test.title }}</strong><span>{{ test.priority || 'Priority not set' }}</span></div>
+          @if (test.requirementRef) { <p class="case-meta">Requirement: {{ test.requirementRef }}</p> }
+          @if (test.preconditions?.length) { <h4>Preconditions</h4><ul>@for (item of test.preconditions; track item) { <li>{{ item }}</li> }</ul> }
+          <p><b>Input:</b> {{ test.input }}</p>
+          @if (test.steps?.length) { <h4>Steps</h4><ol>@for (step of test.steps; track $index) { <li>{{ step }}</li> }</ol> }
+          <h4>Expected result</h4><p>{{ test.expected }}</p>
+        </article>
+      }
+    </section>
+  }
+
+  @if (hasModule('boundary')) {
+    <section class="test-section"><h3>Boundary cases <span>{{ deliverables().boundaryTests?.length ?? 0 }}</span></h3>
+      @for (test of deliverables().boundaryTests ?? []; track test.id || test.title) {
+        <article class="case-card"><div class="case-heading"><strong>{{ test.id }} - {{ test.title }}</strong><span>{{ test.priority || 'Priority not set' }}</span></div>
+          @if (test.requirementRef) { <p class="case-meta">Requirement: {{ test.requirementRef }}</p> }
+          @if (test.preconditions?.length) { <h4>Preconditions</h4><ul>@for (item of test.preconditions; track item) { <li>{{ item }}</li> }</ul> }
+          <p><b>Boundary:</b> {{ test.boundary }}</p><p><b>Input:</b> {{ test.input }}</p>
+          @if (test.steps?.length) { <h4>Steps</h4><ol>@for (step of test.steps; track $index) { <li>{{ step }}</li> }</ol> }
+          <h4>Expected result</h4><p>{{ test.expected }}</p>
+        </article>
+      }
+    </section>
+  }
+
+  @if (hasModule('apiTesting')) {
+    <section class="test-section"><h3>API contract cases <span>{{ deliverables().apiTests?.length ?? 0 }}</span></h3>
+      @for (test of deliverables().apiTests ?? []; track test.id || test.endpoint + test.scenario) {
+        <article class="case-card"><div class="case-heading"><strong>{{ test.id }} - {{ test.title || (test.method + ' ' + test.endpoint) }}</strong><span>{{ test.priority || 'Priority not set' }} - HTTP {{ test.expectedStatus }}</span></div>
+          @if (test.requirementRef) { <p class="case-meta">Requirement: {{ test.requirementRef }}</p> }
+          <p><b>Operation:</b> {{ test.method }} {{ test.endpoint }}</p><p>{{ test.scenario }}</p>
+          @if (test.preconditions?.length) { <h4>Preconditions</h4><ul>@for (item of test.preconditions; track item) { <li>{{ item }}</li> }</ul> }
+          @if (test.headers) { <h4>Headers</h4><pre>{{ test.headers | json }}</pre> }
+          <h4>Request</h4><pre>{{ test.request | json }}</pre>
+          @if (test.steps?.length) { <h4>Execution steps</h4><ol>@for (step of test.steps; track $index) { <li>{{ step }}</li> }</ol> }
+          <h4>Expected response</h4><p>{{ test.expected }}</p>
+        </article>
+      }
+    </section>
+  }
+
+  @if (hasModule('performance')) {
+    <section class="test-section"><h3>Performance test scenarios <span>{{ deliverables().performanceTests?.length ?? 0 }}</span></h3>
+      @for (test of deliverables().performanceTests ?? []; track test.id || test.title) {
+        <article class="case-card"><div class="case-heading"><strong>{{ test.id }} - {{ test.title }}</strong><span>{{ performanceTool() }}</span></div>
+          <p>{{ test.scenario }}</p><p><b>Workload:</b> {{ test.workload }}</p>
+          @if (test.measurements?.length) { <h4>Measurements</h4><ul>@for (metric of test.measurements; track metric) { <li>{{ metric }}</li> }</ul> }
+          @if (test.acceptanceCriteria?.length) { <h4>Acceptance criteria</h4><ul>@for (criterion of test.acceptanceCriteria; track criterion) { <li>{{ criterion }}</li> }</ul> }
+        </article>
+      }
+    </section>
+  }
+
+  @if (hasModule('testData')) {
+    <section class="test-section"><h3>Reusable test data <span>{{ deliverables().testData?.length ?? 0 }}</span></h3>
+      @for (set of deliverables().testData ?? []; track set.name || $index) {
+        <article class="case-card"><h4>{{ set.name || 'Data set ' + ($index + 1) }}</h4><p>{{ set.purpose }}</p><div class="data-list">@for (record of set.records ?? []; track record.field) { <div><span>{{ record.field }}</span><code>{{ record.value }}</code></div> }</div></article>
+      }
+    </section>
+  }
+
+  @if (hasModule('regression')) {
+    <section class="test-section"><h3>Regression checklist <span>{{ deliverables().regressionChecklist?.length ?? 0 }}</span></h3>
+      <div class="checklist">@for (item of deliverables().regressionChecklist ?? []; track item.check || $index) {
+        <article class="case-card"><div class="case-heading"><strong>{{ item.area || 'Regression check' }}</strong><span>{{ item.priority }}</span></div>
+          @if (item.requirementRef) { <p class="case-meta">Requirement: {{ item.requirementRef }}</p> }
+          <p>{{ item.check }}</p>
+          @if (item.procedure?.length) { <ol>@for (step of item.procedure; track $index) { <li>{{ step }}</li> }</ol> }
+          @if (item.expected) { <p><b>Expected:</b> {{ item.expected }}</p> }
+        </article>
+      }</div>
+    </section>
+  }
+
+  @if (hasModule('uat')) {
+    <section class="test-section"><h3>User acceptance scenarios <span>{{ deliverables().uatScenarios?.length ?? 0 }}</span></h3>
+      @for (scenario of deliverables().uatScenarios ?? []; track scenario.id || scenario.scenario) {
+        <article class="case-card"><div class="case-heading"><strong>{{ scenario.id }} - {{ scenario.scenario }}</strong><span>{{ scenario.actor }}</span></div>
+          <p><b>Preconditions:</b> {{ scenario.preconditions?.join('; ') }}</p><ol>@for (step of scenario.steps ?? []; track $index) { <li>{{ step }}</li> }</ol><p><b>Expected:</b> {{ scenario.expected }}</p>
+        </article>
+      }
+    </section>
+  }
+
+  @if (hasModule('defects')) {
+    <section class="test-section"><h3>Defect report template</h3><article class="case-card"><h4>{{ deliverables().defectTemplate?.title || 'Defect title' }}</h4>
+      <p><b>Severity:</b> {{ deliverables().defectTemplate?.severity }}</p><p><b>Environment:</b> {{ deliverables().defectTemplate?.environment }}</p>
+      <p><b>Reproducibility:</b> {{ deliverables().defectTemplate?.reproducibility }}</p><p><b>Reproduction steps:</b> {{ deliverables().defectTemplate?.steps }}</p>
+      <p><b>Expected:</b> {{ deliverables().defectTemplate?.expected }}</p><p><b>Actual:</b> {{ deliverables().defectTemplate?.actual }}</p>
+      <p><b>Evidence:</b> {{ deliverables().defectTemplate?.evidence }}</p>
+    </article></section>
+  }
+</section>

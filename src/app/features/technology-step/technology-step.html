@@ -1,0 +1,110 @@
+<div class="technology-page">
+  <app-technology-hero [mode]="mode()"></app-technology-hero>
+
+  @if(mode()==='developer') {
+    <p class="page-hint">Choose only what applies. In multi-select groups, the first item is primary. Select another chosen item to promote it; select the primary again to remove it.</p>
+
+    <details class="choice-group">
+      <summary><span>Frontend</span><span class="choice-value">{{ selectionSummary(context().frontend) || 'Not selected' }}</span><span class="choice-action">{{ context().frontend ? 'Edit' : 'Add' }}</span></summary>
+      <app-technology-card-selector title="Frontend framework" description="Select one or more client frameworks."
+        [multiple]="true" [value]="context().frontend" [options]="frontendOptions" (valueChange)="update('frontend',$event)">
+      </app-technology-card-selector>
+    </details>
+
+    <details class="choice-group">
+      <summary><span>Backend and data</span><span class="choice-value">{{ backendDataSummary() }}</span><span class="choice-action">{{ backendDataSummary() === 'Not selected' ? 'Add' : 'Edit' }}</span></summary>
+      <div class="grid">
+        <app-technology-card-selector title="Backend" description="Select one or more server technologies."
+          [multiple]="true" [value]="context().backend" [options]="backendOptions" (valueChange)="update('backend',$event)">
+        </app-technology-card-selector>
+        <app-technology-selector title="Database" description="Select one or more data stores."
+          [multiple]="true" [value]="context().database" [options]="databaseOptions" (valueChange)="update('database',$event)">
+        </app-technology-selector>
+      </div>
+      <app-technology-segmented-selector title="Authentication" description="Optional authentication strategies."
+        [multiple]="true" [value]="context().authentication" [options]="authenticationOptions" (valueChange)="update('authentication',$event)">
+      </app-technology-segmented-selector>
+    </details>
+
+    <details class="choice-group">
+      <summary><span>Cloud and DevOps</span><span class="choice-value">{{ cloudDevOpsSummary() }}</span><span class="choice-action">{{ cloudDevOpsSummary() === 'Not selected' ? 'Add' : 'Edit' }}</span></summary>
+      <app-technology-selector title="Cloud or hosting" description="Select one or more targets."
+        [multiple]="true" [value]="context().cloud" [options]="cloudOptions" (valueChange)="update('cloud',$event)">
+      </app-technology-selector>
+      <app-architecture-options title="DevOps tools" description="Optional container and orchestration preferences."
+        [options]="devOpsOptions" [selected]="devOps()" (selectedChange)="updateArchitectureGroup($event, 'devops')">
+      </app-architecture-options>
+    </details>
+
+    <details class="choice-group">
+      <summary><span>Software architecture</span><span class="choice-value">{{ architectureSummary() }}</span><span class="choice-action">{{ softwareArchitecture().length ? 'Edit' : 'Add' }}</span></summary>
+      <app-architecture-options title="Architecture preferences" description="Optional software design patterns."
+        [options]="architectureOptions" [selected]="softwareArchitecture()" (selectedChange)="updateArchitectureGroup($event, 'software')">
+      </app-architecture-options>
+    </details>
+  } @else if(mode()==='tester') {
+    <app-technology-card-selector title="Testing focus" description="Select the types of testing you need."
+      [multiple]="true" [value]="context().testingType" [options]="testingTypeOptions" (valueChange)="update('testingType',$event)">
+    </app-technology-card-selector>
+
+    <details class="choice-group">
+      <summary><span>Testing tools</span><span class="choice-value">{{ testingToolsSummary() }}</span><span class="choice-action">{{ testingToolsSummary() === 'Not selected' ? 'Add' : 'Edit' }}</span></summary>
+      <div class="grid">
+        <app-technology-card-selector title="Automation framework" [multiple]="true"
+          [value]="context().automationFramework" [options]="automationFrameworkOptions" (valueChange)="update('automationFramework',$event)">
+        </app-technology-card-selector>
+        <app-technology-card-selector title="API testing" [multiple]="true"
+          [value]="context().apiTestingTool" [options]="apiTestingOptions" (valueChange)="update('apiTestingTool',$event)">
+        </app-technology-card-selector>
+        <app-technology-card-selector title="Performance testing" [multiple]="true"
+          [value]="context().performanceTool" [options]="performanceOptions" (valueChange)="update('performanceTool',$event)">
+        </app-technology-card-selector>
+        <app-technology-card-selector title="Reporting" [multiple]="true"
+          [value]="context().reportingTool" [options]="reportingOptions" (valueChange)="update('reportingTool',$event)">
+        </app-technology-card-selector>
+      </div>
+    </details>
+
+    <details class="choice-group">
+      <summary><span>Application under test</span><span class="choice-value">{{ targetStackSummary() }}</span><span class="choice-action">{{ targetStackSummary() === 'Not selected' ? 'Add' : 'Edit' }}</span></summary>
+      <div class="grid">
+        <app-technology-card-selector title="Frontend" description="Optional target client frameworks." [multiple]="true"
+          [value]="context().frontend" [options]="frontendOptions" (valueChange)="update('frontend',$event)">
+        </app-technology-card-selector>
+        <app-technology-card-selector title="Backend" description="Optional target server technologies." [multiple]="true"
+          [value]="context().backend" [options]="backendOptions" (valueChange)="update('backend',$event)">
+        </app-technology-card-selector>
+        <app-technology-selector title="Database" description="Optional target data stores." [multiple]="true"
+          [value]="context().database" [options]="databaseOptions" (valueChange)="update('database',$event)">
+        </app-technology-selector>
+        <app-technology-segmented-selector title="Authentication" description="Optional authentication strategies." [multiple]="true"
+          [value]="context().authentication" [options]="authenticationOptions" (valueChange)="update('authentication',$event)">
+        </app-technology-segmented-selector>
+      </div>
+    </details>
+  } @else {
+    <p class="page-hint">No technology choices are needed for a Business Analyst blueprint. You can continue.</p>
+  }
+
+  @if(mode()!=='business') {
+    <details class="choice-group summary-group">
+      <summary><span>Review selections</span><span class="choice-value">Optional</span></summary>
+      <app-technology-summary [mode]="mode()" [language]="context().language" [frontend]="context().frontend"
+        [backend]="context().backend" [database]="context().database" [cloud]="context().cloud"
+        [authentication]="context().authentication" [testingType]="context().testingType"
+        [automationFramework]="context().automationFramework" [apiTestingTool]="context().apiTestingTool"
+        [performanceTool]="context().performanceTool" [reportingTool]="context().reportingTool"
+        [architecture]="architecture()">
+      </app-technology-summary>
+    </details>
+  }
+
+  <div class="footer-action">
+    <button type="button" class="secondary-btn" (click)="previous.emit()">
+      <app-fluent-icon name="arrowleft" [size]="18"></app-fluent-icon>Back
+    </button>
+    <button type="button" class="primary-btn" (click)="next.emit()">
+      Continue to Generate <app-fluent-icon name="arrowright" [size]="18"></app-fluent-icon>
+    </button>
+  </div>
+</div>

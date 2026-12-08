@@ -1,0 +1,147 @@
+<div class="requirement-page">
+
+  <!-- Hero -->
+
+  <app-requirement-hero [title]="mode()==='business' ? 'Describe the requirement' : 'Describe the change'" [description]="mode()==='business'
+      ? 'Start with the need and the outcome you want.'
+      : 'Explain what should change and how it fits the current system.'">
+  </app-requirement-hero>
+
+  <!-- Project -->
+
+  <app-project-details-card [projectName]="projectName()" (projectNameChange)="projectNameChange.emit($event)">
+  </app-project-details-card>
+
+  @if(projectError()){
+
+  <div class="validation">
+
+    <app-fluent-icon name="help" [size]="16">
+    </app-fluent-icon>
+
+    {{ projectError() }}
+
+  </div>
+
+  }
+
+  <section class="work-scope" aria-labelledby="workScopeTitle">
+    <div class="work-scope-heading">
+      <div>
+        <h2 id="workScopeTitle">What are you working on?</h2>
+        <p>ReqWise will tailor the blueprint to a new solution or an incremental change.</p>
+      </div>
+    </div>
+
+    <div class="work-type-options" role="group" aria-label="Project work type">
+      <button type="button" class="work-type-option" [class.active]="context().workType === 'new'"
+        [attr.aria-pressed]="context().workType === 'new'" (click)="setWorkType('new')">
+        <span class="work-type-title">New system</span>
+        <span class="work-type-description">Design a solution from the requirements and selected technology.</span>
+      </button>
+      <button type="button" class="work-type-option" [class.active]="context().workType === 'existing'"
+        [attr.aria-pressed]="context().workType === 'existing'" (click)="setWorkType('existing')">
+        <span class="work-type-title">Change an existing system</span>
+        <span class="work-type-description">Plan an addition or change that fits the current architecture.</span>
+      </button>
+    </div>
+
+    @if (context().workType === 'existing') {
+      <div class="existing-system-fields">
+        <div class="existing-field">
+          <label for="existingSystemOverview">Current system and architecture <span>Required</span></label>
+          <div class="existing-import-row">
+            <label class="existing-import-button">{{ importingExistingContext() ? 'Reading file...' : 'Import a text document' }}
+              <input class="visually-hidden" type="file" accept=".md,.txt,.json,.yaml,.yml,text/plain,application/json" [disabled]="importingExistingContext()" (change)="importExistingSystemFile($event)">
+            </label>
+            <span>Markdown, TXT, JSON, or YAML; up to 100 KB</span>
+          </div>
+          @if (existingContextImportMessage()) { <p class="import-feedback" role="status">{{ existingContextImportMessage() }}</p> }
+          @if (existingContextImportError()) { <p class="import-feedback error" role="alert">{{ existingContextImportError() }}</p> }
+          <textarea id="existingSystemOverview" rows="4" maxlength="20000" [required]="context().workType === 'existing'" [value]="context().existingSystemOverview"
+            (input)="updateExistingContext('existingSystemOverview', $event)"
+            placeholder="Describe the current system, its architecture, main technologies and how it is deployed. Include only what is known."></textarea>
+          <p class="existing-context-privacy">Imported and entered text is included in the AI request. Remove credentials, personal data, and content you are not authorized to share.</p>
+        </div>
+        <details class="existing-advanced">
+          <summary>Add affected components or constraints (optional)</summary>
+          <div class="existing-advanced-fields">
+            <div class="existing-field">
+              <label for="existingComponents">Components or layers affected <span>Optional</span></label>
+              <textarea id="existingComponents" rows="3" maxlength="12000" [value]="context().existingComponents"
+                (input)="updateExistingContext('existingComponents', $event)"
+                placeholder="For example: order service, data access layer, customer portal, or not sure."></textarea>
+            </div>
+            <div class="existing-field">
+              <label for="changeConstraints">Compatibility and change constraints <span>Optional</span></label>
+              <textarea id="changeConstraints" rows="3" maxlength="8000" [value]="context().changeConstraints"
+                (input)="updateExistingContext('changeConstraints', $event)"
+                placeholder="What must stay compatible or unchanged? Note data migration, security, or release constraints."></textarea>
+            </div>
+          </div>
+        </details>
+      </div>
+    }
+  </section>
+
+  <!-- Sample Templates -->
+
+  <details class="requirement-extras">
+    <summary>Use a requirement starter</summary>
+    <app-template-cards (templateSelected)="useSample($event)"></app-template-cards>
+  </details>
+
+  <!-- Requirement -->
+
+  <app-requirement-editor-card [mode]="mode()" [requirement]="requirement()"
+    (requirementChange)="onRequirementChange($event)">
+  </app-requirement-editor-card>
+
+  @if(requirementError()){
+
+  <div class="validation">
+
+    <app-fluent-icon name="help" [size]="16">
+    </app-fluent-icon>
+
+    {{ requirementError() }}
+
+  </div>
+
+  }
+
+  <!-- AI Insights -->
+
+  <details class="requirement-extras">
+    <summary>Review requirement suggestions and quality</summary>
+    <app-requirement-insights [capabilities]="capabilities()" [recommended]="recommended()" [loading]="analyzing()"
+      [error]="analysisError()" (retry)="onRequirementChange(requirement())">
+    </app-requirement-insights>
+    <app-requirement-quality [requirement]="requirement()"></app-requirement-quality>
+  </details>
+
+  <!-- Footer -->
+
+  <div class="footer-action">
+
+    <button class="secondary-btn" (click)="previous.emit()">
+
+      <app-fluent-icon name="arrowleft" [size]="18">
+      </app-fluent-icon>
+
+      Back
+
+    </button>
+
+    <button class="primary-btn" (click)="continue()">
+
+      Continue
+
+      <app-fluent-icon name="arrowright" [size]="18">
+      </app-fluent-icon>
+
+    </button>
+
+  </div>
+
+</div>

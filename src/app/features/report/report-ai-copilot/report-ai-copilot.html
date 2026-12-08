@@ -1,0 +1,120 @@
+@if(open()){
+
+<div class="copilot-overlay" (click)="close.emit()"></div>
+
+<aside class="copilot-drawer">
+
+  <!-- Header -->
+
+  <div class="drawer-header">
+
+    <div class="drawer-title">
+
+      <div class="avatar">
+        <app-fluent-icon name="sparkles" [size]="22"></app-fluent-icon>
+      </div>
+
+      <div>
+        <h2>ReqWise AI</h2>
+        <p>Enterprise Solution Copilot</p>
+      </div>
+
+    </div>
+
+    <button class="close-btn" (click)="close.emit()">
+      <app-fluent-icon name="dismiss" [size]="18"></app-fluent-icon>
+    </button>
+
+  </div>
+
+  <!-- Suggestions -->
+
+  <div class="suggestions">
+
+    <button (click)="quickAction('Improve architecture using enterprise best practices.')">
+      Architecture
+    </button>
+
+    <button (click)="quickAction('Optimize REST APIs for scalability.')">
+      REST APIs
+    </button>
+
+    <button (click)="quickAction('Review database normalization.')">
+      Database
+    </button>
+
+  </div>
+
+  <!-- Chat -->
+
+  <div class="chat-area">
+
+    <div class="assistant-card">
+
+      <div class="assistant-top">
+
+        <div class="assistant-avatar">
+          <app-fluent-icon name="sparkles" [size]="16"></app-fluent-icon>
+        </div>
+
+        <div>
+
+          <strong>ReqWise AI</strong>
+
+          <p>Ask anything about architecture, APIs, security, testing or delivery planning.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    @if(response()) {
+      <div class="assistant-response" aria-live="polite">{{ response() }}</div>
+    }
+
+    <div class="input-wrapper">
+
+      <label>Ask ReqWise</label>
+
+      <textarea
+        rows="8"
+        [value]="prompt() || initialPrompt()"
+        (input)="prompt.set($any($event.target).value)"
+        placeholder="Ask how to improve your architecture, APIs, security, testing or sprint plan...">
+      </textarea>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+
+  <div class="drawer-footer">
+
+    <button
+      class="send-btn"
+      [disabled]="loading()"
+      (click)="submit()">
+
+      @if(loading()){
+
+        <app-fluent-icon name="spinnerios" [size]="16"></app-fluent-icon>
+
+        <span>Thinking...</span>
+
+      }@else{
+
+        <app-fluent-icon name="send" [size]="16"></app-fluent-icon>
+
+        <span>Ask ReqWise</span>
+
+      }
+
+    </button>
+
+  </div>
+
+</aside>
+
+}

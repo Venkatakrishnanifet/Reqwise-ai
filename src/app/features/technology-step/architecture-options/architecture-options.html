@@ -1,0 +1,57 @@
+<section class="architecture-panel">
+
+  <div class="section-header">
+
+    <div class="header-icon">
+      <app-fluent-icon name=workflow [size]=22></app-fluent-icon>
+    </div>
+
+    <div>
+      <h2>{{ title() }}</h2>
+      <p>{{ description() }} Modular Monolith and Microservices are alternative starting points; choosing one clears the other.</p>
+    </div>
+
+  </div>
+
+  <div class="card-grid">
+
+    @for(option of options(); track option.id){
+
+      <button
+        type="button"
+        class="architecture-card"
+        [class.active]="selected().includes(option.id)"
+        (click)="toggle(option.id)">
+
+        <div class="card-icon">
+
+          <app-fluent-icon
+            [name]="$any(iconFor(option.id))"
+            [size]=24>
+          </app-fluent-icon>
+
+        </div>
+
+        <div class="card-content">
+
+          <strong>{{ option.label }}</strong>
+
+          <span>{{ descriptionFor(option.id) }}</span>
+
+        </div>
+
+        <div class="checkmark">
+
+          @if(selected().includes(option.id)){
+            <app-fluent-icon name=checkcircle [size]=18></app-fluent-icon>
+          }
+
+        </div>
+
+      </button>
+
+    }
+
+  </div>
+
+</section>

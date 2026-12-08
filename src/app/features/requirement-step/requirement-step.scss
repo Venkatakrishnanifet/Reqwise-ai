@@ -1,0 +1,447 @@
+:host{
+  display:block;
+}
+
+/* ==========================================
+   REQUIREMENT PAGE
+   Matches Mode Page design system
+========================================== */
+
+.requirement-page{
+
+  display:flex;
+  flex-direction:column;
+
+  gap:20px;
+
+  width:100%;
+  max-width:1120px;
+
+  margin:0 auto;
+
+  font-family:var(--font-family);
+
+}
+
+.work-scope {
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--app-panel-raised) 96%, transparent), color-mix(in srgb, var(--app-overlay) 96%, transparent));
+}
+
+.requirement-extras,
+.existing-advanced {
+  border: 1px solid color-mix(in srgb, var(--app-accent) 14%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--app-overlay) 28%, transparent);
+}
+
+.requirement-extras > summary,
+.existing-advanced > summary {
+  padding: 15px 18px;
+  color: var(--app-text);
+  cursor: pointer;
+  font-size: var(--font-body);
+  font-weight: 600;
+}
+
+.requirement-extras[open] > summary,
+.existing-advanced[open] > summary {
+  border-bottom: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+}
+
+.requirement-extras > app-template-cards,
+.requirement-extras > app-requirement-insights,
+.requirement-extras > app-requirement-quality {
+  display: block;
+  margin: 16px;
+}
+
+.existing-advanced-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.work-scope-heading h2 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: var(--font-heading);
+}
+
+.work-scope-heading p {
+  margin: 7px 0 0;
+  color: var(--app-muted);
+  font-size: var(--font-body);
+}
+
+.work-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.work-type-option {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 88px;
+  padding: 17px 18px;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 20%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.work-type-option:hover,
+.work-type-option.active {
+  border-color: color-mix(in srgb, var(--app-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 7%, transparent);
+}
+
+.work-type-option.active {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent) 10%, transparent);
+}
+
+.work-type-title {
+  color: var(--app-text);
+  font-size: var(--font-heading);
+  font-weight: 650;
+}
+
+.work-type-description {
+  color: var(--app-muted);
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+.existing-system-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.existing-field:first-child {
+  grid-column: 1 / -1;
+}
+
+.existing-field label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--app-text);
+  font-size: var(--font-body);
+  font-weight: 600;
+}
+
+.existing-field label span {
+  color: var(--app-accent);
+  font-size: var(--font-caption);
+  font-weight: 500;
+}
+
+.existing-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 92px;
+  padding: 13px 14px;
+  resize: vertical;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 20%, transparent);
+  border-radius: 12px;
+  outline: none;
+  background: color-mix(in srgb, var(--app-overlay) 55%, transparent);
+  color: var(--app-text);
+  font: inherit;
+  font-size: var(--font-body);
+  line-height: 1.55;
+}
+
+.existing-field textarea:focus {
+  border-color: color-mix(in srgb, var(--app-accent) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 10%, transparent);
+}
+
+.existing-import-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 9px; }
+.existing-import-row span, .existing-context-privacy, .import-feedback { color: var(--app-accent); font-size: var(--font-caption); line-height: 1.5; }
+.existing-import-button { padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--app-accent) 25%, transparent); border-radius: 9px; color: var(--app-muted); cursor: pointer; }
+.existing-import-button:hover { background: color-mix(in srgb, var(--app-accent) 8%, transparent); }
+.existing-import-button:focus-within { outline: 2px solid color-mix(in srgb, var(--app-accent) 34%, transparent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.existing-context-privacy { margin: 7px 0 0; }
+.import-feedback { margin: 0 0 8px; color: var(--app-success); }
+.import-feedback.error { color: var(--app-muted); }
+
+@media (max-width: 720px) {
+  .work-scope { padding: 18px; }
+  .work-type-options,
+  .existing-system-fields { grid-template-columns: 1fr; }
+  .existing-field:first-child { grid-column: auto; }
+}
+
+/* ==========================================
+   Validation
+========================================== */
+
+.validation{
+
+  display:flex;
+  align-items:flex-start;
+
+  gap:10px;
+
+  padding:14px 16px;
+
+  border-radius: 14px;
+
+  border: 1px solid color-mix(in srgb, var(--app-danger) 22%, transparent);
+
+  background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--app-danger) 8%, transparent),
+      color-mix(in srgb, var(--app-danger) 3%, transparent));
+
+  color: var(--app-muted);
+
+  font-size:var(--font-body);
+
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 2%, transparent);
+
+}
+
+/* ==========================================
+   Footer
+========================================== */
+
+.footer-action{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  gap:16px;
+
+  padding-top:12px;
+
+}
+
+/* ==========================================
+   Secondary Button
+========================================== */
+
+.secondary-btn{
+
+  height:46px;
+
+  min-width:140px;
+
+  padding:0 22px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:10px;
+
+  border-radius: 14px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:
+    transform .18s,
+    background .18s,
+    border-color .18s,
+    box-shadow .18s;
+
+}
+
+.secondary-btn:hover{
+
+  transform:translateY(-2px);
+
+  background: color-mix(in srgb, var(--app-accent) 5%, transparent);
+
+  border-color: color-mix(in srgb, var(--app-accent) 24%, transparent);
+
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+}
+
+.secondary-btn:active{
+
+  transform:translateY(1px);
+
+}
+
+.secondary-btn:focus-visible{
+
+  outline: none;
+
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+}
+
+/* ==========================================
+   Primary Button
+========================================== */
+
+.primary-btn{
+
+  min-width:260px;
+
+  height:48px;
+
+  padding:0 24px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:10px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--app-accent) 14%, transparent),
+      color-mix(in srgb, var(--app-accent) 14%, transparent));
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:
+    transform .18s,
+    box-shadow .18s;
+
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+}
+
+.primary-btn:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--app-accent) 26%, transparent);
+
+}
+
+.primary-btn:active{
+
+  transform:translateY(1px);
+
+}
+
+.primary-btn:focus-visible{
+
+  outline: none;
+
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 18%, transparent);
+
+}
+
+/* ==========================================
+   Template polish
+========================================== */
+
+.template-hint{
+
+  margin-top:10px;
+
+  color: var(--app-accent);
+
+  font-size:var(--font-body);
+
+}
+
+.template-card{
+
+  transition:
+    transform .22s,
+    border-color .22s,
+    box-shadow .22s;
+
+}
+
+.template-card:hover{
+
+  transform:translateY(-3px);
+
+  border-color: color-mix(in srgb, var(--app-accent) 30%, transparent);
+
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+}
+
+.template-card.selected{
+
+  border-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:1200px){
+
+  .requirement-page{
+
+    gap:28px;
+
+  }
+
+}
+
+@media(max-width:768px){
+
+  .requirement-page{
+
+    gap:22px;
+
+  }
+
+  .footer-action{
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+  }
+
+  .secondary-btn,
+  .primary-btn{
+
+    width:100%;
+
+    min-width:unset;
+
+  }
+
+}

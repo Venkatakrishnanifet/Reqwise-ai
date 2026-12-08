@@ -1,0 +1,262 @@
+:host{
+  display:block;
+}
+
+/* ==========================================
+   PROJECT DETAILS CARD
+   Matches Provider Card + Requirement Hero
+========================================== */
+
+.project-card{
+
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius: 22px;
+
+  padding:28px;
+
+  background: radial-gradient(circle at 82% 18%, color-mix(in srgb, var(--app-accent) 10%, transparent), transparent 34%),
+    linear-gradient(135deg,var(--app-panel-bg) 0%,var(--app-panel-bg) 48%,var(--app-panel-bg) 100%);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  box-shadow: 0 20px 45px color-mix(in srgb, var(--app-shadow-color) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--app-highlight) 3%, transparent);
+
+}
+
+.project-card::before{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 2%, transparent) 1px, transparent 1px);
+
+  background-size:28px 28px;
+
+  pointer-events:none;
+
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+.section-header{
+
+  position:relative;
+  z-index:2;
+
+  margin-bottom:22px;
+
+}
+
+.header-left{
+
+  display:flex;
+  align-items:flex-start;
+
+  gap:16px;
+
+}
+
+.header-icon{
+
+  width:46px;
+  height:46px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  flex-shrink:0;
+
+  border-radius: 14px;
+
+  background: color-mix(in srgb, var(--app-accent) 8%, transparent);
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 16%, transparent);
+
+  color: var(--app-accent);
+
+}
+
+.section-header h2{
+
+  margin:0;
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-title);
+
+  font-weight:700;
+
+  letter-spacing:-.02em;
+
+}
+
+.section-header p{
+
+  margin:8px 0 0;
+
+  color: var(--app-muted);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-heading);
+
+  line-height:1.6;
+
+}
+
+/* ==========================================
+   Field
+========================================== */
+
+.field{
+
+  position:relative;
+  z-index:2;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+}
+
+.field label{
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-body);
+
+  font-weight:600;
+
+}
+
+/* ==========================================
+   Input
+========================================== */
+
+.input-wrap{
+
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+  height:52px;
+
+  padding:0 16px;
+
+  border-radius: 14px;
+
+  border: 1px solid color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 3%, transparent);
+
+  transition:
+    border-color .2s,
+    box-shadow .2s,
+    background .2s;
+
+}
+
+.input-wrap app-fluent-icon{
+
+  color: var(--app-accent);
+
+  flex-shrink:0;
+
+}
+
+.input-wrap:focus-within{
+
+  border-color: color-mix(in srgb, var(--app-accent) 34%, transparent);
+
+  background: color-mix(in srgb, var(--app-panel-raised) 5%, transparent);
+
+  box-shadow: 0 0 24px color-mix(in srgb, var(--app-accent) 12%, transparent);
+
+}
+
+.input-wrap input{
+
+  flex:1;
+
+  height:100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--app-text);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-heading);
+
+}
+
+.input-wrap input::placeholder{
+
+  color: var(--app-accent);
+
+}
+
+/* ==========================================
+   Helper text
+========================================== */
+
+.field small{
+
+  color: var(--app-accent);
+
+  font-family:var(--font-family);
+
+  font-size:var(--font-caption);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+  .project-card{
+
+    padding:22px;
+
+  }
+
+  .header-left{
+
+    gap:14px;
+
+  }
+
+  .section-header h2{
+
+    font-size:var(--font-title);
+
+  }
+
+  .input-wrap{
+
+    height:48px;
+
+  }
+
+}

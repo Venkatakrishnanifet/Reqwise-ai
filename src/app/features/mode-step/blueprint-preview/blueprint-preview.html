@@ -1,0 +1,45 @@
+<div class="pipeline-wrapper">
+
+  <div class="pipeline">
+
+    @for(item of items(); track item.id){
+
+      <div
+        class="pipeline-stage"
+        [class.completed]="item.status==='completed'"
+        [class.processing]="item.status==='processing'"
+        [class.pending]="item.status==='pending'">
+
+        <div
+          class="stage-card"
+          [class.completed]="item.status==='completed'"
+          [class.processing]="item.status==='processing'"
+          [class.pending]="item.status==='pending'">
+
+          @if(item.status==='processing'){
+            <div class="spinner"></div>
+          }@else{
+            <app-fluent-icon
+              [name]="$any(item.icon)"
+              [size]="24">
+            </app-fluent-icon>
+          }
+
+        </div>
+
+        <span class="stage-title">{{ item.title }}</span>
+
+      </div>
+
+      @if(!$last){
+        <div
+          class="connector"
+          [class.completed]="item.status==='completed'">
+        </div>
+      }
+
+    }
+
+  </div>
+
+</div>

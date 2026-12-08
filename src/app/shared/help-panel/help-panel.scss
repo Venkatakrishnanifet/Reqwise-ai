@@ -1,0 +1,127 @@
+.backdrop{
+
+  position:fixed;
+  inset:0;
+
+  background: color-mix(in srgb, var(--app-overlay) 18%, transparent);
+
+  display:flex;
+  justify-content:flex-end;
+
+  z-index:2000;
+
+}
+
+.panel{
+
+  width:380px;
+  height:100vh;
+
+  background: var(--surface);
+
+  border-left: 1px solid var(--border);
+
+  box-shadow: -10px 0 30px color-mix(in srgb, var(--app-shadow-color) 15%, transparent);
+
+  animation:slideIn .25s ease;
+
+  padding:24px;
+
+  overflow:auto;
+
+}
+
+.header{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+}
+
+.header button{
+
+  border: none;
+  background: none;
+  color: var(--text);
+
+  font-size:var(--font-title);
+  cursor:pointer;
+
+}
+
+.section{
+
+  margin-top:28px;
+
+}
+
+.section h4{
+
+  color: var(--text-secondary);
+  margin-bottom:10px;
+
+}
+
+.section p{
+
+  color: var(--text);
+
+  line-height:1.7;
+
+}
+
+.section ul{
+
+  padding-left:18px;
+
+}
+
+.section li{
+
+  margin-bottom:8px;
+
+}
+
+.shortcut{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:12px;
+  margin-top:10px;
+
+  border-radius: 10px;
+
+  background: var(--surface-hover);
+
+}
+
+.shortcut span{
+
+  font-weight:600;
+
+}
+
+.shortcut small{
+
+  color: var(--text-secondary);
+
+}
+
+@keyframes slideIn{
+
+  from{
+
+    transform:translateX(100%);
+
+  }
+
+  to{
+
+    transform:translateX(0);
+
+  }
+
+}
