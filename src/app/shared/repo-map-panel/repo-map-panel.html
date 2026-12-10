@@ -1,0 +1,64 @@
+<section class="repo-map-card">
+  <header class="repo-map-card__header">
+    <div>
+      <div class="repo-map-card__title-row">
+        <h3 class="repo-map-card__title">Solution Architecture Memory</h3>
+        @if (repoMap()?.exists) {
+          <span class="repo-badge repo-badge--ready">Indexed</span>
+        } @else {
+          <span class="repo-badge">Not Indexed</span>
+        }
+      </div>
+      <p class="repo-map-card__subtitle">
+        Scans your Visual Studio (.sln/.csproj) or Angular/Node solution into <code>specs/_repo-map.md</code> so every future story follows your exact folders, API routes, and entities.
+      </p>
+      @if (repoMap(); as map) {
+        <code class="repo-map-card__dir">{{ map.workspaceDir }}</code>
+      }
+    </div>
+
+    <div class="repo-map-card__actions">
+      <label class="repo-check">
+        <input type="checkbox" [checked]="enrichWithAi()" (change)="toggleEnrich($event)" />
+        <span>Extract coding conventions with AI (1 call)</span>
+      </label>
+
+      <button
+        type="button"
+        class="repo-btn repo-btn--primary"
+        (click)="runIndex()"
+        [disabled]="indexing()"
+      >
+        {{ indexing() ? 'Indexing Solution…' : (repoMap()?.exists ? 'Re-index Solution' : 'Index Solution') }}
+      </button>
+
+      @if (repoMap()?.exists) {
+        <button type="button" class="repo-btn" (click)="showPreview.set(!showPreview())">
+          {{ showPreview() ? 'Hide Map' : 'View Map' }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (error(); as errMsg) {
+    <p class="repo-error">{{ errMsg }}</p>
+  }
+
+  @if (repoMap()?.stats; as stats) {
+    <div class="repo-stats">
+      @for (stack of stats.stacks; track stack) {
+        <span class="repo-pill repo-pill--stack">{{ stack }}</span>
+      }
+      <span class="repo-pill">{{ stats.totalFiles }} files</span>
+      <span class="repo-pill">{{ stats.projects }} projects</span>
+      <span class="repo-pill">{{ stats.endpoints }} API files</span>
+      <span class="repo-pill">{{ stats.entities }} DbContexts</span>
+      <span class="repo-pill">{{ stats.services }} services</span>
+      <span class="repo-pill">{{ stats.tests }} tests</span>
+    </div>
+  }
+
+  @if (showPreview() && repoMap()?.markdown; as md) {
+    <pre class="repo-preview"><code>{{ md }}</code></pre>
+  }
+</section>

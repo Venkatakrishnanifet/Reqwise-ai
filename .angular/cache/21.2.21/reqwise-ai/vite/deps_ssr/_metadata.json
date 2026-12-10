@@ -1,0 +1,136 @@
+{
+  "hash": "404ac4e7",
+  "configHash": "504f9325",
+  "lockfileHash": "1f9c41da",
+  "browserHash": "846de5dd",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "4fb8b54e",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "8dd0d518",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "84acbf10",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "9d62997e",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "50781ab3",
+      "needsInterop": false
+    },
+    "@angular/platform-server/init": {
+      "src": "../../../../../../node_modules/@angular/platform-server/fesm2022/init.mjs",
+      "file": "@angular_platform-server_init.js",
+      "fileHash": "7f867fe9",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "8bb4d2b5",
+      "needsInterop": false
+    },
+    "@angular/ssr": {
+      "src": "../../../../../../node_modules/@angular/ssr/fesm2022/ssr.mjs",
+      "file": "@angular_ssr.js",
+      "fileHash": "1a979ed4",
+      "needsInterop": false
+    },
+    "@angular/ssr/node": {
+      "src": "../../../../../../node_modules/@angular/ssr/fesm2022/node.mjs",
+      "file": "@angular_ssr_node.js",
+      "fileHash": "c7c55e44",
+      "needsInterop": false
+    },
+    "express": {
+      "src": "../../../../../../node_modules/express/index.js",
+      "file": "express.js",
+      "fileHash": "0fd38f4e",
+      "needsInterop": true
+    },
+    "file-saver": {
+      "src": "../../../../../../node_modules/file-saver/dist/FileSaver.min.js",
+      "file": "file-saver.js",
+      "fileHash": "71c459bf",
+      "needsInterop": true
+    },
+    "jspdf": {
+      "src": "../../../../../../node_modules/jspdf/dist/jspdf.node.min.js",
+      "file": "jspdf.js",
+      "fileHash": "15d3c676",
+      "needsInterop": true
+    },
+    "jszip": {
+      "src": "../../../../../../node_modules/jszip/lib/index.js",
+      "file": "jszip.js",
+      "fileHash": "b50ef4bc",
+      "needsInterop": true
+    },
+    "lucide-angular": {
+      "src": "../../../../../../node_modules/lucide-angular/fesm2015/lucide-angular.mjs",
+      "file": "lucide-angular.js",
+      "fileHash": "5e14680c",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/cjs/index.js",
+      "file": "rxjs.js",
+      "fileHash": "b4743a04",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-ICERXXVU": {
+      "file": "chunk-ICERXXVU.js"
+    },
+    "xhr2-6ALDC2ZO": {
+      "file": "xhr2-6ALDC2ZO.js"
+    },
+    "chunk-3YKI3ZWH": {
+      "file": "chunk-3YKI3ZWH.js"
+    },
+    "chunk-WL635HNC": {
+      "file": "chunk-WL635HNC.js"
+    },
+    "chunk-STCSD2PZ": {
+      "file": "chunk-STCSD2PZ.js"
+    },
+    "chunk-IRI2BJAR": {
+      "file": "chunk-IRI2BJAR.js"
+    },
+    "chunk-FULYNKIQ": {
+      "file": "chunk-FULYNKIQ.js"
+    },
+    "chunk-ZULVVXHW": {
+      "file": "chunk-ZULVVXHW.js"
+    },
+    "chunk-VAOFAMR2": {
+      "file": "chunk-VAOFAMR2.js"
+    },
+    "chunk-6MWL4TKN": {
+      "file": "chunk-6MWL4TKN.js"
+    },
+    "chunk-ZBQXT5RQ": {
+      "file": "chunk-ZBQXT5RQ.js"
+    },
+    "chunk-KKE2KTSF": {
+      "file": "chunk-KKE2KTSF.js"
+    }
+  }
+}

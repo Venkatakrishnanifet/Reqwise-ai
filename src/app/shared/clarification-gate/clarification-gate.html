@@ -1,0 +1,104 @@
+<section class="clarify-card">
+  <header class="clarify-card__header">
+    <div>
+      <h3 class="clarify-card__title">Clarification Gate</h3>
+      <p class="clarify-card__subtitle">
+        Resolve ambiguity before generating so BA, Dev, and QA outputs are concrete instead of generic drafts.
+      </p>
+    </div>
+
+    <div class="clarify-card__header-actions">
+      @if (result(); as data) {
+        <span class="clarify-badge" [class.clarify-badge--locked]="locked()">
+          {{ locked() ? 'Locked' : answeredCount() + '/' + data.questions.length + ' Answered' }}
+        </span>
+      }
+      <button
+        type="button"
+        class="clarify-btn clarify-btn--primary"
+        (click)="runInterview()"
+        [disabled]="!canRun()"
+      >
+        {{ loading() ? 'Inspecting…' : (result() ? 'Re-run Clarify' : 'Clarify Requirement') }}
+      </button>
+    </div>
+  </header>
+
+  @if (error(); as errMsg) {
+    <p class="clarify-error">{{ errMsg }}</p>
+  }
+
+  @if (result(); as data) {
+    @if (data.summary) {
+      <p class="clarify-summary">{{ data.summary }}</p>
+    }
+
+    @if (data.detectedGaps.length > 0) {
+      <div class="clarify-gaps">
+        <span class="clarify-gaps__label">Detected gaps:</span>
+        @for (gap of data.detectedGaps; track gap) {
+          <span class="clarify-gap-pill">{{ gap }}</span>
+        }
+      </div>
+    }
+
+    @if (data.questions.length === 0) {
+      <p class="clarify-empty">No blocking ambiguities detected—ready to generate.</p>
+    } @else {
+      <div class="clarify-questions">
+        @for (q of data.questions; track q.id) {
+          <article class="clarify-question">
+            <div class="clarify-question__top">
+              <span class="clarify-question__id">{{ q.id }}</span>
+              <span class="clarify-question__cat">{{ q.category }}</span>
+            </div>
+
+            <p class="clarify-question__text">{{ q.question }}</p>
+
+            @if (q.whyItMatters) {
+              <p class="clarify-question__why">{{ q.whyItMatters }}</p>
+            }
+
+            @if (q.options.length > 0) {
+              <div class="clarify-options">
+                @for (opt of q.options; track opt) {
+                  <button
+                    type="button"
+                    class="clarify-option"
+                    [class.clarify-option--active]="answers()[q.id] === opt"
+                    (click)="selectOption(q.id, opt)"
+                  >
+                    {{ opt }}
+                    @if (opt === q.recommendedDefault) {
+                      <span class="clarify-option__rec">Recommended</span>
+                    }
+                  </button>
+                }
+              </div>
+            }
+
+            <input
+              type="text"
+              class="clarify-input"
+            [value]="answers()[q.id]"
+              (input)="onCustomInput(q.id, $event)"
+              placeholder="Or type your own decision…"
+            />
+          </article>
+        }
+      </div>
+
+      <footer class="clarify-footer">
+        <button type="button" class="clarify-btn" (click)="applyRecommendedDefaults()">
+          Use Recommended Defaults
+        </button>
+        <button type="button" class="clarify-btn clarify-btn--confirm" (click)="toggleLock()">
+          {{ locked() ? 'Unlock Decisions' : 'Lock Decisions for Generation' }}
+        </button>
+        <button type="button" class="clarify-btn clarify-btn--ghost" (click)="clearInterview()">
+          Clear
+        </button>
+      </footer>
+    }
+  }
+</section>

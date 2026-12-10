@@ -14,7 +14,9 @@ import { DeliverableCardComponent } from './deliverable-card/deliverable-card';
 import { UserMode } from '../../core/models/user-mode.model';
 import { FluentIconComponent } from '../../shared/fluent-icon/fluent-icon';
 import { GenerationConsoleComponent } from './generation-console/generation-console';
-import { GenerationProgress } from '../../services/ai.service';
+import { ClarificationAnswer, GenerationProgress, ProjectContext } from '../../services/ai.service';
+import { ClarificationGateComponent } from '../../shared/clarification-gate/clarification-gate';
+
 
 @Component({
   selector: 'app-generate-step',
@@ -24,7 +26,8 @@ import { GenerationProgress } from '../../services/ai.service';
     GenerationToolbarComponent,
     DeliverableCardComponent,
     FluentIconComponent,
-    GenerationConsoleComponent
+    GenerationConsoleComponent,
+    ClarificationGateComponent
   ],
   templateUrl: './generate-step.html',
   styleUrl: './generate-step.scss'
@@ -33,6 +36,9 @@ export class GenerateStep {
 
   loading = input(false);
   mode = input<UserMode>('business');
+  projectName = input('');
+  requirement = input('');
+  projectContext = input<Partial<ProjectContext>>({});
   loadingMessages = input<string[]>([]);
   progress = input<GenerationProgress | null>(null);
   error = input('');
@@ -42,6 +48,7 @@ export class GenerateStep {
   previous = output();
   generate = output<GenerationOptionModel[]>();
   selectionChange = output<GenerationOptionModel[]>();
+  clarificationsChange = output<ClarificationAnswer[]>();
   cancel = output<void>();
 
   private readonly businessOptions: GenerationOptionModel[] = [
@@ -124,7 +131,7 @@ export class GenerateStep {
   private setPresetForSelection(defaults: GenerationOptionModel[], selected: Set<string>): void {
     if (defaults.every(item => selected.has(item.id))) this.preset.set('full');
     else if (defaults.filter(item => this.essentialIds[this.mode()].includes(item.id)).every(item => selected.has(item.id)) &&
-        selected.size === this.essentialIds[this.mode()].length) this.preset.set('essentials');
+      selected.size === this.essentialIds[this.mode()].length) this.preset.set('essentials');
     else this.preset.set('custom');
   }
 
@@ -213,6 +220,10 @@ export class GenerateStep {
 
     return descriptions[id] ?? '';
 
+  }
+
+  onClarificationsChange(clarifications: ClarificationAnswer[]): void {
+    this.clarificationsChange.emit(clarifications);
   }
 
 }

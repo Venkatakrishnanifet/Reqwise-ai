@@ -1,0 +1,14 @@
+# ReqWise Smoke Demo — Executable API Requests (VS Code REST Client)
+@baseUrl = http://localhost:3000
+@token = replace_with_valid_token
+
+### POST /api/leave-requests — Create a leave request
+POST {{baseUrl}}/api/leave-requests
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "startDate": "2026-12-15",
+  "endDate": "2026-12-16",
+  "reason": "Personal"
+}

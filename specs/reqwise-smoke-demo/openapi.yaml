@@ -1,0 +1,33 @@
+openapi: 3.1.0
+info:
+  title: ReqWise Smoke Demo API
+  version: 0.1.0
+  description: Employee leave submission and manager approval workflow with audit trail.
+servers:
+  - url: http://localhost:3000
+    description: Local development
+paths:
+  "/api/leave-requests":
+    post:
+      summary: Create a leave request
+      description: "Authentication: Bearer JWT"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            example:
+              startDate: 2026-12-15
+              endDate: 2026-12-16
+              reason: Personal
+      responses:
+        201:
+          description: Success
+          content:
+            "application/json":
+              example:
+                id: lr_01
+                status: pending
+        400:
+          description: Error (400)
+        401:
+          description: Error (401)

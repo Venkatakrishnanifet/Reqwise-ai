@@ -1,0 +1,114 @@
+<section class="verify-card">
+  <header class="verify-card__header">
+    <div>
+      <h3 class="verify-card__title">Verify Implementation &amp; Drift Check</h3>
+      <p class="verify-card__subtitle">
+        Run allowlisted workspace checks and grade every Acceptance Criterion against real code in <code>specs/{{ slug() }}/spec.md</code>.
+      </p>
+    </div>
+
+    <div class="verify-card__actions">
+      @if (result(); as res) {
+        <span class="verify-badge" [class]="'verify-badge--' + res.overallStatus.toLowerCase()">
+          {{ res.overallStatus }}
+        </span>
+      }
+      <button
+        type="button"
+        class="verify-btn"
+        (click)="runVerification()"
+        [disabled]="running()"
+      >
+        {{ running() ? 'Verifying Workspace…' : (result() ? 'Re-verify Implementation' : 'Verify Implementation') }}
+      </button>
+    </div>
+  </header>
+
+  <div class="verify-options">
+    <label class="verify-check">
+      <input type="checkbox" [checked]="includeGitDiff()" (change)="toggleOption('git', $event)" />
+      <span>Inspect <code>git diff</code> &amp; status</span>
+    </label>
+    <label class="verify-check">
+      <input type="checkbox" [checked]="runTypecheck()" (change)="toggleOption('typecheck', $event)" />
+      <span>Run <code>npx tsc --noEmit</code></span>
+    </label>
+    <label class="verify-check">
+      <input type="checkbox" [checked]="runTests()" (change)="toggleOption('tests', $event)" />
+      <span>Run <code>npm test</code></span>
+    </label>
+  </div>
+
+  @if (error(); as errMsg) {
+    <p class="verify-error">{{ errMsg }}</p>
+  }
+
+  @if (result(); as res) {
+    <p class="verify-summary">{{ res.summary }}</p>
+
+    <div class="verify-stats">
+      <span class="stat-pill stat-pill--pass">PASS: {{ stats().pass }}</span>
+      <span class="stat-pill stat-pill--missing">MISSING TEST: {{ stats().missingTest }}</span>
+      <span class="stat-pill stat-pill--partial">PARTIAL: {{ stats().partial }}</span>
+      <span class="stat-pill stat-pill--fail">FAIL: {{ stats().fail }}</span>
+    </div>
+
+    @if (res.driftWarnings.length > 0) {
+      <div class="verify-drift">
+        <strong>Spec Drift Warnings</strong>
+        <ul>
+          @for (warn of res.driftWarnings; track warn) {
+            <li>{{ warn }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (res.criteria.length > 0) {
+      <div class="verify-criteria">
+        @for (item of res.criteria; track item.id + item.criterion) {
+          <article class="criterion-row">
+            <div class="criterion-row__head">
+              <strong>{{ item.id }}</strong>
+              <span class="verify-badge" [class]="'verify-badge--' + item.status.toLowerCase()">
+                {{ item.status.replace('_', ' ') }}
+              </span>
+            </div>
+            <p class="criterion-row__text">{{ item.criterion }}</p>
+            @if (item.evidence) {
+              <p class="criterion-row__meta"><strong>Evidence:</strong> {{ item.evidence }}</p>
+            }
+            @if (item.gap) {
+              <p class="criterion-row__meta criterion-row__meta--gap"><strong>Gap:</strong> {{ item.gap }}</p>
+            }
+            @if (item.suggestedFix) {
+              <p class="criterion-row__meta criterion-row__meta--fix"><strong>Next Step:</strong> {{ item.suggestedFix }}</p>
+            }
+          </article>
+        }
+      </div>
+    }
+
+    <details class="verify-logs">
+      <summary>Command Output (git / typecheck / tests)</summary>
+      @if (res.checks.typecheck; as tc) {
+        <div class="log-block">
+          <strong>Typecheck ({{ tc.ok ? 'OK' : 'EXIT ' + tc.exitCode }}, {{ tc.durationMs }}ms)</strong>
+          <pre>{{ tc.output || 'No errors' }}</pre>
+        </div>
+      }
+      @if (res.checks.tests; as t) {
+        <div class="log-block">
+          <strong>Tests ({{ t.ok ? 'OK' : 'EXIT ' + t.exitCode }}, {{ t.durationMs }}ms)</strong>
+          <pre>{{ t.output || 'No output' }}</pre>
+        </div>
+      }
+      @if (res.checks.gitDiffStat; as gd) {
+        <div class="log-block">
+          <strong>Git Diff Stat</strong>
+          <pre>{{ gd.output || 'Working tree clean' }}</pre>
+        </div>
+      }
+    </details>
+  }
+</section>

@@ -9,7 +9,7 @@ import {
 
 import { isPlatformBrowser } from '@angular/common';
 import { NavigationStep } from './core/models/navigation.model';
-import { AiService, GenerationProgress } from './services/ai.service';
+import { AiService, GenerationProgress, VerificationResult } from './services/ai.service';
 import { AppConfigService } from './core/config/app-config.service';
 import { NavigationRailComponent } from './shared/navigation-rail/navigation-rail';
 import { AppStep } from './core/models/app-step';
@@ -30,6 +30,13 @@ import { ReportComponent } from './features/report/report';
 import { ToastComponent } from './shared/toast/toast';
 import { ProviderModel } from './features/mode-step/provider-card/provider-card';
 import { ProductWalkthroughComponent } from './shared/product-walkthrough/product-walkthrough';
+import { ClarificationAnswer } from './services/ai.service';
+import { WorkspaceArtifactsPanelComponent } from './shared/workspace-artifacts-panel/workspace-artifacts-panel';
+import { SpecVerifierPanelComponent } from './shared/spec-verifier-panel/spec-verifier-panel';
+import { RepoMapPanelComponent } from './shared/repo-map-panel/repo-map-panel';
+import { CodePatcherPanelComponent } from './shared/code-patcher-panel/code-patcher-panel';
+import { GithubPrPanelComponent } from './shared/github-pr-panel/github-pr-panel';
+  
 
 @Component({
   selector: 'app-root',
@@ -48,6 +55,11 @@ import { ProductWalkthroughComponent } from './shared/product-walkthrough/produc
     ReportComponent,
     ToastComponent,
     ProductWalkthroughComponent,
+    WorkspaceArtifactsPanelComponent,
+    SpecVerifierPanelComponent,
+    RepoMapPanelComponent,
+    CodePatcherPanelComponent,
+    GithubPrPanelComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
@@ -55,12 +67,14 @@ import { ProductWalkthroughComponent } from './shared/product-walkthrough/produc
 export class App implements OnInit {
 
   readonly ai = inject(AiService);
+  readonly latestVerification = signal<VerificationResult | null>(null);
   private config = inject(AppConfigService);
   private platformId = inject(PLATFORM_ID);
   commandPaletteOpen = signal(false);
   settingsOpen = signal(false);
   helpOpen = signal(false);
   walkthroughOpen = signal(false);
+  clarifications: ClarificationAnswer[] = [];
 
   isBrowser = isPlatformBrowser(this.platformId);
 
@@ -275,25 +289,25 @@ export class App implements OnInit {
     return this.selectedProvider === 'local'
       ? this.providerConnectionTested
       : this.selectedProvider === 'openai'
-      ? this.ai.chatGptConnection().connected && this.ai.chatGptConnection().sharing
-      : this.apiKey.trim().length > 0;
+        ? this.ai.chatGptConnection().connected && this.ai.chatGptConnection().sharing
+        : this.apiKey.trim().length > 0;
   }
 
   workflowProgress(): { current: number; total: number; label: string; percent: number } {
     const steps = this.mode() === 'business'
       ? [
-          { id: this.steps.Mode, label: 'Workspace' },
-          { id: this.steps.Requirement, label: 'Requirement' },
-          { id: this.steps.Roadmap, label: 'Generate' },
-          { id: this.steps.Report, label: 'Report' }
-        ]
+        { id: this.steps.Mode, label: 'Workspace' },
+        { id: this.steps.Requirement, label: 'Requirement' },
+        { id: this.steps.Roadmap, label: 'Generate' },
+        { id: this.steps.Report, label: 'Report' }
+      ]
       : [
-          { id: this.steps.Mode, label: 'Workspace' },
-          { id: this.steps.Requirement, label: 'Requirement' },
-          { id: this.steps.Technology, label: 'Technology' },
-          { id: this.steps.Roadmap, label: 'Generate' },
-          { id: this.steps.Report, label: 'Report' }
-        ];
+        { id: this.steps.Mode, label: 'Workspace' },
+        { id: this.steps.Requirement, label: 'Requirement' },
+        { id: this.steps.Technology, label: 'Technology' },
+        { id: this.steps.Roadmap, label: 'Generate' },
+        { id: this.steps.Report, label: 'Report' }
+      ];
     const index = Math.max(0, steps.findIndex(step => step.id === this.currentStep()));
     return {
       current: index + 1,
@@ -496,15 +510,6 @@ export class App implements OnInit {
 
     }
 
-    if (!this.hasProviderAccess()) {
-      this.showToast(this.selectedProvider === 'local'
-        ? 'Set up a local model runtime and test its connection in Settings to generate.'
-        : this.selectedProvider === 'openai'
-        ? 'Connect ChatGPT and allow plan usage to generate.'
-        : `Add your ${this.providers.find(item => item.id === this.selectedProvider)?.name ?? 'AI provider'} API key to generate.`, 'warning');
-      this.settingsOpen.set(true);
-      return;
-    }
 
     this.loadingMessages.set([
       `Requesting ${selected.length} selected deliverable${selected.length === 1 ? '' : 's'} from ${this.selectedProvider}.`,
@@ -543,7 +548,8 @@ export class App implements OnInit {
             automationFramework: this.context.automationFramework,
             apiTestingTool: this.context.apiTestingTool,
             performanceTool: this.context.performanceTool,
-            reportingTool: this.context.reportingTool
+            reportingTool: this.context.reportingTool,
+            clarifications: this.clarifications
           },
           selected.map(item => item.id),
           { signal: abortController.signal, onProgress: progress => this.generationProgress.set(progress) }
@@ -1031,9 +1037,9 @@ export class App implements OnInit {
       if (!raw) return null;
       const draft = JSON.parse(raw);
       if (draft?.version !== 1 || typeof draft.projectName !== 'string' ||
-          typeof draft.requirement !== 'string' || ![0, 1, 2, 3, 4].includes(draft.currentStep) ||
-          !['business', 'developer', 'tester'].includes(draft.mode) ||
-          !draft.context || typeof draft.context !== 'object') return null;
+        typeof draft.requirement !== 'string' || ![0, 1, 2, 3, 4].includes(draft.currentStep) ||
+        !['business', 'developer', 'tester'].includes(draft.mode) ||
+        !draft.context || typeof draft.context !== 'object') return null;
       return {
         currentStep: draft.currentStep,
         savedAt: typeof draft.savedAt === 'string' ? draft.savedAt : '',
@@ -1049,6 +1055,10 @@ export class App implements OnInit {
     } catch {
       return null;
     }
+  }
+
+  onClarificationsChange(clarifications: ClarificationAnswer[]): void {
+    this.clarifications = clarifications;
   }
 
 }

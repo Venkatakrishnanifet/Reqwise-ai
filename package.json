@@ -10,7 +10,10 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:server": "node --test --test-isolation=none server/*.test.js",
-    "serve:ssr:reqwise-ai": "node dist/reqwise-ai/server/server.mjs"
+    "serve:ssr:reqwise-ai": "node dist/reqwise-ai/server/server.mjs",
+    "start:team-ui": "ng serve --host 0.0.0.0 --port 4200",
+    "start:mcp": "node server/mcp-server.js",
+    "test:reqwise-e2e": "node scripts/smoke-test-agent.mjs"
   },
   "private": true,
   "packageManager": "npm@11.6.1",
@@ -26,6 +29,7 @@
     "@langchain/core": "^1.5.1",
     "@langchain/langgraph": "^1.7.7",
     "@langchain/openai": "^1.8.6",
+    "@modelcontextprotocol/server": "^2.5.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "file-saver": "^2.0.5",

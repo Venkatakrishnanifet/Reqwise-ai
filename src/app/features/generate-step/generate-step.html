@@ -33,30 +33,31 @@
     </div>
 
     @if(preset()==='custom') {
-      <details class="deliverable-customizer" open>
-        <summary>Choose deliverables <span>{{ options().filter(x => x.selected).length }} of {{ options().length }}</span></summary>
-        <app-generation-toolbar [selected]="options().filter(x => x.selected).length" [total]="options().length"
-          (selectAll)="selectAll()" (clear)="clearAll()">
-        </app-generation-toolbar>
-        <div class="deliverables">
-          @for(option of options(); track option.id){
-            <app-deliverable-card [option]="option" [description]="getDescription(option.id)" (toggle)="toggle($event)">
-            </app-deliverable-card>
-          }
-        </div>
-      </details>
+    <details class="deliverable-customizer" open>
+      <summary>Choose deliverables <span>{{ options().filter(x => x.selected).length }} of {{ options().length }}</span>
+      </summary>
+      <app-generation-toolbar [selected]="options().filter(x => x.selected).length" [total]="options().length"
+        (selectAll)="selectAll()" (clear)="clearAll()">
+      </app-generation-toolbar>
+      <div class="deliverables">
+        @for(option of options(); track option.id){
+        <app-deliverable-card [option]="option" [description]="getDescription(option.id)" (toggle)="toggle($event)">
+        </app-deliverable-card>
+        }
+      </div>
+    </details>
     }
   </section>
 
   @if(error() && !loading()) {
-    <section class="generation-error" role="alert" aria-live="assertive">
-      <div>
-        <strong>Generation needs another try</strong>
-        <p>{{ error() }}</p>
-        <small>Your project details and deliverable selections are saved for this retry.</small>
-      </div>
-      <button type="button" (click)="onGenerate()">Retry generation</button>
-    </section>
+  <section class="generation-error" role="alert" aria-live="assertive">
+    <div>
+      <strong>Generation needs another try</strong>
+      <p>{{ error() }}</p>
+      <small>Your project details and deliverable selections are saved for this retry.</small>
+    </div>
+    <button type="button" (click)="onGenerate()">Retry generation</button>
+  </section>
   }
 
   <!-- Live Generation Console -->
@@ -71,6 +72,9 @@
   </section>
 
   }
+
+  <app-clarification-gate [mode]="mode()" [projectName]="projectName()" [requirement]="requirement()"
+    [context]="projectContext()" (clarificationsChange)="onClarificationsChange($event)" />
 
   <!-- Footer -->
 

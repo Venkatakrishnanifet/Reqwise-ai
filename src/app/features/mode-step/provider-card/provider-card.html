@@ -43,6 +43,17 @@
     />
     <span>Auto-inspect local workspace files for existing-system changes &amp; Copilot</span>
   </label>
+  
+  <label class="agent-key-field">
+  <span>Personal Free Gemini Key (optional, session-only)</span>
+  <input
+    type="password"
+    autocomplete="off"
+    [value]="config.personalApiKey()"
+    (input)="config.setPersonalApiKey($any($event.target).value)"
+    placeholder="Leave blank to use team server key"
+  />
+</label>
 
   <div class="agent-actions">
     <button type="button" (click)="runConnectionTest()" [disabled]="isTesting() || loading()">

@@ -73,4 +73,17 @@ export class AppConfigService {
     const saved = localStorage.getItem(INSPECT_REPO_STORAGE_KEY);
     return saved === null ? true : saved === 'true';
   }
+
+  readonly personalApiKey = signal<string>(
+  typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('reqwise_personal_api_key') ?? '' : ''
+);
+
+setPersonalApiKey(key: string): void {
+  const clean = key.trim();
+  this.personalApiKey.set(clean);
+  if (typeof sessionStorage !== 'undefined') {
+    if (clean) sessionStorage.setItem('reqwise_personal_api_key', clean);
+    else sessionStorage.removeItem('reqwise_personal_api_key');
+  }
+}
 }

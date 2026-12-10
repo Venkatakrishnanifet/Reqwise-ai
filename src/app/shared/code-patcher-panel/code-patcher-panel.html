@@ -1,0 +1,182 @@
+<section class="patcher-card">
+  <header class="patcher-card__header">
+    <div>
+      <div class="patcher-card__title-row">
+        <h3 class="patcher-card__title">Implement to Local Solution</h3>
+        @if (git(); as g) {
+          @if (g.isGitRepo) {
+            <span class="git-pill" [class.git-pill--warn]="g.isProtected">
+              git: {{ g.branch }}
+              @if (g.isProtected) { (protected) }
+            </span>
+          } @else {
+            <span class="git-pill">Non-git folder</span>
+          }
+        }
+      </div>
+      <p class="patcher-card__subtitle">
+        Generates real code matching <code>specs/_repo-map.md</code>, previews unified diffs, and applies safely on branch <code>reqwise/{{ slug() }}</code> for Visual Studio / VS Code.
+      </p>
+    </div>
+
+    <div class="patcher-card__actions">
+      <button
+        type="button"
+        class="patch-btn patch-btn--primary"
+        (click)="generatePlan()"
+        [disabled]="!blueprint() || planning() || applying()"
+      >
+        {{ planning() ? 'Inspecting Repo & Generating Code…' : (files().length ? 'Regenerate Code Plan' : 'Generate Solution Code') }}
+      </button>
+
+      @if (files().length > 0) {
+        <button
+          type="button"
+          class="patch-btn patch-btn--apply"
+          (click)="applySelected()"
+          [disabled]="selectedCount() === 0 || applying()"
+        >
+          {{ applying() ? 'Applying to Solution…' : 'Apply ' + selectedCount() + ' File(s) to Solution' }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="patcher-controls">
+    <div class="patcher-focus">
+      <input
+        type="text"
+        class="patcher-input"
+        [value]="focusTask()"
+        (input)="onFocusTaskInput($event)"
+        placeholder="Optional scope (e.g. 'Create Controller + Service + DTO only' or pick a sprint task)"
+      />
+      @if (sprintTasks().length > 0) {
+        <select class="patcher-select" (change)="pickSprintTask($event)">
+          <option value="">Pick a Sprint Task…</option>
+          @for (task of sprintTasks(); track task) {
+            <option [value]="task">{{ task }}</option>
+          }
+        </select>
+      }
+    </div>
+
+    @if (git()?.isGitRepo) {
+      <label class="patch-check">
+        <input type="checkbox" [checked]="autoBranch()" (change)="toggleAutoBranch($event)" />
+        <span>Auto-switch/create safe branch <code>reqwise/{{ slug() }}</code> before writing</span>
+      </label>
+    }
+  </div>
+
+  @if (error(); as errMsg) {
+    <p class="patch-banner patch-banner--error">{{ errMsg }}</p>
+  }
+
+  @if (plan(); as currentPlan) {
+    @if (currentPlan.summary) {
+      <div class="patch-banner patch-banner--info">
+        <strong>Plan:</strong> {{ currentPlan.summary }}
+        @if (currentPlan.buildCommandHint) {
+          <span> · Build check: <code>{{ currentPlan.buildCommandHint }}</code></span>
+        }
+      </div>
+    }
+
+    @if (currentPlan.rejected.length > 0) {
+      <div class="patch-banner patch-banner--warn">
+        <strong>Blocked by safety guard:</strong>
+        @for (rej of currentPlan.rejected; track rej.path) {
+          <div><code>{{ rej.path }}</code> — {{ rej.reason }}</div>
+        }
+      </div>
+    }
+  }
+
+  @if (applyResult(); as res) {
+    <div class="patch-banner patch-banner--ok">
+      <strong>Applied to local solution</strong>
+      @if (res.branch) {
+        <span> on branch <code>{{ res.branch }}</code></span>
+      }: {{ res.written.length }} written, {{ res.skipped.length }} unchanged.
+      Open Visual Studio / VS Code to review, or run <strong>Verify Implementation</strong> below.
+      @if (res.written.length > 0) {
+        <ul class="patch-written-list">
+          @for (item of res.written; track item.path) {
+            <li><code>{{ item.path }}</code> ({{ item.status }}, {{ item.bytes }} bytes)</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  @if (files().length > 0) {
+    <div class="patcher-grid">
+      <aside class="patcher-list">
+        @for (file of files(); track file.path) {
+          <div
+            class="patch-item"
+            [class.patch-item--active]="activePath() === file.path"
+            (click)="selectFile(file.path)"
+          >
+            <input
+              type="checkbox"
+              [checked]="isSelected(file.path)"
+              (click)="$event.stopPropagation()"
+              (change)="toggleFile(file.path)"
+            />
+            <div class="patch-item__meta">
+              <span class="patch-item__path">{{ file.path }}</span>
+              @if (file.rationale) {
+                <span class="patch-item__rationale">{{ file.rationale }}</span>
+              }
+              <span class="patch-item__stats">
+                <span class="stat-add">+{{ file.addedLines }}</span>
+                <span class="stat-del">-{{ file.removedLines }}</span>
+              </span>
+            </div>
+            <span class="patch-status" [class]="'patch-status--' + file.action">
+              {{ file.action }}
+            </span>
+          </div>
+        }
+      </aside>
+
+      @if (activeFile(); as current) {
+        <div class="patcher-viewer">
+          <div class="patcher-viewer__bar">
+            <code>{{ current.path }}</code>
+            <div class="patcher-tabs">
+              <button
+                type="button"
+                class="tab-btn"
+                [class.tab-btn--active]="viewMode() === 'diff'"
+                (click)="viewMode.set('diff')"
+              >
+                Unified Diff
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                [class.tab-btn--active]="viewMode() === 'full'"
+                (click)="viewMode.set('full')"
+              >
+                Full File
+              </button>
+            </div>
+          </div>
+
+          @if (viewMode() === 'diff') {
+            <div class="diff-view">
+              @for (line of activeDiffLines(); track line.index) {
+                <div class="diff-line" [class]="'diff-line--' + line.kind">{{ line.text }}</div>
+              }
+            </div>
+          } @else {
+            <pre class="full-code"><code>{{ current.content }}</code></pre>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

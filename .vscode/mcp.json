@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "reqwise": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["C:\\Users\\venkatakrishnan.elan\\Desktop\\Reqwise-ai\\server\\mcp-server.js"],
+      "env": {
+        "REQWISE_WORKSPACE_DIR": "${workspaceFolder}"
+      }
+    }
+  }
+}

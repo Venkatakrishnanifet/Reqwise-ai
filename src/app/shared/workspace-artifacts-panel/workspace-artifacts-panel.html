@@ -1,0 +1,104 @@
+<section class="artifacts-card">
+  <header class="artifacts-card__header">
+    <div>
+      <h3 class="artifacts-card__title">Workspace Artifacts</h3>
+      <p class="artifacts-card__subtitle">
+        Convert this blueprint into real engineering files (spec.md, tasks.md, openapi.yaml, schema.sql, runnable tests &amp; AGENTS.md) directly inside your repository.
+      </p>
+      @if (workspaceDir()) {
+        <code class="artifacts-card__dir">{{ workspaceDir() }}</code>
+      }
+    </div>
+
+    <div class="artifacts-card__actions">
+      <button
+        type="button"
+        class="art-btn art-btn--primary"
+        (click)="loadPreview()"
+        [disabled]="!blueprint() || loadingPreview() || applying()"
+      >
+        {{ loadingPreview() ? 'Preparing…' : (files().length ? 'Refresh Preview' : 'Preview Workspace Files') }}
+      </button>
+
+      <button
+        type="button"
+        class="art-btn"
+        (click)="generateRunnableTests()"
+        [disabled]="!blueprint() || generatingTests() || applying()"
+      >
+        {{ generatingTests() ? 'Generating .spec.ts…' : '+ Generate Runnable Tests' }}
+      </button>
+
+      @if (files().length > 0) {
+        <button
+          type="button"
+          class="art-btn art-btn--apply"
+          (click)="writeSelectedToWorkspace()"
+          [disabled]="selectedCount() === 0 || applying()"
+        >
+          {{ applying() ? 'Writing…' : 'Write ' + selectedCount() + ' File(s) to Workspace' }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (error(); as errMsg) {
+    <p class="art-banner art-banner--error">{{ errMsg }}</p>
+  }
+
+  @if (testRunNotes()) {
+    <p class="art-banner art-banner--info">{{ testRunNotes() }}</p>
+  }
+
+  @if (applyResult(); as writtenRes) {
+    <div class="art-banner art-banner--ok">
+      <strong>Workspace updated:</strong>
+      {{ writtenRes.written.length }} written, {{ writtenRes.skipped.length }} unchanged.
+      @if (writtenRes.written.length > 0) {
+        <ul class="art-written-list">
+          @for (item of writtenRes.written; track item.path) {
+            <li><code>{{ item.path }}</code> ({{ item.status }}, {{ item.bytes }} bytes)</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  @if (files().length > 0) {
+    <div class="artifacts-grid">
+      <aside class="artifacts-list">
+        @for (file of files(); track file.path) {
+          <div
+            class="artifact-item"
+            [class.artifact-item--active]="activeFile().path === file.path"
+            (click)="selectFile(file.path)"
+          >
+            <input
+              type="checkbox"
+              [checked]="isSelected(file.path)"
+              (click)="$event.stopPropagation()"
+              (change)="toggleFile(file.path)"
+            />
+            <div class="artifact-item__meta">
+              <span class="artifact-item__path">{{ file.path }}</span>
+              <span class="artifact-item__label">{{ file.label }} · {{ file.lines }} lines</span>
+            </div>
+            <span class="artifact-status" [class]="'artifact-status--' + file.status">
+              {{ file.status }}
+            </span>
+          </div>
+        }
+      </aside>
+
+      @if (activeFile(); as current) {
+        <div class="artifacts-preview">
+          <div class="artifacts-preview__bar">
+            <code>{{ current.path }}</code>
+            <span>{{ current.kind }} · {{ current.bytes }} bytes</span>
+          </div>
+          <pre class="artifacts-preview__code"><code>{{ current.content }}</code></pre>
+        </div>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,172 @@
+<section class="gh-card">
+  <header class="gh-card__header">
+    <div>
+      <div class="gh-card__title-row">
+        <h3 class="gh-card__title">Visual Studio Bridge & GitHub Draft PR</h3>
+        @if (status(); as s) {
+          @if (s.github) {
+            <span class="gh-pill gh-pill--repo">{{ s.github.fullName }}</span>
+          }
+          @if (s.isGitRepo) {
+            <span class="gh-pill" [class.gh-pill--warn]="s.isProtected">
+              branch: {{ s.branch }}
+            </span>
+          }
+        }
+      </div>
+      <p class="gh-card__subtitle">
+        Connect local Visual Studio / VS Code Copilot directly via MCP, or commit and push branch <code>reqwise/{{ slug() }}</code> as a GitHub Draft PR with your AC Verification Scorecard.
+      </p>
+    </div>
+
+    <button type="button" class="gh-btn" (click)="refreshStatus()" [disabled]="loadingStatus()">
+      {{ loadingStatus() ? 'Refreshing…' : 'Refresh Git Status' }}
+    </button>
+  </header>
+
+  @if (error(); as errMsg) {
+    <p class="gh-banner gh-banner--error">{{ errMsg }}</p>
+  }
+
+  <div class="gh-grid">
+    <!-- Left Column: Visual Studio & VS Code Bridge -->
+    <div class="gh-pane">
+      <div class="gh-pane__head">
+        <strong>1. Local Visual Studio & Copilot Bridge</strong>
+        <button
+          type="button"
+          class="gh-btn gh-btn--primary"
+          (click)="installIdeBridge()"
+          [disabled]="selectedIdeCount() === 0 || ideApplying()"
+        >
+          {{ ideApplying() ? 'Writing…' : 'Install IDE Bridge (' + selectedIdeCount() + ')' }}
+        </button>
+      </div>
+      <p class="gh-pane__desc">
+        Enables Copilot Agent Mode inside Visual Studio 2022 (17.14+) / 2026 & VS Code to pull <code>spec.md</code> and run <code>reqwise_verify_spec</code>.
+      </p>
+
+      <div class="ide-list">
+        @for (file of ideFiles(); track file.path) {
+          <label class="ide-item">
+            <input
+              type="checkbox"
+              [checked]="isIdeSelected(file.path)"
+              (change)="toggleIdePath(file.path)"
+            />
+            <span class="ide-item__label">
+              <code>{{ file.path }}</code>
+              <small>{{ file.label }}</small>
+            </span>
+            <span class="ide-status" [class]="'ide-status--' + file.status">{{ file.status }}</span>
+          </label>
+        }
+      </div>
+
+      @if (ideApplyResult(); as ideRes) {
+        <div class="gh-banner gh-banner--ok">
+          IDE Bridge ready ({{ ideRes.written.length }} written, {{ ideRes.skipped.length }} up-to-date). Reopen or reload Visual Studio to activate <code>.mcp.json</code>.
+        </div>
+      }
+    </div>
+
+    <!-- Right Column: Commit, Push & Draft PR -->
+    <div class="gh-pane">
+      <div class="gh-pane__head">
+        <strong>2. Commit, Push & Open Draft PR</strong>
+        @if (verification(); as v) {
+          <span class="gh-pill gh-pill--ok">AC Scorecard attached ({{ v.overallStatus }})</span>
+        }
+      </div>
+
+      @if (status(); as s) {
+        @if (!s.isGitRepo) {
+          <p class="gh-pane__desc">Initialize a git repository with an <code>origin</code> remote in your workspace to enable push & Draft PRs.</p>
+        } @else {
+          <div class="gh-form">
+            <label class="gh-field">
+              <span>PR Title</span>
+              <input type="text" [value]="prTitle()" (input)="onPrTitleInput($event)" />
+            </label>
+
+            <label class="gh-field">
+              <span>Commit Message</span>
+              <input type="text" [value]="commitMessage()" (input)="onCommitMsgInput($event)" />
+            </label>
+
+            <div class="gh-row">
+              <label class="gh-field">
+                <span>Base Branch</span>
+                <input type="text" [value]="baseBranch()" (input)="onBaseBranchInput($event)" />
+              </label>
+
+              <label class="gh-field">
+                <span>GitHub PAT (optional, memory-only)</span>
+                <input
+                  type="password"
+                  [value]="githubToken()"
+                  (input)="onTokenInput($event)"
+                  placeholder="{{ s.hasToken ? 'Using server GITHUB_TOKEN' : (s.ghCliAvailable ? 'Using gh CLI auth' : 'ghp_... (if no gh CLI)') }}"
+                />
+              </label>
+            </div>
+
+            <div class="gh-checks">
+              <label class="gh-check">
+                <input type="checkbox" [checked]="autoBranch()" (change)="toggleAutoBranch($event)" />
+                <span>Ensure safe feature branch <code>reqwise/{{ slug() }}</code></span>
+              </label>
+              <label class="gh-check">
+                <input type="checkbox" [checked]="createPr()" (change)="toggleCreatePr($event)" />
+                <span>Open GitHub Draft PR after push</span>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              class="gh-btn gh-btn--apply"
+              (click)="pushAndOpenPr()"
+              [disabled]="pushing() || !s.remoteUrl"
+            >
+              {{ pushing() ? 'Pushing Branch & Creating Draft PR…' : (createPr() ? 'Commit, Push & Open Draft PR' : 'Commit & Push Branch') }}
+            </button>
+
+            @if (!s.remoteUrl) {
+              <small class="gh-muted">No <code>origin</code> remote configured.</small>
+            } @else if (s.dirtyFiles.length > 0) {
+              <small class="gh-muted">{{ s.dirtyFiles.length }} pending workspace change(s) ready to commit (.env/keys excluded automatically).</small>
+            }
+          </div>
+        }
+      }
+
+      @if (prResult(); as res) {
+        <div class="gh-banner gh-banner--ok">
+          <div>
+            <strong>Pushed <code>{{ res.branch }}</code> → <code>{{ res.baseBranch }}</code></strong>
+            @if (res.committed) {
+              <span> (commit <code>{{ res.commitHash }}</code>)</span>
+            }
+          </div>
+          @if (res.prUrl) {
+            <div class="gh-link-row">
+              <a [href]="res.prUrl" target="_blank" rel="noopener noreferrer" class="gh-pr-link">
+                {{ res.alreadyExisted ? 'Open Existing PR' : 'Open Draft PR' }}
+                @if (res.prNumber) { #{{ res.prNumber }} } ↗
+              </a>
+            </div>
+          } @else if (res.compareUrl) {
+            <div class="gh-link-row">
+              <a [href]="res.compareUrl" target="_blank" rel="noopener noreferrer" class="gh-pr-link">
+                Create Draft PR on GitHub ↗
+              </a>
+            </div>
+          }
+          @if (res.warning) {
+            <p class="gh-warn-text">{{ res.warning }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

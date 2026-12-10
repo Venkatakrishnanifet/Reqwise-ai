@@ -5,6 +5,22 @@ import { BlueprintGenerationWorkflow } from './server/blueprint-generation.js';
 import { invokeLangChainProvider } from './server/ai-provider.js';
 import { getPublicAgentInfo } from './server/agent-runtime.js';
 import { ReqWiseAgent } from './server/reqwise-agent.js';
+import { getAgentRuntimeConfig, runWithRequestApiKey } from './server/agent-runtime.js';
+import { applyWorkspaceArtifacts, previewWorkspaceArtifacts } from './server/artifact-exporter.js';
+import {
+  collectVerificationEvidence,
+  listWorkspaceSpecs,
+  readSpecArtifacts
+} from './server/verifier.js';
+import { readRepoMap, scanWorkspaceStructure, writeRepoMap } from './server/repo-indexer.js';
+import {
+  applyCodePatches,
+  getGitBranchState,
+  prepareCodePatchPreview,
+  sanitizeSlug
+} from './server/code-patcher.js';
+import { applyIdeBridgeFiles, previewIdeBridgeFiles } from './server/ide-bridge.js';
+import { commitPushAndCreateDraftPr, getGitHubReadiness } from './server/github-pr.js';
 
 const app = express();
 const PORT = Number(process.env.AI_PROXY_PORT || 3000);
@@ -48,6 +64,9 @@ app.use((_req, res, next) => {
 });
 
 app.use(express.json({ limit: '1mb', strict: true }));
+app.use((req, _res, next) => {
+  runWithRequestApiKey(req.get('x-reqwise-api-key'), next);
+});
 
 app.use((req, res, next) => {
   const origin = req.get('origin');
@@ -77,6 +96,7 @@ app.use('/api', (req, res, next) => {
 
 function originAllowed(req, res) {
   const origin = req.get('origin');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-ReqWise-Api-Key', 'X-GitHub-Token');
   if ((origin && !allowedOrigins.includes(origin)) || (!origin && process.env.NODE_ENV === 'production')) {
     res.status(403).json({ error: 'Request origin is not allowed.' });
     return false;
@@ -217,14 +237,14 @@ async function handleBlueprintRequest(req, res) {
     return res.status(400).json({ error: 'Invalid blueprint mode.' });
   }
   if (typeof projectName !== 'string' || projectName.length > 300 ||
-      typeof requirement !== 'string' || !requirement.trim() || requirement.length > 80_000 ||
-      !context || typeof context !== 'object' || Array.isArray(context) ||
-      (context.workType !== undefined && !['new', 'existing'].includes(context.workType)) ||
-      (context.existingSystemOverview !== undefined && (typeof context.existingSystemOverview !== 'string' || context.existingSystemOverview.length > 20_000)) ||
-      (context.existingComponents !== undefined && (typeof context.existingComponents !== 'string' || context.existingComponents.length > 12_000)) ||
-      (context.changeConstraints !== undefined && (typeof context.changeConstraints !== 'string' || context.changeConstraints.length > 8_000)) ||
-      !Array.isArray(selectedModules) || selectedModules.length < 1 || selectedModules.length > 30 ||
-      !selectedModules.every(item => typeof item === 'string' && item.length <= 80)) {
+    typeof requirement !== 'string' || !requirement.trim() || requirement.length > 80_000 ||
+    !context || typeof context !== 'object' || Array.isArray(context) ||
+    (context.workType !== undefined && !['new', 'existing'].includes(context.workType)) ||
+    (context.existingSystemOverview !== undefined && (typeof context.existingSystemOverview !== 'string' || context.existingSystemOverview.length > 20_000)) ||
+    (context.existingComponents !== undefined && (typeof context.existingComponents !== 'string' || context.existingComponents.length > 12_000)) ||
+    (context.changeConstraints !== undefined && (typeof context.changeConstraints !== 'string' || context.changeConstraints.length > 8_000)) ||
+    !Array.isArray(selectedModules) || selectedModules.length < 1 || selectedModules.length > 30 ||
+    !selectedModules.every(item => typeof item === 'string' && item.length <= 80)) {
     return res.status(400).json({ error: 'Invalid blueprint request.' });
   }
   if (!checkRateLimit(req, res, Math.min(14, Math.ceil(selectedModules.length / 2) + 2))) return;
@@ -251,6 +271,17 @@ async function handleBlueprintRequest(req, res) {
 
   try {
     const enrichedContext = { ...context };
+    if (Array.isArray(enrichedContext.clarifications)) {
+      enrichedContext.clarifications = enrichedContext.clarifications
+        .slice(0, 12)
+        .filter(item => item && typeof item.question === 'string' && typeof item.answer === 'string')
+        .map(item => ({
+          id: typeof item.id === 'string' ? item.id.slice(0, 20) : '',
+          question: item.question.trim().slice(0, 500),
+          answer: item.answer.trim().slice(0, 1000)
+        }))
+        .filter(item => item.question && item.answer);
+    }
     const shouldInspectWorkspace =
       enrichedContext.workType === 'existing' &&
       (Boolean(inspectRepo) || !enrichedContext.existingSystemOverview?.trim());
@@ -305,6 +336,43 @@ async function handleBlueprintRequest(req, res) {
   }
 }
 
+app.post('/api/agent/clarify', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 2)) return;
+  const {
+    mode = 'developer',
+    projectName = '',
+    requirement,
+    context = {},
+    inspectRepo = false
+  } = req.body ?? {};
+
+  if (!['business', 'developer', 'tester'].includes(mode)) {
+    return res.status(400).json({ error: 'Invalid mode for clarification.' });
+  }
+  if (typeof requirement !== 'string' || !requirement.trim() || requirement.length > 80_000) {
+    return res.status(400).json({ error: 'A valid requirement is required.' });
+  }
+  if (!context || typeof context !== 'object' || Array.isArray(context)) {
+    return res.status(400).json({ error: 'Invalid project context.' });
+  }
+
+  const controller = new AbortController();
+  res.on('close', () => {
+    if (!res.writableEnded) controller.abort(new Error('Client cancelled clarification request.'));
+  });
+
+  try {
+    const result = await reqwiseAgent.clarifyRequirement(
+      { mode, projectName, requirement, context, inspectRepo: Boolean(inspectRepo) },
+      controller.signal
+    );
+    return res.json(result);
+  } catch (error) {
+    if (controller.signal.aborted || res.destroyed) return;
+    return sendAgentError(res, error, 'Clarification interview failed.');
+  }
+});
+
 app.get('/api/generation/:id', (req, res) => {
   if (!originAllowed(req, res)) return;
   const status = generationStatuses.get(req.params.id);
@@ -320,6 +388,365 @@ app.get('/api/generation/:id', (req, res) => {
 });
 
 app.post('/api/blueprint', handleBlueprintRequest);
+
+app.post('/api/agent/artifacts/preview', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res)) return;
+  const { projectName = '', requirement = '', blueprint, context = {} } = req.body ?? {};
+  if (!blueprint || typeof blueprint !== 'object' || Array.isArray(blueprint)) {
+    return res.status(400).json({ error: 'A valid generated blueprint object is required.' });
+  }
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const preview = await previewWorkspaceArtifacts({
+      workspaceDir,
+      projectName,
+      requirement,
+      blueprintResponse: blueprint,
+      context
+    });
+    return res.json(preview);
+  } catch (error) {
+    return sendAgentError(res, error, 'Could not preview workspace artifacts.');
+  }
+});
+
+app.post('/api/agent/artifacts/apply', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 2)) return;
+  if (process.env.NODE_ENV === 'production' && process.env.REQWISE_ALLOW_WORKSPACE_WRITE !== 'true') {
+    return res.status(403).json({ error: 'Workspace writes are disabled in production mode.' });
+  }
+  const { files } = req.body ?? {};
+  if (!Array.isArray(files) || files.length === 0) {
+    return res.status(400).json({ error: 'Select at least one file to write to the workspace.' });
+  }
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const result = await applyWorkspaceArtifacts({ workspaceDir, files });
+    return res.json(result);
+  } catch (error) {
+    const status = /disallowed|escapes|provide between|exceeds/i.test(error?.message || '') ? 400 : 500;
+    return res.status(status).json({ error: error instanceof Error ? error.message : 'Failed to write artifacts.' });
+  }
+});
+
+app.post('/api/agent/artifacts/generate-tests', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 2)) return;
+  const {
+    projectName = '',
+    slug = 'reqwise-feature',
+    blueprint,
+    context = {},
+    inspectRepo = true
+  } = req.body ?? {};
+
+  if (!blueprint || typeof blueprint !== 'object' || Array.isArray(blueprint)) {
+    return res.status(400).json({ error: 'A valid blueprint is required to generate runnable tests.' });
+  }
+
+  const controller = new AbortController();
+  res.on('close', () => {
+    if (!res.writableEnded) controller.abort(new Error('Client cancelled test generation.'));
+  });
+
+  try {
+    const result = await reqwiseAgent.generateExecutableTests(
+      { projectName, slug, blueprint, context, inspectRepo: Boolean(inspectRepo) },
+      controller.signal
+    );
+    return res.json(result);
+  } catch (error) {
+    if (controller.signal.aborted || res.destroyed) return;
+    return sendAgentError(res, error, 'Could not generate runnable test files.');
+  }
+});
+
+app.get('/api/agent/specs', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res)) return;
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const specs = await listWorkspaceSpecs(workspaceDir);
+    return res.json({ workspaceDir, specs });
+  } catch (error) {
+    return sendAgentError(res, error, 'Could not list workspace specs.');
+  }
+});
+
+app.get('/api/agent/repo-map', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res)) return;
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const result = await readRepoMap(workspaceDir);
+    return res.json(result);
+  } catch (error) {
+    return sendAgentError(res, error, 'Could not read workspace repo map.');
+  }
+});
+
+app.post('/api/agent/repo-map/index', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 2)) return;
+  if (process.env.NODE_ENV === 'production' && process.env.REQWISE_ALLOW_WORKSPACE_WRITE !== 'true') {
+    return res.status(403).json({ error: 'Workspace indexing writes are disabled in production mode.' });
+  }
+
+  const { enrichWithAi = false } = req.body ?? {};
+  const controller = new AbortController();
+  res.on('close', () => {
+    if (!res.writableEnded) controller.abort(new Error('Client cancelled repo indexing.'));
+  });
+
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const scan = await scanWorkspaceStructure(workspaceDir);
+
+    let aiConventionSummary = '';
+    if (enrichWithAi && scan.signals.sampleFiles.length > 0) {
+      const folderSummary = [...scan.folderCounts.entries()]
+        .slice(0, 30)
+        .map(([folder, count]) => `${folder}/ (${count})`)
+        .join('\n');
+
+      aiConventionSummary = await reqwiseAgent.summarizeRepoConventions(
+        {
+          stacks: scan.stacks,
+          folderSummary,
+          sampleFiles: scan.signals.sampleFiles
+        },
+        controller.signal
+      );
+    }
+
+    const saved = await writeRepoMap({ workspaceDir, scan, aiConventionSummary });
+    return res.json(saved);
+  } catch (error) {
+    if (controller.signal.aborted || res.destroyed) return;
+    return sendAgentError(res, error, 'Failed to index workspace repository.');
+  }
+});
+
+app.get('/api/agent/code/git-status', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res)) return;
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const git = await getGitBranchState(workspaceDir);
+    return res.json({ workspaceDir, git });
+  } catch (error) {
+    return sendAgentError(res, error, 'Could not inspect workspace git status.');
+  }
+});
+
+app.post('/api/agent/code/plan', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 3)) return;
+  const {
+    projectName = '',
+    slug = '',
+    requirement = '',
+    blueprint,
+    context = {},
+    focusTask = '',
+    inspectRepo = true
+  } = req.body ?? {};
+
+  if (!blueprint || typeof blueprint !== 'object' || Array.isArray(blueprint)) {
+    return res.status(400).json({ error: 'A valid blueprint is required to generate solution code.' });
+  }
+
+  const controller = new AbortController();
+  res.on('close', () => {
+    if (!res.writableEnded) controller.abort(new Error('Client cancelled code generation.'));
+  });
+
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const safeSlug = sanitizeSlug(slug || projectName || blueprint?.projectName);
+
+    const plan = await reqwiseAgent.generateCodePatches(
+      {
+        projectName,
+        slug: safeSlug,
+        requirement,
+        blueprint,
+        context,
+        focusTask,
+        inspectRepo: Boolean(inspectRepo)
+      },
+      controller.signal
+    );
+
+    const [preview, git] = await Promise.all([
+      prepareCodePatchPreview(workspaceDir, plan.files),
+      getGitBranchState(workspaceDir)
+    ]);
+
+    return res.json({
+      workspaceDir,
+      slug: safeSlug,
+      targetBranch: `reqwise/${safeSlug}`,
+      git,
+      summary: plan.summary,
+      buildCommandHint: plan.buildCommandHint,
+      notes: plan.notes,
+      files: preview.files,
+      rejected: preview.rejected
+    });
+  } catch (error) {
+    if (controller.signal.aborted || res.destroyed) return;
+    return sendAgentError(res, error, 'Failed to generate solution code plan.');
+  }
+});
+
+app.post('/api/agent/code/apply', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 2)) return;
+  if (process.env.NODE_ENV === 'production' && process.env.REQWISE_ALLOW_WORKSPACE_WRITE !== 'true') {
+    return res.status(403).json({ error: 'Code writes are disabled in production mode.' });
+  }
+
+  const { slug = 'reqwise-feature', files = [], autoBranch = true } = req.body ?? {};
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const result = await applyCodePatches(workspaceDir, {
+      slug,
+      files,
+      autoBranch: Boolean(autoBranch)
+    });
+    return res.json(result);
+  } catch (error) {
+    return res.status(400).json({ error: error instanceof Error ? error.message : 'Failed to apply code patches.' });
+  }
+});
+
+app.get('/api/agent/ide/preview', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res)) return;
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const result = await previewIdeBridgeFiles(workspaceDir);
+    return res.json(result);
+  } catch (error) {
+    return sendAgentError(res, error, 'Could not preview IDE bridge files.');
+  }
+});
+
+app.post('/api/agent/ide/apply', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 2)) return;
+  if (process.env.NODE_ENV === 'production' && process.env.REQWISE_ALLOW_WORKSPACE_WRITE !== 'true') {
+    return res.status(403).json({ error: 'Workspace writes are disabled in production mode.' });
+  }
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const { paths = [] } = req.body ?? {};
+    const result = await applyIdeBridgeFiles(workspaceDir, paths);
+    return res.json(result);
+  } catch (error) {
+    return res.status(400).json({ error: error instanceof Error ? error.message : 'Failed to write IDE bridge files.' });
+  }
+});
+
+app.get('/api/agent/github/status', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res)) return;
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const token = req.get('X-GitHub-Token') || '';
+    const status = await getGitHubReadiness(workspaceDir, token);
+    return res.json(status);
+  } catch (error) {
+    return sendAgentError(res, error, 'Could not inspect GitHub repository readiness.');
+  }
+});
+
+app.post('/api/agent/github/pr', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 2)) return;
+  if (process.env.NODE_ENV === 'production' && process.env.REQWISE_ALLOW_WORKSPACE_WRITE !== 'true') {
+    return res.status(403).json({ error: 'Git push/PR actions are disabled in production mode.' });
+  }
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const githubToken = req.get('X-GitHub-Token') || '';
+    const {
+      slug = 'reqwise-feature',
+      projectName = '',
+      title = '',
+      summary = '',
+      commitMessage = '',
+      baseBranch = '',
+      autoBranch = true,
+      createPr = true,
+      verification = null
+    } = req.body ?? {};
+
+    const result = await commitPushAndCreateDraftPr(workspaceDir, {
+      slug,
+      projectName,
+      title,
+      summary,
+      commitMessage,
+      baseBranch,
+      autoBranch: Boolean(autoBranch),
+      createPr: Boolean(createPr),
+      verification,
+      githubToken
+    });
+    return res.json(result);
+  } catch (error) {
+    return res.status(400).json({ error: error instanceof Error ? error.message : 'Failed to push branch or create Draft PR.' });
+  }
+});
+
+app.post('/api/agent/verify', async (req, res) => {
+  if (!originAllowed(req, res) || !checkRateLimit(req, res, 3)) return;
+  const {
+    projectName = '',
+    slug = '',
+    acceptanceCriteria = [],
+    includeGitDiff = true,
+    runTypecheck = true,
+    runTests = false,
+    inspectRepo = true
+  } = req.body ?? {};
+
+  const controller = new AbortController();
+  res.on('close', () => {
+    if (!res.writableEnded) controller.abort(new Error('Client cancelled verification.'));
+  });
+
+  try {
+    const { workspaceDir } = getAgentRuntimeConfig();
+    const { specMarkdown, openApiYaml, specPath } = await readSpecArtifacts(workspaceDir, slug);
+
+    if (!specMarkdown && (!Array.isArray(acceptanceCriteria) || acceptanceCriteria.length === 0)) {
+      return res.status(400).json({
+        error: 'Write spec.md to workspace first or provide acceptance criteria to verify.'
+      });
+    }
+
+    const checks = await collectVerificationEvidence(workspaceDir, {
+      includeGitDiff: Boolean(includeGitDiff),
+      runTypecheck: Boolean(runTypecheck),
+      runTests: Boolean(runTests)
+    });
+
+    const verdict = await reqwiseAgent.verifyImplementation(
+      {
+        projectName,
+        specMarkdown,
+        openApiYaml,
+        acceptanceCriteria: Array.isArray(acceptanceCriteria) ? acceptanceCriteria.slice(0, 25) : [],
+        checks,
+        inspectRepo: Boolean(inspectRepo)
+      },
+      controller.signal
+    );
+
+    return res.json({
+      workspaceDir,
+      specPath,
+      checkedAt: new Date().toISOString(),
+      checks,
+      ...verdict
+    });
+  } catch (error) {
+    if (controller.signal.aborted || res.destroyed) return;
+    return sendAgentError(res, error, 'Spec verification failed.');
+  }
+});
 
 app.listen(PORT, HOST, () => {
   const info = getPublicAgentInfo();
